@@ -1,0 +1,15 @@
+<section class="tool" id="debugger">
+<b>故障回放 · 查找第一个偏离的张量</b>
+<p>切换故障、请求和生成步。逐层最大绝对误差来自 75 条 FP64 对账记录，比较阈值为 10⁻¹⁰。</p>
+<label>故障<select id="fault"><option value="clean">正常对照</option><option value="position">位置编号</option><option value="mask" selected>掩码泄漏</option><option value="swap">缓存交换</option><option value="swap_rebuild">交换后重建</option></select></label>
+<label>请求编号<select id="sequence"><option>0</option><option>1</option><option>2</option></select></label>
+<label>生成步 <output id="stepVal"></output><input id="step" type="range" min="0" max="4" value="1"></label>
+<div id="stages"></div><strong id="diverge" aria-live="polite"></strong><div id="diff"></div>
+</section>
+<section class="tool" id="whatif">
+<b>准入决策 · 时限变化后还要限流吗？</b>
+<p>调整两项时限，重新判断 336 条实测记录。拒绝计入分母。此处不重新调度，也不模拟取消。</p>
+<label>首段时限 <output id="firstVal"></output><input id="first" type="range" min="15" max="300" step="5" value="75"></label>
+<label>总时限 <output id="lastVal"></output><input id="last" type="range" min="60" max="450" step="5" value="145"></label>
+<div class="preset"><button id="strict">75 / 145 ms</button><button id="loose">180 / 240 ms</button></div>
+<div id="bands"></div><p id="advice" aria-live="polite"></p></section>

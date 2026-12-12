@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">两张卡都没闲着，双卡任务却进不去</title><desc id="desc">单节点双卡 · 大任务在 t = 1 到达，必须同时获得两张卡 · 后续还有 5 个单卡作业</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">03    /    SCHEDULING    /    GANG</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">两张卡都没闲着，双卡任务却进不去</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">单节点双卡 · 大任务在 t = 1 到达，必须同时获得两张卡 · 后续还有 5 个单卡作业</text>
+<text x="200" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">0</text>
+<path d="M200 274 L200 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="286" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">2</text>
+<path d="M286 274 L286 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="372" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">4</text>
+<path d="M372 274 L372 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="458" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">6</text>
+<path d="M458 274 L458 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="544" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">8</text>
+<path d="M544 274 L544 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="630" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">10</text>
+<path d="M630 274 L630 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="716" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">12</text>
+<path d="M716 274 L716 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="802" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">14</text>
+<path d="M802 274 L802 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="888" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">16</text>
+<path d="M888 274 L888 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="974" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">18</text>
+<path d="M974 274 L974 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1060" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">20</text>
+<path d="M1060 274 L1060 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1146" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">22</text>
+<path d="M1146 274 L1146 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1232" y="257" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">24</text>
+<path d="M1232 274 L1232 600" stroke="#e1e9eb" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="49" y="327" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">贪心回填</text>
+<text x="49" y="368" font-size="20" fill="#ba4919" font-weight="600" text-anchor="start">t = 18 启动</text>
+<rect x="200" y="295" width="1032" height="45" rx="4" fill="#eff4f4"/>
+<rect x="200" y="346" width="1032" height="45" rx="4" fill="#eff4f4"/>
+<rect x="200" y="295" width="170" height="45" rx="5" fill="#3f5899"/>
+<text x="285" y="325" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">在跑</text>
+<rect x="286" y="346" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="371" y="376" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 1</text>
+<rect x="415" y="295" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="500" y="325" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 2</text>
+<rect x="544" y="346" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="629" y="376" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 3</text>
+<rect x="673" y="295" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="758" y="325" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 4</text>
+<rect x="802" y="346" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="887" y="376" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 5</text>
+<rect x="974" y="295" width="170" height="45" rx="5" fill="#037c72"/>
+<text x="1059" y="325" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">双卡任务</text>
+<rect x="974" y="346" width="170" height="45" rx="5" fill="#037c72"/>
+<text x="1059" y="376" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">双卡任务</text>
+<path d="M243 285 L243 397" stroke="#112f39" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="49" y="426" font-size="20" fill="#466472" font-weight="400" text-anchor="start">GPU 0 在上，GPU 1 在下。虚线标出双卡任务的到达时刻。</text>
+<text x="49" y="501" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">预约保护</text>
+<text x="49" y="542" font-size="20" fill="#037c72" font-weight="600" text-anchor="start">t = 4 启动</text>
+<rect x="200" y="469" width="1032" height="45" rx="4" fill="#eff4f4"/>
+<rect x="200" y="520" width="1032" height="45" rx="4" fill="#eff4f4"/>
+<rect x="200" y="469" width="170" height="45" rx="5" fill="#3f5899"/>
+<text x="285" y="499" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">在跑</text>
+<rect x="372" y="469" width="170" height="45" rx="5" fill="#037c72"/>
+<text x="457" y="499" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">双卡任务</text>
+<rect x="372" y="520" width="170" height="45" rx="5" fill="#037c72"/>
+<text x="457" y="550" font-size="21" fill="#ffffff" font-weight="700" text-anchor="middle">双卡任务</text>
+<rect x="544" y="469" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="629" y="499" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 1</text>
+<rect x="544" y="520" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="629" y="550" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 2</text>
+<rect x="716" y="469" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="801" y="499" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 3</text>
+<rect x="716" y="520" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="801" y="550" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 4</text>
+<rect x="888" y="469" width="170" height="45" rx="5" fill="#f0b77b"/>
+<text x="973" y="499" font-size="21" fill="#112f39" font-weight="700" text-anchor="middle">小任务 5</text>
+<path d="M243 459 L243 571" stroke="#112f39" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="49" y="600" font-size="20" fill="#466472" font-weight="400" text-anchor="start">预约允许短任务填空，前提是它不会推迟队首作业。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">在这个反例里，后续小作业增至 30 个时，贪心策略要等到 t = 93 才能凑齐两张卡。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">cluster.json</text>
+</g></svg>

@@ -1,0 +1,307 @@
+{
+  "model": {
+    "replicas": 3,
+    "pages": 512,
+    "fixed_us": 2000,
+    "token_us": 30,
+    "hit_us": 1,
+    "slo_ms": 800
+  },
+  "speed": [
+    1,
+    2
+  ],
+  "block": 512,
+  "traces": {
+    "conversation_trace.jsonl": {
+      "sha256": "b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df",
+      "requests": 12031,
+      "unique_timestamps": 1180,
+      "largest_batch": 28,
+      "input_tokens": 144793823,
+      "results": [
+        {
+          "policy": "rr",
+          "speed": 1,
+          "replica_requests": [
+            4011,
+            4010,
+            4010
+          ],
+          "token_reuse_pct": 4.5912234805762395,
+          "saved": 6647808,
+          "gained_tokens": 3584,
+          "lost_tokens": 95232,
+          "wait_p95_ms": 2129.092,
+          "ttft_p95_ms": 2762.3,
+          "pass_pct": 59.6874740254343,
+          "mean_excess_ms": 365.3677213864184
+        },
+        {
+          "policy": "shortest",
+          "speed": 1,
+          "replica_requests": [
+            4014,
+            4033,
+            3984
+          ],
+          "token_reuse_pct": 4.579554474502687,
+          "saved": 6630912,
+          "gained_tokens": 3584,
+          "lost_tokens": 97280,
+          "wait_p95_ms": 2006.324,
+          "ttft_p95_ms": 2688.538,
+          "pass_pct": 60.06981963261574,
+          "mean_excess_ms": 345.5687068406616
+        },
+        {
+          "policy": "prefix",
+          "speed": 1,
+          "replica_requests": [
+            4016,
+            4037,
+            3978
+          ],
+          "token_reuse_pct": 5.1347162786081,
+          "saved": 7434752,
+          "gained_tokens": 3584,
+          "lost_tokens": 202752,
+          "wait_p95_ms": 2003.842,
+          "ttft_p95_ms": 2680.888,
+          "pass_pct": 60.25268057518078,
+          "mean_excess_ms": 344.25043454409445
+        },
+        {
+          "policy": "cost",
+          "speed": 1,
+          "replica_requests": [
+            3983,
+            4063,
+            3985
+          ],
+          "token_reuse_pct": 4.944476118984717,
+          "saved": 7159296,
+          "gained_tokens": 3584,
+          "lost_tokens": 148992,
+          "wait_p95_ms": 1270.686,
+          "ttft_p95_ms": 2002.596,
+          "pass_pct": 66.27877981880142,
+          "mean_excess_ms": 211.76890167068407
+        },
+        {
+          "policy": "rr",
+          "speed": 2,
+          "replica_requests": [
+            4011,
+            4010,
+            4010
+          ],
+          "token_reuse_pct": 4.5912234805762395,
+          "saved": 6647808,
+          "gained_tokens": 5120,
+          "lost_tokens": 161280,
+          "wait_p95_ms": 5578.808,
+          "ttft_p95_ms": 6006.306,
+          "pass_pct": 34.65214861607514,
+          "mean_excess_ms": 1337.9794136813232
+        },
+        {
+          "policy": "shortest",
+          "speed": 2,
+          "replica_requests": [
+            3993,
+            4090,
+            3948
+          ],
+          "token_reuse_pct": 4.567178255939827,
+          "saved": 6612992,
+          "gained_tokens": 28160,
+          "lost_tokens": 173568,
+          "wait_p95_ms": 3419.166,
+          "ttft_p95_ms": 3888.726,
+          "pass_pct": 40.420580167899594,
+          "mean_excess_ms": 759.8890271797856
+        },
+        {
+          "policy": "prefix",
+          "speed": 2,
+          "replica_requests": [
+            4015,
+            4081,
+            3935
+          ],
+          "token_reuse_pct": 4.981958380917948,
+          "saved": 7213568,
+          "gained_tokens": 5632,
+          "lost_tokens": 473600,
+          "wait_p95_ms": 3440.32,
+          "ttft_p95_ms": 3899.128,
+          "pass_pct": 40.94422741251766,
+          "mean_excess_ms": 762.1930311694789
+        },
+        {
+          "policy": "cost",
+          "speed": 2,
+          "replica_requests": [
+            4039,
+            4035,
+            3957
+          ],
+          "token_reuse_pct": 4.951548243877779,
+          "saved": 7169536,
+          "gained_tokens": 5632,
+          "lost_tokens": 264192,
+          "wait_p95_ms": 2481.386,
+          "ttft_p95_ms": 3069.748,
+          "pass_pct": 46.762530130496216,
+          "mean_excess_ms": 512.9944885711911
+        }
+      ]
+    },
+    "toolagent_trace.jsonl": {
+      "sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+      "requests": 23608,
+      "unique_timestamps": 1180,
+      "largest_batch": 47,
+      "input_tokens": 202940084,
+      "results": [
+        {
+          "policy": "rr",
+          "speed": 1,
+          "replica_requests": [
+            7870,
+            7869,
+            7869
+          ],
+          "token_reuse_pct": 35.1275147791897,
+          "saved": 71287808,
+          "gained_tokens": 72704,
+          "lost_tokens": 100352,
+          "wait_p95_ms": 2120.026,
+          "ttft_p95_ms": 2450.36,
+          "pass_pct": 66.6892578786852,
+          "mean_excess_ms": 283.0177159437479
+        },
+        {
+          "policy": "shortest",
+          "speed": 1,
+          "replica_requests": [
+            7864,
+            7861,
+            7883
+          ],
+          "token_reuse_pct": 35.10455627878817,
+          "saved": 71241216,
+          "gained_tokens": 84480,
+          "lost_tokens": 108032,
+          "wait_p95_ms": 2038.956,
+          "ttft_p95_ms": 2397.518,
+          "pass_pct": 67.08319213825821,
+          "mean_excess_ms": 273.5316840901389
+        },
+        {
+          "policy": "prefix",
+          "speed": 1,
+          "replica_requests": [
+            7665,
+            8063,
+            7880
+          ],
+          "token_reuse_pct": 35.652280502653184,
+          "saved": 72352768,
+          "gained_tokens": 15360,
+          "lost_tokens": 224256,
+          "wait_p95_ms": 2199.582,
+          "ttft_p95_ms": 2522.798,
+          "pass_pct": 65.88868180277872,
+          "mean_excess_ms": 296.78830964079975
+        },
+        {
+          "policy": "cost",
+          "speed": 1,
+          "replica_requests": [
+            8016,
+            7768,
+            7824
+          ],
+          "token_reuse_pct": 35.468612499440965,
+          "saved": 71980032,
+          "gained_tokens": 39424,
+          "lost_tokens": 160768,
+          "wait_p95_ms": 1218.026,
+          "ttft_p95_ms": 1580.04,
+          "pass_pct": 75.94035920027109,
+          "mean_excess_ms": 125.40602846492715
+        },
+        {
+          "policy": "rr",
+          "speed": 2,
+          "replica_requests": [
+            7870,
+            7869,
+            7869
+          ],
+          "token_reuse_pct": 35.1275147791897,
+          "saved": 71287808,
+          "gained_tokens": 121856,
+          "lost_tokens": 243200,
+          "wait_p95_ms": 4506.488,
+          "ttft_p95_ms": 4710.36,
+          "pass_pct": 41.159776347001014,
+          "mean_excess_ms": 972.9256350389699
+        },
+        {
+          "policy": "shortest",
+          "speed": 2,
+          "replica_requests": [
+            7737,
+            7983,
+            7888
+          ],
+          "token_reuse_pct": 35.13760642771785,
+          "saved": 71308288,
+          "gained_tokens": 67584,
+          "lost_tokens": 120832,
+          "wait_p95_ms": 3370.538,
+          "ttft_p95_ms": 3627.132,
+          "pass_pct": 47.53896984073196,
+          "mean_excess_ms": 629.8228542019655
+        },
+        {
+          "policy": "prefix",
+          "speed": 2,
+          "replica_requests": [
+            6988,
+            8687,
+            7933
+          ],
+          "token_reuse_pct": 35.59955163909363,
+          "saved": 72245760,
+          "gained_tokens": 15360,
+          "lost_tokens": 570880,
+          "wait_p95_ms": 3529.754,
+          "ttft_p95_ms": 3791.81,
+          "pass_pct": 46.20467638088783,
+          "mean_excess_ms": 673.3197907488986
+        },
+        {
+          "policy": "cost",
+          "speed": 2,
+          "replica_requests": [
+            8052,
+            7698,
+            7858
+          ],
+          "token_reuse_pct": 35.473910614918246,
+          "saved": 71990784,
+          "gained_tokens": 39936,
+          "lost_tokens": 272384,
+          "wait_p95_ms": 2165.898,
+          "ttft_p95_ms": 2456.56,
+          "pass_pct": 58.47594035920027,
+          "mean_excess_ms": 324.54929701796
+        }
+      ]
+    }
+  }
+}

@@ -1,10 +1,31 @@
 # AI Infra｜56 天求职实战课
 
-用八周完成一次从算子到集群、从训练到上线的工程练习。最后拿一份可复现的实验和一页技术决策参加模拟面试。目标是能独立拆解问题、读懂核心路径、用证据解释取舍。两个月内建议在推理、训练、平台或算子中选一项深入。
+![AI Infra · 加速卡与多层存储概念插画](assets/accelerator.png)
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [阅读 82 页 PDF](AIinfra-56days.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
+
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [阅读第二版 PDF](AIinfra-56days.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
 解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、查看流程图和源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
+
+## 工程实验 · 第二版
+
+基础路线保留原有八个小实验。进阶路线每周选一天做下面的工程题。按[复跑指南](docs/reproduce.md)先建立基线，再独立改变一个变量，保留命令、原始结果和失败样本。课程包附有八组参考记录，可以直接审计。
+
+|周|要解决的问题|证据来源|重点验收|
+|---|---|---|---|
+|01|[为什么手写分块反而更慢](docs/attention.md)|PyTorch 单线程 CPU|三种实现、交错计时、算子内存记录|
+|02|[断点恢复是否改变训练轨迹](docs/restart.md)|两代 Gloo 双进程|缺失状态、半写快照、逐步摘要|
+|03|[空卡该不该借给小任务](docs/cluster.md)|离散事件模拟|整组准入、预约、饥饿反例|
+|04|[前缀命中值得多等多久](docs/routing.md)|Mooncake 真实匿名轨迹与模拟队列|三副本、四策略、负载敏感性|
+|05|[4 位权重是否值得上线](docs/ptq.md)|真实手写数字数据与 CPU 训练|字节级打包、校准、配对重采样|
+|06|[输出相同能否证明训推一致](docs/parity.md)|两层 Transformer 实际前向|逐层定位、掩码泄漏、缓存交换|
+|07|[老设备标签还没到，能否扩量](docs/canary.md)|合成设备记录与 SQLite|时间点关联、分组区间、版本保护|
+|08|[流式服务应接收多少请求](docs/gateway.md)|本机 HTTP 实测，计时器模拟生成|开放环突发、拒绝成本、达标吞吐|
+
+**独立考核**　[给 336 条流式请求写评估器](docs/challenge.md)，仓库提供起步代码、10 项自动评分和参考实现。**作品集**　用[答辩任务书](docs/defense.md)把自己的改动写成可复核的项目。
+
+![双卡任务等待时间线](assets/plate-03.svg)
 
 ## 今天就开始
 
@@ -44,14 +65,17 @@ python3 labs/w01.py --m 256 --causal --tile 7
 
 ## 运行和验证
 
-主线用 Python 3.11+ 标准库，在 Linux Python 3.12.14 验证。无需安装依赖、模型或密钥。Windows 可把 `python3` 换成 `py -3`。请保留断言，不要加 `-O`。每份主实验支持 `--help`。回归测试的具体边界见 [test_course.py](tests/test_course.py)。
+基础实验用 Python 3.11+ 标准库，在 Linux Python 3.12.14 验证。无需安装依赖、模型或密钥。Windows 可把 `python3` 换成 `py -3`。请保留断言，不要加 `-O`。每份主实验支持 `--help`。回归测试的具体边界见 [test_course.py](tests/test_course.py)。
 
 ```bash
 python3 -B -m unittest discover -s tests -v
+python3 tools/reproduce.py
 python3 labs/stream_bench.py
 python3 labs/mooncake.py
 ```
 
-第二条只在本机启动短暂模拟服务，第三条无参只测合成输入。公开轨迹的下载和校验见选修。PyTorch 选修需要单独环境。CUDA、真实推理引擎与 Kubernetes 集群部分提供实验或阅读路径，未在本机跑 GPU、集群或生产压测。CPU 估算、模拟器时间、真实进程与公开轨迹各有不同证据范围。
+第二条串行复跑三个离线工程实验。第三条只在本机启动短暂模拟服务，第四条无参只测合成输入。公开轨迹的下载和校验见选修。PyTorch 选修需要单独环境。CUDA、真实推理引擎与 Kubernetes 集群部分提供实验或阅读路径，未在本机跑 GPU、集群或生产压测。CPU 估算、模拟器时间、真实进程与公开轨迹各有不同证据范围。
+
+封面与集群插画为概念示意。技术图见 `assets/`，在根目录运行 `python3 tools/plates.py` 可依据参考结果和教学算例重新绘制。
 
 **版本说明**　资料截点 2026-12-12。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。

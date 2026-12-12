@@ -1,0 +1,1546 @@
+{
+  "torch": "2.8.0+cpu",
+  "python": "3.12.14",
+  "device": "cpu",
+  "dtype": "float64",
+  "threads": 1,
+  "seed": 42,
+  "parameters": 20649,
+  "atol": 1e-10,
+  "prompts": [
+    [
+      3,
+      9,
+      6,
+      8
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      7
+    ]
+  ],
+  "responses": [
+    [
+      11,
+      5,
+      2,
+      14,
+      1
+    ],
+    [
+      4,
+      5,
+      4,
+      8,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      2
+    ]
+  ],
+  "cases": {
+    "clean": {
+      "summary": {
+        "first": null,
+        "mismatches": 0,
+        "top1_flips": 0,
+        "max_kl_nats": 2.7175118417766567e-16,
+        "max_abs_logits": 8.881784197001252e-16
+      },
+      "rows": [
+        {
+          "t": 0,
+          "request": 0,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 0.0,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.220446049250313e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 0,
+          "cached_top1": 0,
+          "action_id": 11,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 0,
+          "request": 1,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 10,
+          "cached_top1": 10,
+          "action_id": 4,
+          "action_logprob_delta": 4.440892098500626e-16
+        },
+        {
+          "t": 0,
+          "request": 2,
+          "prefix_length": 1,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 7.771561172376096e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 21,
+          "cached_top1": 21,
+          "action_id": 3,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 0,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 2.220446049250313e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 6.676926808181759e-18,
+          "reference_top1": 3,
+          "cached_top1": 3,
+          "action_id": 5,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 1,
+          "request": 1,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 3.3306690738754696e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 6.661338147750939e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 22,
+          "cached_top1": 22,
+          "action_id": 5,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 2,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.885780586188048e-16
+          },
+          "kl_nats": 2.7175118417766567e-16,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 2,
+          "action_logprob_delta": -8.881784197001252e-16
+        },
+        {
+          "t": 2,
+          "request": 0,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 3.3306690738754696e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 2.220446049250313e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 26,
+          "cached_top1": 26,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 2,
+          "request": 1,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 6.661338147750939e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 3.2824415654017074e-17,
+          "reference_top1": 32,
+          "cached_top1": 32,
+          "action_id": 4,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 2,
+          "request": 2,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 17,
+          "cached_top1": 17,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 0,
+          "prefix_length": 7,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 35,
+          "cached_top1": 35,
+          "action_id": 14,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 1,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 2.7755575615628914e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 33,
+          "cached_top1": 33,
+          "action_id": 8,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 2,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 2.1696607101019143e-16,
+          "reference_top1": 24,
+          "cached_top1": 24,
+          "action_id": 3,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 0,
+          "prefix_length": 8,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 1,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 4.795013553147274e-17,
+          "reference_top1": 2,
+          "cached_top1": 2,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 2,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.163336342344337e-16
+          },
+          "kl_nats": 3.177752937690232e-17,
+          "reference_top1": 28,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        }
+      ]
+    },
+    "position": {
+      "summary": {
+        "first": [
+          1,
+          1,
+          "embedding"
+        ],
+        "mismatches": 8,
+        "top1_flips": 4,
+        "max_kl_nats": 0.26005282379036915,
+        "max_abs_logits": 1.6934673885667937
+      },
+      "rows": [
+        {
+          "t": 0,
+          "request": 0,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 0.0,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.220446049250313e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 0,
+          "cached_top1": 0,
+          "action_id": 11,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 0,
+          "request": 1,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 10,
+          "cached_top1": 10,
+          "action_id": 4,
+          "action_logprob_delta": 4.440892098500626e-16
+        },
+        {
+          "t": 0,
+          "request": 2,
+          "prefix_length": 1,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 7.771561172376096e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 21,
+          "cached_top1": 21,
+          "action_id": 3,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 0,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 2.220446049250313e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 6.676926808181759e-18,
+          "reference_top1": 3,
+          "cached_top1": 3,
+          "action_id": 5,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 1,
+          "request": 1,
+          "prefix_length": 3,
+          "first_stage": "embedding",
+          "max_abs": {
+            "embedding": 2.9742653369903564,
+            "kv1": 1.5005914959620006,
+            "block1": 3.1156583851334965,
+            "kv2": 2.0704832011498713,
+            "block2": 3.192605132040657,
+            "logits": 1.6934673885667937
+          },
+          "kl_nats": 0.26005282379036915,
+          "reference_top1": 22,
+          "cached_top1": 33,
+          "action_id": 5,
+          "action_logprob_delta": 1.4573751082370432
+        },
+        {
+          "t": 1,
+          "request": 2,
+          "prefix_length": 2,
+          "first_stage": "embedding",
+          "max_abs": {
+            "embedding": 2.1395699977874756,
+            "kv1": 1.5794548985523986,
+            "block1": 2.317263754976034,
+            "kv2": 1.37451345557031,
+            "block2": 2.3179893968319893,
+            "logits": 1.1528365039723167
+          },
+          "kl_nats": 0.1375388682323371,
+          "reference_top1": 27,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.34622516297059036
+        },
+        {
+          "t": 2,
+          "request": 0,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 3.3306690738754696e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 2.220446049250313e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 26,
+          "cached_top1": 26,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 2,
+          "request": 1,
+          "prefix_length": 4,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5005914959620006,
+            "block1": 0.1973597399364386,
+            "kv2": 2.0704832011498713,
+            "block2": 0.2569565799791744,
+            "logits": 0.13508928359351158
+          },
+          "kl_nats": 0.003023562154221822,
+          "reference_top1": 32,
+          "cached_top1": 9,
+          "action_id": 4,
+          "action_logprob_delta": 0.006829862388767705
+        },
+        {
+          "t": 2,
+          "request": 2,
+          "prefix_length": 3,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5794548985523986,
+            "block1": 0.2912817583774232,
+            "kv2": 1.37451345557031,
+            "block2": 0.4646119295499991,
+            "logits": 0.1644702056042525
+          },
+          "kl_nats": 0.0020066233334249603,
+          "reference_top1": 17,
+          "cached_top1": 17,
+          "action_id": 1,
+          "action_logprob_delta": -0.007612564281551215
+        },
+        {
+          "t": 3,
+          "request": 0,
+          "prefix_length": 7,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 35,
+          "cached_top1": 35,
+          "action_id": 14,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 1,
+          "prefix_length": 5,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5005914959620006,
+            "block1": 0.2370423477795076,
+            "kv2": 2.0704832011498713,
+            "block2": 0.21808107055969606,
+            "logits": 0.10203738558011277
+          },
+          "kl_nats": 0.0008161323006091147,
+          "reference_top1": 33,
+          "cached_top1": 33,
+          "action_id": 8,
+          "action_logprob_delta": 0.046572534458594106
+        },
+        {
+          "t": 3,
+          "request": 2,
+          "prefix_length": 4,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5794548985523982,
+            "block1": 0.30068231851426597,
+            "kv2": 1.3745134555703098,
+            "block2": 0.32505586730691527,
+            "logits": 0.13106886211860647
+          },
+          "kl_nats": 0.0017284703198648637,
+          "reference_top1": 24,
+          "cached_top1": 9,
+          "action_id": 3,
+          "action_logprob_delta": 0.023094678661673917
+        },
+        {
+          "t": 4,
+          "request": 0,
+          "prefix_length": 8,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 1,
+          "prefix_length": 6,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5005914959620006,
+            "block1": 0.10896037011784998,
+            "kv2": 2.0704832011498713,
+            "block2": 0.13669398292176155,
+            "logits": 0.07274833363949157
+          },
+          "kl_nats": 0.00040057497800341393,
+          "reference_top1": 2,
+          "cached_top1": 2,
+          "action_id": 2,
+          "action_logprob_delta": 0.01833312137335419
+        },
+        {
+          "t": 4,
+          "request": 2,
+          "prefix_length": 5,
+          "first_stage": "kv1",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 1.5794548985523982,
+            "block1": 0.13949997322125807,
+            "kv2": 1.3745134555703098,
+            "block2": 0.21308140394009234,
+            "logits": 0.10013624103485985
+          },
+          "kl_nats": 0.0008441481030284281,
+          "reference_top1": 28,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.0588347063950998
+        }
+      ]
+    },
+    "mask": {
+      "summary": {
+        "first": [
+          1,
+          0,
+          "block2"
+        ],
+        "mismatches": 3,
+        "top1_flips": 0,
+        "max_kl_nats": 0.009361240684903105,
+        "max_abs_logits": 0.3096877125414895
+      },
+      "rows": [
+        {
+          "t": 0,
+          "request": 0,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 0.0,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.220446049250313e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 0,
+          "cached_top1": 0,
+          "action_id": 11,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 0,
+          "request": 1,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 10,
+          "cached_top1": 10,
+          "action_id": 4,
+          "action_logprob_delta": 4.440892098500626e-16
+        },
+        {
+          "t": 0,
+          "request": 2,
+          "prefix_length": 1,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 7.771561172376096e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 21,
+          "cached_top1": 21,
+          "action_id": 3,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 0,
+          "prefix_length": 5,
+          "first_stage": "block2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 2.220446049250313e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 0.6318964495469721,
+            "logits": 0.19785867012282563
+          },
+          "kl_nats": 0.0024300858276621474,
+          "reference_top1": 3,
+          "cached_top1": 3,
+          "action_id": 5,
+          "action_logprob_delta": -0.07987323536615198
+        },
+        {
+          "t": 1,
+          "request": 1,
+          "prefix_length": 3,
+          "first_stage": "block2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 3.3306690738754696e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 0.48159826967550723,
+            "logits": 0.22283219682764682
+          },
+          "kl_nats": 0.004738384674254964,
+          "reference_top1": 22,
+          "cached_top1": 22,
+          "action_id": 5,
+          "action_logprob_delta": 0.1322227370591813
+        },
+        {
+          "t": 1,
+          "request": 2,
+          "prefix_length": 2,
+          "first_stage": "block2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 0.6539826987590107,
+            "logits": 0.3096877125414895
+          },
+          "kl_nats": 0.009361240684903105,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 2,
+          "action_logprob_delta": -0.12983874623785407
+        },
+        {
+          "t": 2,
+          "request": 0,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 3.3306690738754696e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 2.220446049250313e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 26,
+          "cached_top1": 26,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 2,
+          "request": 1,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 6.661338147750939e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 3.2824415654017074e-17,
+          "reference_top1": 32,
+          "cached_top1": 32,
+          "action_id": 4,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 2,
+          "request": 2,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 17,
+          "cached_top1": 17,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 0,
+          "prefix_length": 7,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 35,
+          "cached_top1": 35,
+          "action_id": 14,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 1,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 2.7755575615628914e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 33,
+          "cached_top1": 33,
+          "action_id": 8,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 2,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 2.1696607101019143e-16,
+          "reference_top1": 24,
+          "cached_top1": 24,
+          "action_id": 3,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 0,
+          "prefix_length": 8,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 1,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 4.795013553147274e-17,
+          "reference_top1": 2,
+          "cached_top1": 2,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 2,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.163336342344337e-16
+          },
+          "kl_nats": 3.177752937690232e-17,
+          "reference_top1": 28,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        }
+      ]
+    },
+    "swap": {
+      "summary": {
+        "first": [
+          2,
+          0,
+          "kv2"
+        ],
+        "mismatches": 6,
+        "top1_flips": 0,
+        "max_kl_nats": 0.0046413608112686085,
+        "max_abs_logits": 0.22285973816173077
+      },
+      "rows": [
+        {
+          "t": 0,
+          "request": 0,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 0.0,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.220446049250313e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 0,
+          "cached_top1": 0,
+          "action_id": 11,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 0,
+          "request": 1,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 10,
+          "cached_top1": 10,
+          "action_id": 4,
+          "action_logprob_delta": 4.440892098500626e-16
+        },
+        {
+          "t": 0,
+          "request": 2,
+          "prefix_length": 1,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 7.771561172376096e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 21,
+          "cached_top1": 21,
+          "action_id": 3,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 0,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 2.220446049250313e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 6.676926808181759e-18,
+          "reference_top1": 3,
+          "cached_top1": 3,
+          "action_id": 5,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 1,
+          "request": 1,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 3.3306690738754696e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 6.661338147750939e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 22,
+          "cached_top1": 22,
+          "action_id": 5,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 2,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.885780586188048e-16
+          },
+          "kl_nats": 2.7175118417766567e-16,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 2,
+          "action_logprob_delta": -8.881784197001252e-16
+        },
+        {
+          "t": 2,
+          "request": 0,
+          "prefix_length": 6,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 3.3306690738754696e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.39915015877550036,
+            "logits": 0.14649795725036796
+          },
+          "kl_nats": 0.0020211521412971598,
+          "reference_top1": 26,
+          "cached_top1": 26,
+          "action_id": 2,
+          "action_logprob_delta": 0.06361847042007174
+        },
+        {
+          "t": 2,
+          "request": 1,
+          "prefix_length": 4,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.3708261721408703,
+            "logits": 0.22285973816173077
+          },
+          "kl_nats": 0.0046413608112686085,
+          "reference_top1": 32,
+          "cached_top1": 32,
+          "action_id": 4,
+          "action_logprob_delta": 0.01736869555692211
+        },
+        {
+          "t": 2,
+          "request": 2,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 17,
+          "cached_top1": 17,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 0,
+          "prefix_length": 7,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.2619265441174042,
+            "logits": 0.16196417851353495
+          },
+          "kl_nats": 0.0017626902300705437,
+          "reference_top1": 35,
+          "cached_top1": 35,
+          "action_id": 14,
+          "action_logprob_delta": 0.0920824672529843
+        },
+        {
+          "t": 3,
+          "request": 1,
+          "prefix_length": 5,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.2515513628458005,
+            "logits": 0.11926679222888625
+          },
+          "kl_nats": 0.0013332973253501624,
+          "reference_top1": 33,
+          "cached_top1": 33,
+          "action_id": 8,
+          "action_logprob_delta": 0.025021225414592507
+        },
+        {
+          "t": 3,
+          "request": 2,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 2.1696607101019143e-16,
+          "reference_top1": 24,
+          "cached_top1": 24,
+          "action_id": 3,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 0,
+          "prefix_length": 8,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.2715897591419525,
+            "logits": 0.12467246418688593
+          },
+          "kl_nats": 0.0012166469946825534,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 1,
+          "action_logprob_delta": -0.06646003342261819
+        },
+        {
+          "t": 4,
+          "request": 1,
+          "prefix_length": 6,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.27307952197250407,
+            "logits": 0.12150050000497459
+          },
+          "kl_nats": 0.001623509098820329,
+          "reference_top1": 2,
+          "cached_top1": 2,
+          "action_id": 2,
+          "action_logprob_delta": -0.06798336895469426
+        },
+        {
+          "t": 4,
+          "request": 2,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.163336342344337e-16
+          },
+          "kl_nats": 3.177752937690232e-17,
+          "reference_top1": 28,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        }
+      ]
+    },
+    "swap_rebuild": {
+      "summary": {
+        "first": [
+          2,
+          0,
+          "kv2"
+        ],
+        "mismatches": 2,
+        "top1_flips": 0,
+        "max_kl_nats": 0.0046413608112686085,
+        "max_abs_logits": 0.22285973816173077
+      },
+      "rows": [
+        {
+          "t": 0,
+          "request": 0,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 0.0,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.220446049250313e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 0,
+          "cached_top1": 0,
+          "action_id": 11,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 0,
+          "request": 1,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 8.881784197001252e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 10,
+          "cached_top1": 10,
+          "action_id": 4,
+          "action_logprob_delta": 4.440892098500626e-16
+        },
+        {
+          "t": 0,
+          "request": 2,
+          "prefix_length": 1,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 7.771561172376096e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 21,
+          "cached_top1": 21,
+          "action_id": 3,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 0,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 2.220446049250313e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.3306690738754696e-16
+          },
+          "kl_nats": 6.676926808181759e-18,
+          "reference_top1": 3,
+          "cached_top1": 3,
+          "action_id": 5,
+          "action_logprob_delta": -4.440892098500626e-16
+        },
+        {
+          "t": 1,
+          "request": 1,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 3.3306690738754696e-16,
+            "kv2": 4.996003610813204e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 6.661338147750939e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 22,
+          "cached_top1": 22,
+          "action_id": 5,
+          "action_logprob_delta": 8.881784197001252e-16
+        },
+        {
+          "t": 1,
+          "request": 2,
+          "prefix_length": 2,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 3.885780586188048e-16
+          },
+          "kl_nats": 2.7175118417766567e-16,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 2,
+          "action_logprob_delta": -8.881784197001252e-16
+        },
+        {
+          "t": 2,
+          "request": 0,
+          "prefix_length": 6,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 3.3306690738754696e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.39915015877550036,
+            "logits": 0.14649795725036796
+          },
+          "kl_nats": 0.0020211521412971598,
+          "reference_top1": 26,
+          "cached_top1": 26,
+          "action_id": 2,
+          "action_logprob_delta": 0.06361847042007174
+        },
+        {
+          "t": 2,
+          "request": 1,
+          "prefix_length": 4,
+          "first_stage": "kv2",
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 2.4447318141012326,
+            "block2": 0.3708261721408703,
+            "logits": 0.22285973816173077
+          },
+          "kl_nats": 0.0046413608112686085,
+          "reference_top1": 32,
+          "cached_top1": 32,
+          "action_id": 4,
+          "action_logprob_delta": 0.01736869555692211
+        },
+        {
+          "t": 2,
+          "request": 2,
+          "prefix_length": 3,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 5.551115123125783e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 17,
+          "cached_top1": 17,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 0,
+          "prefix_length": 7,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 35,
+          "cached_top1": 35,
+          "action_id": 14,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 3,
+          "request": 1,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 6.661338147750939e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 1.3322676295501878e-15,
+            "logits": 5.551115123125783e-16
+          },
+          "kl_nats": 2.1017664814491948e-16,
+          "reference_top1": 33,
+          "cached_top1": 33,
+          "action_id": 8,
+          "action_logprob_delta": -8.881784197001252e-16
+        },
+        {
+          "t": 3,
+          "request": 2,
+          "prefix_length": 4,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 5.551115123125783e-16
+          },
+          "kl_nats": 3.159448525137714e-16,
+          "reference_top1": 24,
+          "cached_top1": 24,
+          "action_id": 3,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 0,
+          "prefix_length": 8,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 6.661338147750939e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 4.440892098500626e-16,
+            "logits": 4.440892098500626e-16
+          },
+          "kl_nats": 0.0,
+          "reference_top1": 27,
+          "cached_top1": 27,
+          "action_id": 1,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 1,
+          "prefix_length": 6,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 4.440892098500626e-16,
+            "kv2": 4.440892098500626e-16,
+            "block2": 8.881784197001252e-16,
+            "logits": 6.661338147750939e-16
+          },
+          "kl_nats": 1.3508267051236889e-17,
+          "reference_top1": 2,
+          "cached_top1": 2,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        },
+        {
+          "t": 4,
+          "request": 2,
+          "prefix_length": 5,
+          "first_stage": null,
+          "max_abs": {
+            "embedding": 0.0,
+            "kv1": 4.440892098500626e-16,
+            "block1": 2.220446049250313e-16,
+            "kv2": 6.661338147750939e-16,
+            "block2": 6.661338147750939e-16,
+            "logits": 4.996003610813204e-16
+          },
+          "kl_nats": 1.389314263334616e-17,
+          "reference_top1": 28,
+          "cached_top1": 28,
+          "action_id": 2,
+          "action_logprob_delta": 0.0
+        }
+      ]
+    }
+  }
+}

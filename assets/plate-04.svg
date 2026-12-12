@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">两条 13 token 的请求，只用了 6 个物理页</title><desc id="desc">每页容纳 4 个 token · 两条请求前 10 个 token 相同 · 只共享完整的连续前缀页</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">04    /    INFERENCE    /    KV CACHE</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">两条 13 token 的请求，只用了 6 个物理页</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">每页容纳 4 个 token · 两条请求前 10 个 token 相同 · 只共享完整的连续前缀页</text>
+<text x="54" y="265" font-size="25" fill="#112f39" font-weight="700" text-anchor="start">逻辑页表</text>
+<text x="550" y="265" font-size="25" fill="#112f39" font-weight="700" text-anchor="start">物理 KV 页池</text>
+<text x="1216" y="265" font-size="20" fill="#466472" font-weight="400" text-anchor="end">每格一个位置</text>
+<text x="54" y="344" font-size="28" fill="#112f39" font-weight="700" text-anchor="start">A</text>
+<rect x="106" y="304" width="80" height="66" rx="8" fill="#037c72"/>
+<text x="146" y="347" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P0</text>
+<rect x="199" y="304" width="80" height="66" rx="8" fill="#037c72"/>
+<text x="239" y="347" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P1</text>
+<rect x="292" y="304" width="80" height="66" rx="8" fill="#3f5899"/>
+<text x="332" y="347" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P2</text>
+<rect x="385" y="304" width="80" height="66" rx="8" fill="#3f5899"/>
+<text x="425" y="347" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P3</text>
+<text x="146" y="406" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">0–3</text>
+<text x="239" y="406" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">4–7</text>
+<text x="332" y="406" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">8–11</text>
+<text x="425" y="406" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">12</text>
+<text x="54" y="468" font-size="28" fill="#112f39" font-weight="700" text-anchor="start">B</text>
+<rect x="106" y="428" width="80" height="66" rx="8" fill="#037c72"/>
+<text x="146" y="471" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P0</text>
+<rect x="199" y="428" width="80" height="66" rx="8" fill="#037c72"/>
+<text x="239" y="471" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P1</text>
+<rect x="292" y="428" width="80" height="66" rx="8" fill="#ba4919"/>
+<text x="332" y="471" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P4</text>
+<rect x="385" y="428" width="80" height="66" rx="8" fill="#ba4919"/>
+<text x="425" y="471" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">P5</text>
+<text x="146" y="530" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">0–3</text>
+<text x="239" y="530" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">4–7</text>
+<text x="332" y="530" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">8–11</text>
+<text x="425" y="530" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">12</text>
+<path d="M503 260 L503 604" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="546" y="319" font-size="23" fill="#037c72" font-weight="700" text-anchor="start">P0</text>
+<text x="599" y="319" font-size="20" fill="#466472" font-weight="400" text-anchor="start">共享 × 2</text>
+<rect x="546" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="567" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">0</text>
+<rect x="594" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="615" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="642" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="663" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<rect x="690" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="711" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="775" y="319" font-size="23" fill="#037c72" font-weight="700" text-anchor="start">P1</text>
+<text x="828" y="319" font-size="20" fill="#466472" font-weight="400" text-anchor="start">共享 × 2</text>
+<rect x="775" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="796" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<rect x="823" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="844" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<rect x="871" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="892" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<rect x="919" y="339" width="42" height="49" rx="5" fill="#037c72"/>
+<text x="940" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">7</text>
+<text x="1004" y="319" font-size="23" fill="#3f5899" font-weight="700" text-anchor="start">P2</text>
+<text x="1057" y="319" font-size="20" fill="#466472" font-weight="400" text-anchor="start">A 独占</text>
+<rect x="1004" y="339" width="42" height="49" rx="5" fill="#3f5899"/>
+<text x="1025" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">8</text>
+<rect x="1052" y="339" width="42" height="49" rx="5" fill="#3f5899"/>
+<text x="1073" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">9</text>
+<rect x="1100" y="339" width="42" height="49" rx="5" fill="#3f5899"/>
+<text x="1121" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">10</text>
+<rect x="1148" y="339" width="42" height="49" rx="5" fill="#3f5899"/>
+<text x="1169" y="371" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">11</text>
+<text x="546" y="462" font-size="23" fill="#3f5899" font-weight="700" text-anchor="start">P3</text>
+<text x="599" y="462" font-size="20" fill="#466472" font-weight="400" text-anchor="start">A 独占</text>
+<rect x="546" y="482" width="42" height="49" rx="5" fill="#3f5899"/>
+<text x="567" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">12</text>
+<rect x="594" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<rect x="642" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<rect x="690" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<text x="775" y="462" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">P4</text>
+<text x="828" y="462" font-size="20" fill="#466472" font-weight="400" text-anchor="start">B 独占</text>
+<rect x="775" y="482" width="42" height="49" rx="5" fill="#ba4919"/>
+<text x="796" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">8</text>
+<rect x="823" y="482" width="42" height="49" rx="5" fill="#ba4919"/>
+<text x="844" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">9</text>
+<rect x="871" y="482" width="42" height="49" rx="5" fill="#ba4919"/>
+<text x="892" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">10</text>
+<rect x="919" y="482" width="42" height="49" rx="5" fill="#ba4919"/>
+<text x="940" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">11</text>
+<text x="1004" y="462" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">P5</text>
+<text x="1057" y="462" font-size="20" fill="#466472" font-weight="400" text-anchor="start">B 独占</text>
+<rect x="1004" y="482" width="42" height="49" rx="5" fill="#ba4919"/>
+<text x="1025" y="514" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle">12</text>
+<rect x="1052" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<rect x="1100" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<rect x="1148" y="482" width="42" height="49" rx="5" fill="#e1e9eb"/>
+<text x="53" y="613" font-size="22" fill="#466472" font-weight="400" text-anchor="start">灰格是尾部空位。位置 8 和 9 的内容相同，但与不同的后缀共用一页，因此各存一份。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">A 退出时回收 P2、P3。P0、P1 的引用计数从 2 变为 1，B 仍可继续使用。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">w04.py</text>
+</g></svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">更小的权重，代价落在哪些样本上？</title><desc id="desc">手写数字分类 · 同一批 400 张测试图 · 每种方法 5 次训练结果配对 · 字节数含偏置与元数据</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">05    /    COMPRESSION    /    PTQ</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">更小的权重，代价落在哪些样本上？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">手写数字分类 · 同一批 400 张测试图 · 每种方法 5 次训练结果配对 · 字节数含偏置与元数据</text>
+<text x="48" y="264" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">编码</text>
+<text x="265" y="264" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">传输体积  /  B</text>
+<text x="805" y="264" font-size="24" fill="#112f39" font-weight="700" text-anchor="middle">准确率</text>
+<text x="1090" y="264" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">相对 FP32 的百分点变化</text>
+<path d="M1112 285 L1112 565" stroke="#466472" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+<text x="47" y="319" font-size="23" fill="#3f5899" font-weight="700" text-anchor="start">FP32</text>
+<rect x="262" y="300" width="335.0" height="23" rx="4" fill="#3f5899"/>
+<text x="710" y="319" font-size="22" fill="#112f39" font-weight="600" text-anchor="end">19,252</text>
+<text x="805" y="319" font-size="22" fill="#3f5899" font-weight="700" text-anchor="middle">96.95%</text>
+<path d="M1112.0 311 L1112.0 311" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1112.0" cy="311" r="9" fill="#3f5899"/>
+<text x="47" y="376" font-size="23" fill="#466472" font-weight="700" text-anchor="start">W8 逐行</text>
+<rect x="262" y="357" width="92.92021608144609" height="23" rx="4" fill="#466472"/>
+<text x="710" y="376" font-size="22" fill="#112f39" font-weight="600" text-anchor="end">5,340</text>
+<text x="805" y="376" font-size="22" fill="#466472" font-weight="700" text-anchor="middle">97.00%</text>
+<path d="M1112.0 368 L1147.1 368" stroke="#466472" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1117.85" cy="368" r="9" fill="#466472"/>
+<text x="47" y="433" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">W4 整张量</text>
+<rect x="262" y="414" width="46.70371909412009" height="23" rx="4" fill="#ba4919"/>
+<text x="710" y="433" font-size="22" fill="#112f39" font-weight="600" text-anchor="end">2,684</text>
+<text x="805" y="433" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">96.65%</text>
+<path d="M936.5 425 L1194.0462499999992 425" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1076.9" cy="425" r="9" fill="#ba4919"/>
+<text x="47" y="490" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">W4 逐行</text>
+<rect x="262" y="471" width="51.71514647828797" height="23" rx="4" fill="#ba4919"/>
+<text x="710" y="490" font-size="22" fill="#112f39" font-weight="600" text-anchor="end">2,972</text>
+<text x="805" y="490" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">96.50%</text>
+<path d="M948.2 482 L1141.25 482" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1059.35" cy="482" r="9" fill="#ba4919"/>
+<text x="47" y="547" font-size="23" fill="#037c72" font-weight="700" text-anchor="start">W4 逐行校准</text>
+<rect x="262" y="528" width="51.71514647828797" height="23" rx="4" fill="#037c72"/>
+<text x="710" y="547" font-size="22" fill="#112f39" font-weight="600" text-anchor="end">2,972</text>
+<text x="805" y="547" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">96.90%</text>
+<path d="M1018.4 539 L1199.75 539" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1106.15" cy="539" r="9" fill="#037c72"/>
+<text x="936.5" y="590" font-size="19" fill="#466472" font-weight="400" text-anchor="middle">-1.5</text>
+<text x="995" y="590" font-size="19" fill="#466472" font-weight="400" text-anchor="middle">-1</text>
+<text x="1053.5" y="590" font-size="19" fill="#466472" font-weight="400" text-anchor="middle">-0.5</text>
+<text x="1112" y="590" font-size="19" fill="#466472" font-weight="400" text-anchor="middle">0</text>
+<text x="1170.5" y="590" font-size="19" fill="#466472" font-weight="400" text-anchor="middle">0.5</text>
+<text x="48" y="616" font-size="22" fill="#466472" font-weight="400" text-anchor="start">横线为配对重采样的近似 95% 区间。末行点估计 −0.05，区间从 −0.80 到 +0.75。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">平均准确率接近基线。单看数字 8，逐行校准后仍由 98.5% 降到 96.5%。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">ptq.json</text>
+</g></svg>

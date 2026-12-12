@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">缓存命中最多的策略，首字也最快吗？</title><desc id="desc">Mooncake 工具轨迹 · 23,608 个请求 · 三副本排队模拟 · 两种到达速度 · 首字时限 800 ms</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">09    /    TRAFFIC    /    ROUTING</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">缓存命中最多的策略，首字也最快吗？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">Mooncake 工具轨迹 · 23,608 个请求 · 三副本排队模拟 · 两种到达速度 · 首字时限 800 ms</text>
+<text x="49" y="270" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">策略</text>
+<text x="374" y="270" font-size="23" fill="#112f39" font-weight="700" text-anchor="middle">输入复用率</text>
+<text x="894" y="270" font-size="23" fill="#112f39" font-weight="700" text-anchor="middle">首字达标率   /   原时钟与两倍速</text>
+<text x="51" y="333" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">轮询</text>
+<text x="374" y="321" font-size="21" fill="#037c72" font-weight="600" text-anchor="middle">35.13%</text>
+<rect x="540" y="307" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="307" width="400.1355472721112" height="17" rx="3" fill="#037c72"/>
+<text x="1218" y="321" font-size="21" fill="#037c72" font-weight="600" text-anchor="end">66.69%</text>
+<text x="374" y="347" font-size="21" fill="#3f5899" font-weight="600" text-anchor="middle">35.13%</text>
+<rect x="540" y="333" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="333" width="246.95865808200608" height="17" rx="3" fill="#3f5899"/>
+<text x="1218" y="347" font-size="21" fill="#3f5899" font-weight="600" text-anchor="end">41.16%</text>
+<text x="51" y="411" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">最短队列</text>
+<text x="374" y="399" font-size="21" fill="#037c72" font-weight="600" text-anchor="middle">35.10%</text>
+<rect x="540" y="385" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="385" width="402.4991528295493" height="17" rx="3" fill="#037c72"/>
+<text x="1218" y="399" font-size="21" fill="#037c72" font-weight="600" text-anchor="end">67.08%</text>
+<text x="374" y="425" font-size="21" fill="#3f5899" font-weight="600" text-anchor="middle">35.14%</text>
+<rect x="540" y="411" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="411" width="285.23381904439174" height="17" rx="3" fill="#3f5899"/>
+<text x="1218" y="425" font-size="21" fill="#3f5899" font-weight="600" text-anchor="end">47.54%</text>
+<text x="51" y="489" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">前缀优先</text>
+<text x="374" y="477" font-size="21" fill="#037c72" font-weight="600" text-anchor="middle">35.65%</text>
+<rect x="540" y="463" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="463" width="395.33209081667235" height="17" rx="3" fill="#037c72"/>
+<text x="1218" y="477" font-size="21" fill="#037c72" font-weight="600" text-anchor="end">65.89%</text>
+<text x="374" y="503" font-size="21" fill="#3f5899" font-weight="600" text-anchor="middle">35.60%</text>
+<rect x="540" y="489" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="489" width="277.228058285327" height="17" rx="3" fill="#3f5899"/>
+<text x="1218" y="503" font-size="21" fill="#3f5899" font-weight="600" text-anchor="end">46.20%</text>
+<text x="51" y="567" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">估算成本</text>
+<text x="374" y="555" font-size="21" fill="#037c72" font-weight="600" text-anchor="middle">35.47%</text>
+<rect x="540" y="541" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="541" width="455.64215520162657" height="17" rx="3" fill="#037c72"/>
+<text x="1218" y="555" font-size="21" fill="#037c72" font-weight="600" text-anchor="end">75.94%</text>
+<text x="374" y="581" font-size="21" fill="#3f5899" font-weight="600" text-anchor="middle">35.47%</text>
+<rect x="540" y="567" width="600" height="17" rx="3" fill="#eff4f4"/>
+<rect x="540" y="567" width="350.8556421552016" height="17" rx="3" fill="#3f5899"/>
+<text x="1218" y="581" font-size="21" fill="#3f5899" font-weight="600" text-anchor="end">58.48%</text>
+<text x="50" y="618" font-size="22" fill="#466472" font-weight="400" text-anchor="start">每组上行是原始到达时钟，下行把间隔减半。输入复用率变化很小，达标率却大幅下降。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">成本路由把排队也计入决策。先验证服务时间假设，再讨论真实集群的收益。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">routing.json</text>
+</g></svg>

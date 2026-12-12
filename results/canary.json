@@ -1,0 +1,231 @@
+{
+  "seed": 17,
+  "bootstrap_draws": 2000,
+  "harm_margin": 0.01,
+  "min_complete_devices": 30,
+  "devices": {
+    "current": 144,
+    "legacy": 48
+  },
+  "rows_per_device": 20,
+  "affected_legacy": 20,
+  "stale_decision_rejected": true,
+  "offline": {
+    "cohort": "offline",
+    "hour": 96,
+    "labels": 3840,
+    "coverage": 1.0,
+    "groups": {
+      "current": {
+        "devices": 144,
+        "rows": 2880,
+        "base_brier": 0.12930555555555556,
+        "candidate_brier": 0.08861111111111111,
+        "delta": -0.04069444444444445,
+        "device_ci": [
+          -0.04527777777777778,
+          -0.035972222222222225
+        ],
+        "row_ci": [
+          -0.045000000000000005,
+          -0.036388888888888894
+        ]
+      },
+      "legacy": {
+        "devices": 48,
+        "rows": 960,
+        "base_brier": 0.13416666666666668,
+        "candidate_brier": 0.09833333333333334,
+        "delta": -0.03583333333333334,
+        "device_ci": [
+          -0.0425,
+          -0.029166666666666664
+        ],
+        "row_ci": [
+          -0.043333333333333335,
+          -0.0275
+        ]
+      }
+    },
+    "overall": {
+      "devices": 192,
+      "rows": 3840,
+      "base_brier": 0.13052083333333334,
+      "candidate_brier": 0.09104166666666667,
+      "delta": -0.03947916666666666,
+      "device_ci": [
+        -0.04322916666666667,
+        -0.035729166666666666
+      ],
+      "row_ci": [
+        -0.043333333333333335,
+        -0.035833333333333335
+      ]
+    },
+    "decision": "PROMOTE",
+    "reason": "benefit_and_guardrails"
+  },
+  "early": {
+    "cohort": "canary",
+    "hour": 24,
+    "labels": 2880,
+    "coverage": 0.75,
+    "groups": {
+      "current": {
+        "devices": 144,
+        "rows": 2880,
+        "base_brier": 0.12833333333333335,
+        "candidate_brier": 0.08666666666666667,
+        "delta": -0.041666666666666685,
+        "device_ci": [
+          -0.046388888888888896,
+          -0.03680555555555556
+        ],
+        "row_ci": [
+          -0.04611111111111112,
+          -0.0375
+        ]
+      },
+      "legacy": null
+    },
+    "overall": {
+      "devices": 144,
+      "rows": 2880,
+      "base_brier": 0.12833333333333335,
+      "candidate_brier": 0.08666666666666667,
+      "delta": -0.041666666666666685,
+      "device_ci": [
+        -0.046388888888888896,
+        -0.03680555555555556
+      ],
+      "row_ci": [
+        -0.04611111111111112,
+        -0.0375
+      ]
+    },
+    "decision": "HOLD",
+    "reason": "insufficient_devices",
+    "route": {
+      "bundle": "model-b/features-2/threshold-0.5",
+      "candidate_percent": 5
+    }
+  },
+  "mature": {
+    "cohort": "canary",
+    "hour": 96,
+    "labels": 3840,
+    "coverage": 1.0,
+    "groups": {
+      "current": {
+        "devices": 144,
+        "rows": 2880,
+        "base_brier": 0.12833333333333335,
+        "candidate_brier": 0.08666666666666667,
+        "delta": -0.041666666666666685,
+        "device_ci": [
+          -0.046388888888888896,
+          -0.03680555555555556
+        ],
+        "row_ci": [
+          -0.04611111111111112,
+          -0.0375
+        ]
+      },
+      "legacy": {
+        "devices": 48,
+        "rows": 960,
+        "base_brier": 0.12833333333333333,
+        "candidate_brier": 0.22316666666666662,
+        "delta": 0.0948333333333333,
+        "device_ci": [
+          0.05134999999999998,
+          0.1434833333333333
+        ],
+        "row_ci": [
+          0.08156333333333328,
+          0.11008666666666662
+        ]
+      }
+    },
+    "overall": {
+      "devices": 192,
+      "rows": 3840,
+      "base_brier": 0.12833333333333333,
+      "candidate_brier": 0.12079166666666666,
+      "delta": -0.007541666666666669,
+      "device_ci": [
+        -0.019341666666666677,
+        0.004187499999999983
+      ],
+      "row_ci": [
+        -0.012317500000000014,
+        -0.0026733333333333496
+      ]
+    },
+    "decision": "ROLLBACK",
+    "reason": "segment_harm",
+    "route": {
+      "bundle": "model-a/features-1/threshold-0.5",
+      "candidate_percent": 0
+    }
+  },
+  "patched": {
+    "cohort": "patched",
+    "hour": 96,
+    "labels": 3840,
+    "coverage": 1.0,
+    "groups": {
+      "current": {
+        "devices": 144,
+        "rows": 2880,
+        "base_brier": 0.13305555555555554,
+        "candidate_brier": 0.09611111111111112,
+        "delta": -0.03694444444444442,
+        "device_ci": [
+          -0.04180555555555556,
+          -0.03194444444444444
+        ],
+        "row_ci": [
+          -0.041666666666666664,
+          -0.0325
+        ]
+      },
+      "legacy": {
+        "devices": 48,
+        "rows": 960,
+        "base_brier": 0.13083333333333333,
+        "candidate_brier": 0.09166666666666666,
+        "delta": -0.03916666666666667,
+        "device_ci": [
+          -0.04583333333333334,
+          -0.032499999999999994
+        ],
+        "row_ci": [
+          -0.04708333333333334,
+          -0.031249999999999997
+        ]
+      }
+    },
+    "overall": {
+      "devices": 192,
+      "rows": 3840,
+      "base_brier": 0.1325,
+      "candidate_brier": 0.095,
+      "delta": -0.037500000000000006,
+      "device_ci": [
+        -0.0415625,
+        -0.03333333333333333
+      ],
+      "row_ci": [
+        -0.04125,
+        -0.033541666666666664
+      ]
+    },
+    "decision": "PROMOTE",
+    "reason": "benefit_and_guardrails",
+    "route": {
+      "bundle": "model-c/features-3/threshold-0.5",
+      "candidate_percent": 25
+    }
+  }
+}

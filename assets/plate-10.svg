@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">标签都到齐了，结论为什么还会反转？</title><desc id="desc">合成设备数据 · 候选减基线的 Brier 差值 · 越低越好 · 圆点是估计值，横线是重采样区间</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">10    /    DEPLOYMENT    /    CANARY</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">标签都到齐了，结论为什么还会反转？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成设备数据 · 候选减基线的 Brier 差值 · 越低越好 · 圆点是估计值，横线是重采样区间</text>
+<text x="339.5" y="259" font-size="21" fill="#466472" font-weight="500" text-anchor="middle">-0.05</text>
+<path d="M339.5 275 L339.5 573" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="542" y="259" font-size="21" fill="#466472" font-weight="500" text-anchor="middle">0.00</text>
+<path d="M542 275 L542 573" stroke="#112f39" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="744.5" y="259" font-size="21" fill="#466472" font-weight="500" text-anchor="middle">0.05</text>
+<path d="M744.5 275 L744.5 573" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="947.0" y="259" font-size="21" fill="#466472" font-weight="500" text-anchor="middle">0.10</text>
+<path d="M947.0 275 L947.0 573" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1149.5" y="259" font-size="21" fill="#466472" font-weight="500" text-anchor="middle">0.15</text>
+<path d="M1149.5 275 L1149.5 573" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M582.5 275 L582.5 573" stroke="#ba4919" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+<text x="49" y="312" font-size="23" fill="#112f39" font-weight="600" text-anchor="start">24 h  已成熟设备</text>
+<path d="M354.125 306 L392.9375 306" stroke="#3f5899" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M354.125 298 L354.125 314" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M392.9375 298 L392.9375 314" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="373.2499999999999" cy="306" r="10" fill="#3f5899"/>
+<text x="414.9375" y="313" font-size="21" fill="#3f5899" font-weight="700" text-anchor="start">-0.0417</text>
+<text x="49" y="372" font-size="23" fill="#112f39" font-weight="600" text-anchor="start">96 h  逐行抽样</text>
+<path d="M492.11412499999994 366 L531.1729999999999 366" stroke="#3f5899" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M492.11412499999994 358 L492.11412499999994 374" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M531.1729999999999 358 L531.1729999999999 374" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="511.45625" cy="366" r="10" fill="#3f5899"/>
+<text x="553.1729999999999" y="373" font-size="21" fill="#3f5899" font-weight="700" text-anchor="start">-0.0075</text>
+<text x="49" y="432" font-size="23" fill="#112f39" font-weight="600" text-anchor="start">96 h  按设备抽样</text>
+<path d="M463.66625 426 L558.9593749999999 426" stroke="#3f5899" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M463.66625 418 L463.66625 434" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M558.9593749999999 418 L558.9593749999999 434" stroke="#3f5899" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="511.45625" cy="426" r="10" fill="#3f5899"/>
+<text x="580.9593749999999" y="433" font-size="21" fill="#3f5899" font-weight="700" text-anchor="start">-0.0075</text>
+<text x="49" y="492" font-size="23" fill="#112f39" font-weight="600" text-anchor="start">96 h  仅老设备</text>
+<path d="M749.9675 486 L1123.1074999999998 486" stroke="#ba4919" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M749.9675 478 L749.9675 494" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M1123.1074999999998 478 L1123.1074999999998 494" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="926.0749999999998" cy="486" r="10" fill="#ba4919"/>
+<text x="1145.1074999999998" y="464" font-size="21" fill="#ba4919" font-weight="700" text-anchor="end">+0.0948</text>
+<text x="49" y="552" font-size="23" fill="#112f39" font-weight="600" text-anchor="start">修复后  老设备</text>
+<path d="M356.375 546 L410.375 546" stroke="#037c72" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M356.375 538 L356.375 554" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M410.375 538 L410.375 554" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="383.375" cy="546" r="10" fill="#037c72"/>
+<text x="432.375" y="553" font-size="21" fill="#037c72" font-weight="700" text-anchor="start">-0.0392</text>
+<text x="52" y="612" font-size="22" fill="#466472" font-weight="400" text-anchor="start">竖虚线是课堂损害阈值 +0.01。老设备的整个区间都超过它，即使总体均值看起来略有改善。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">设备内记录彼此相关。改用设备重采样，保留版本分组，避免把多次上报误当成独立证据。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">canary.json</text>
+</g></svg>

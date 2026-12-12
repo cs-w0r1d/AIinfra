@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">第 4 步损失相同，训练就恢复了吗？</title><desc id="desc">双进程 Gloo · 第 3 步落盘 · 在新进程中恢复第 4 至 8 步 · 格内数字是首次偏离的训练步</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">02    /    DISTRIBUTED    /    CHECKPOINT</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">第 4 步损失相同，训练就恢复了吗？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">双进程 Gloo · 第 3 步落盘 · 在新进程中恢复第 4 至 8 步 · 格内数字是首次偏离的训练步</text>
+<text x="362" y="274" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">样本编号</text>
+<text x="552" y="274" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">随机状态</text>
+<text x="742" y="274" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">平均损失</text>
+<text x="932" y="274" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">Adam 状态</text>
+<text x="1122" y="274" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">更新后权重</text>
+<text x="50" y="338" font-size="24" fill="#112f39" font-weight="600" text-anchor="start">完整恢复</text>
+<rect x="276" y="296" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="362" y="335" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="466" y="296" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="552" y="335" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="656" y="296" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="742" y="335" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="846" y="296" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="932" y="335" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="1036" y="296" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="1122" y="335" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<text x="50" y="411" font-size="24" fill="#112f39" font-weight="600" text-anchor="start">缺随机状态</text>
+<rect x="276" y="369" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="362" y="408" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="466" y="369" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="552" y="408" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="656" y="369" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="742" y="408" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="846" y="369" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="932" y="408" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="1036" y="369" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="1122" y="408" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<text x="50" y="484" font-size="24" fill="#112f39" font-weight="600" text-anchor="start">缺数据游标</text>
+<rect x="276" y="442" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="362" y="481" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="466" y="442" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="552" y="481" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="656" y="442" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="742" y="481" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="846" y="442" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="932" y="481" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="1036" y="442" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="1122" y="481" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<text x="50" y="557" font-size="24" fill="#112f39" font-weight="600" text-anchor="start">缺优化器状态</text>
+<rect x="276" y="515" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="362" y="554" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="466" y="515" width="172" height="59" rx="9" fill="#dcf3ed"/>
+<text x="552" y="554" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">一致</text>
+<rect x="656" y="515" width="172" height="59" rx="9" fill="#e2eafa"/>
+<text x="742" y="554" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">第 5 步</text>
+<rect x="846" y="515" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="932" y="554" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<rect x="1036" y="515" width="172" height="59" rx="9" fill="#ffe6cf"/>
+<text x="1122" y="554" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">第 4 步</text>
+<text x="52" y="615" font-size="23" fill="#466472" font-weight="400" text-anchor="start">末行从右向左读。第 4 步更新改变了参数，第 5 步前向才用上这份参数。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">排查顺序：先对齐样本和随机状态，再比优化器与权重摘要，最后看损失曲线。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">restart.json</text>
+</g></svg>

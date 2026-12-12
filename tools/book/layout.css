@@ -1,0 +1,10 @@
+#stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px;margin:16px 0}
+#stages div{font-size:14px;line-height:1.6;padding:13px 6px;border-radius:7px;text-align:center}
+#stages b{font-size:15px;display:block;color:inherit}
+.bad{background:#ffe5d1;color:#9a4018}.ok{background:#d4ece6;color:#07574f}
+.preset{display:flex;gap:10px}.preset button{font-size:14px;color:#07574f;padding:4px 12px;background:white;border:1px solid #599d93;border-radius:6px}
+.preset button:hover{background:#ddf5ed}.slices{display:flex;overflow:hidden;border-radius:5px;margin:7px 0}.slices div{height:17px;background:#047d72}.slices div:nth-child(2){background:#ba4919}.slices div:last-child{background:#466472}
+#bands{font-size:14px}figure.plate{padding:0;margin:1.6em auto;background:#f6f9f8;overflow:hidden}figure.plate img{display:block;margin:auto;width:100%}figure.plate figcaption{margin:7px 14px 10px}#README .plate:first-of-type{margin-top:0}
+#README h1{margin-bottom:18px}#hero{padding:18px 24px;margin:14px 0}#hero b{font-size:20px}
+#hero a{margin-top:10px}#hero svg{max-width:180px}
+.tool select{font-size:14px;max-width:70%}.tool label{clear:both}

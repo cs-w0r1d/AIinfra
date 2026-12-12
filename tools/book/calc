@@ -1,0 +1,5 @@
+<section class="tool"><b>实验台 · KV 显存估算</b><p>假设 32 层、头维 128、BF16，完整保留每层 K 与 V。拖动查看总量，忽略页对齐、共享与模型权重。</p>
+<label>每条序列的 token 数 <output id="lenVal"></output><input id="length" type="range" min="512" max="32768" value="8192" step="512"></label>
+<label>并发序列 <output id="batchVal"></output><input id="batch" type="range" min="1" max="32" value="4"></label>
+<label>KV 头数 <select id="heads"><option>1</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+<strong id="memory" aria-live="polite"></strong></section>

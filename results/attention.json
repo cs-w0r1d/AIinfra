@@ -1,0 +1,951 @@
+{
+  "environment": {
+    "torch": "2.8.0+cpu",
+    "python": "3.12.14",
+    "machine": "x86_64",
+    "device": "cpu",
+    "dtype": "float32",
+    "intraop_threads": 1,
+    "interop_threads": 1
+  },
+  "settings": {
+    "batch": 1,
+    "heads": 2,
+    "head_dim": 64,
+    "tile": 64,
+    "seed": 42,
+    "warmup": 5,
+    "repeats": 31
+  },
+  "measurement": "perf_counter_ns, one call per method per shuffled round, inclusive quartiles",
+  "memory": "Separate CPU profiler pass. Positive per-event net self bytes, not peak RSS.",
+  "cases": [
+    {
+      "case": "prefill",
+      "q_tokens": 513,
+      "kv_tokens": 513,
+      "causal": true,
+      "round_order": [
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ]
+      ],
+      "methods": {
+        "materialize": {
+          "max_abs_error": 6.703762430448901e-07,
+          "q1_us": 2767.2219999999998,
+          "median_us": 2882.753,
+          "q3_us": 3012.3289999999997,
+          "samples_ns": [
+            2592174,
+            2630190,
+            2598984,
+            3066544,
+            2869753,
+            2839689,
+            3311625,
+            2882753,
+            3235422,
+            2944003,
+            2534128,
+            2786911,
+            3132751,
+            2688927,
+            2776726,
+            3476568,
+            2958114,
+            2924874,
+            3406044,
+            2775484,
+            2786360,
+            2747092,
+            2758960,
+            2936983,
+            2950653,
+            2934087,
+            3349712,
+            2899096,
+            2683028,
+            3149486,
+            2853870
+          ],
+          "profile": {
+            "aten_events": 55,
+            "bmm_calls": 2,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 5012030,
+            "largest_positive_self_cpu_bytes": 2105352,
+            "output_bytes": 262656
+          }
+        },
+        "online": {
+          "max_abs_error": 6.852774042387377e-07,
+          "q1_us": 3457.335,
+          "median_us": 3602.354,
+          "q3_us": 3803.0795,
+          "samples_ns": [
+            3325255,
+            3041817,
+            3573150,
+            3623666,
+            3585619,
+            4017156,
+            3499392,
+            3327449,
+            3618177,
+            3543046,
+            3151469,
+            3716887,
+            3177327,
+            3445182,
+            3942736,
+            5008258,
+            3756921,
+            3289322,
+            5362129,
+            3584037,
+            4069253,
+            3613280,
+            3469488,
+            3639118,
+            3559751,
+            3849238,
+            3888797,
+            4630701,
+            3666558,
+            3298526,
+            3602354
+          ],
+          "profile": {
+            "aten_events": 2782,
+            "bmm_calls": 90,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 3039752,
+            "largest_positive_self_cpu_bytes": 262656,
+            "output_bytes": 262656
+          }
+        },
+        "sdpa": {
+          "max_abs_error": 7.001785654325854e-07,
+          "q1_us": 1803.7105000000001,
+          "median_us": 1892.341,
+          "q3_us": 1991.222,
+          "samples_ns": [
+            2200986,
+            1834155,
+            1830040,
+            2005969,
+            1882697,
+            1781348,
+            2008833,
+            1921204,
+            1899853,
+            1774838,
+            1796721,
+            1751163,
+            1797922,
+            1731444,
+            2010145,
+            2062212,
+            1929477,
+            1742981,
+            1901444,
+            1813165,
+            1976475,
+            1851151,
+            1962335,
+            1923878,
+            2334854,
+            1857450,
+            1809499,
+            1892341,
+            1794968,
+            2019139,
+            2124213
+          ],
+          "profile": {
+            "aten_events": 19,
+            "bmm_calls": 0,
+            "attention_ops": {
+              "aten::scaled_dot_product_attention": 1,
+              "aten::_scaled_dot_product_flash_attention_for_cpu": 1
+            },
+            "sum_positive_self_cpu_bytes": 414728,
+            "largest_positive_self_cpu_bytes": 262656,
+            "output_bytes": 262656
+          }
+        }
+      }
+    },
+    {
+      "case": "dense",
+      "q_tokens": 513,
+      "kv_tokens": 513,
+      "causal": false,
+      "round_order": [
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ]
+      ],
+      "methods": {
+        "materialize": {
+          "max_abs_error": 2.4855455180161634e-07,
+          "q1_us": 2011.2514999999999,
+          "median_us": 2101.31,
+          "q3_us": 2201.8985000000002,
+          "samples_ns": [
+            2057325,
+            2316036,
+            1933282,
+            2029684,
+            2039509,
+            1977236,
+            2681075,
+            2021432,
+            2021692,
+            1939221,
+            2157543,
+            2005779,
+            1930217,
+            8793561,
+            8187788,
+            5084961,
+            2601177,
+            2053399,
+            2229359,
+            1997957,
+            2008222,
+            3296438,
+            2147327,
+            2101310,
+            2122982,
+            2174438,
+            2163351,
+            2014281,
+            2120448,
+            2111645,
+            2007802
+          ],
+          "profile": {
+            "aten_events": 35,
+            "bmm_calls": 2,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 4473372,
+            "largest_positive_self_cpu_bytes": 2105352,
+            "output_bytes": 262656
+          }
+        },
+        "online": {
+          "max_abs_error": 2.4477355846375115e-07,
+          "q1_us": 4945.981,
+          "median_us": 5200.942,
+          "q3_us": 6043.109,
+          "samples_ns": [
+            4833661,
+            4748375,
+            4790918,
+            5198087,
+            4787072,
+            4858767,
+            5506623,
+            4929170,
+            5102808,
+            5184177,
+            5263374,
+            5647690,
+            4960998,
+            16294576,
+            29033426,
+            8439810,
+            7189495,
+            6122652,
+            6048502,
+            4827601,
+            5200942,
+            5542025,
+            5946201,
+            6037716,
+            4965434,
+            5072953,
+            4930964,
+            5290073,
+            6166987,
+            6199004,
+            5126271
+          ],
+          "profile": {
+            "aten_events": 4574,
+            "bmm_calls": 162,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 5188520,
+            "largest_positive_self_cpu_bytes": 262656,
+            "output_bytes": 262656
+          }
+        },
+        "sdpa": {
+          "max_abs_error": 2.894770420452941e-07,
+          "q1_us": 1792.7645,
+          "median_us": 1818.532,
+          "q3_us": 1960.9575,
+          "samples_ns": [
+            1875827,
+            1771804,
+            1798864,
+            1781658,
+            1800977,
+            1817301,
+            2066989,
+            1883579,
+            1787417,
+            1738324,
+            1808007,
+            1746707,
+            1912601,
+            3130418,
+            2956872,
+            2102040,
+            2270438,
+            1810090,
+            1807826,
+            1957988,
+            1776781,
+            1884460,
+            2027992,
+            1818532,
+            1769930,
+            1972499,
+            1852222,
+            1742490,
+            1798112,
+            1954223,
+            1963927
+          ],
+          "profile": {
+            "aten_events": 19,
+            "bmm_calls": 0,
+            "attention_ops": {
+              "aten::scaled_dot_product_attention": 1,
+              "aten::_scaled_dot_product_flash_attention_for_cpu": 1
+            },
+            "sum_positive_self_cpu_bytes": 414728,
+            "largest_positive_self_cpu_bytes": 262656,
+            "output_bytes": 262656
+          }
+        }
+      }
+    },
+    {
+      "case": "decode",
+      "q_tokens": 1,
+      "kv_tokens": 513,
+      "causal": true,
+      "round_order": [
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "materialize",
+          "online",
+          "sdpa"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "materialize",
+          "sdpa",
+          "online"
+        ],
+        [
+          "online",
+          "sdpa",
+          "materialize"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ],
+        [
+          "sdpa",
+          "online",
+          "materialize"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "online",
+          "materialize",
+          "sdpa"
+        ],
+        [
+          "sdpa",
+          "materialize",
+          "online"
+        ]
+      ],
+      "methods": {
+        "materialize": {
+          "max_abs_error": 8.524198842618791e-08,
+          "q1_us": 51.1505,
+          "median_us": 54.621,
+          "q3_us": 64.931,
+          "samples_ns": [
+            49793,
+            63674,
+            54470,
+            62713,
+            58607,
+            54511,
+            59467,
+            48452,
+            105445,
+            54621,
+            47169,
+            59668,
+            111024,
+            54371,
+            52508,
+            52678,
+            48131,
+            204452,
+            66188,
+            54451,
+            53018,
+            63003,
+            48271,
+            84505,
+            82232,
+            69753,
+            47340,
+            121540,
+            48431,
+            55572,
+            46058
+          ],
+          "profile": {
+            "aten_events": 55,
+            "bmm_calls": 2,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 13886,
+            "largest_positive_self_cpu_bytes": 4104,
+            "output_bytes": 512
+          }
+        },
+        "online": {
+          "max_abs_error": 3.255062593771063e-08,
+          "q1_us": 300.0025,
+          "median_us": 369.435,
+          "q3_us": 439.0875,
+          "samples_ns": [
+            367412,
+            352640,
+            400981,
+            488911,
+            544734,
+            438276,
+            685371,
+            273874,
+            330998,
+            386750,
+            439899,
+            484715,
+            370036,
+            289938,
+            312832,
+            267665,
+            267545,
+            655117,
+            335625,
+            359230,
+            453219,
+            277539,
+            291951,
+            308054,
+            369435,
+            380221,
+            377397,
+            625193,
+            281395,
+            386861,
+            270018
+          ],
+          "profile": {
+            "aten_events": 508,
+            "bmm_calls": 18,
+            "attention_ops": {},
+            "sum_positive_self_cpu_bytes": 10228,
+            "largest_positive_self_cpu_bytes": 512,
+            "output_bytes": 512
+          }
+        },
+        "sdpa": {
+          "max_abs_error": 7.867078470613631e-08,
+          "q1_us": 22.7235,
+          "median_us": 26.419,
+          "q3_us": 30.575000000000003,
+          "samples_ns": [
+            19128,
+            29243,
+            27972,
+            61200,
+            27871,
+            19229,
+            26569,
+            24165,
+            18627,
+            27080,
+            19068,
+            86277,
+            35162,
+            25128,
+            26419,
+            22984,
+            23215,
+            20120,
+            29484,
+            18998,
+            25728,
+            31666,
+            26409,
+            35803,
+            32959,
+            38727,
+            22463,
+            28943,
+            90013,
+            25818,
+            19318
+          ],
+          "profile": {
+            "aten_events": 19,
+            "bmm_calls": 0,
+            "attention_ops": {
+              "aten::scaled_dot_product_attention": 1,
+              "aten::_scaled_dot_product_flash_attention_for_cpu": 1
+            },
+            "sum_positive_self_cpu_bytes": 2832,
+            "largest_positive_self_cpu_bytes": 2312,
+            "output_bytes": 512
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">做决定的那一秒，系统能读到什么？</title><desc id="desc">同一台设备，两条测量记录。横轴为相对决策时刻的秒数，彩条表示事件发生到实际可读之间的延迟。</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">07    /    ML SYSTEMS    /    POINT IN TIME</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">做决定的那一秒，系统能读到什么？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">同一台设备，两条测量记录。横轴为相对决策时刻的秒数，彩条表示事件发生到实际可读之间的延迟。</text>
+<rect x="1042" y="279" width="156" height="261" rx="0" fill="#ffe6cf"/>
+<text x="262" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-60</text>
+<path d="M262 279 L262 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="392" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-50</text>
+<path d="M392 279 L392 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="522" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-40</text>
+<path d="M522 279 L522 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="652" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-30</text>
+<path d="M652 279 L652 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="782" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-20</text>
+<path d="M782 279 L782 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="912" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">-10</text>
+<path d="M912 279 L912 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1042" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">0</text>
+<path d="M1042 279 L1042 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1172" y="260" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">10</text>
+<path d="M1172 279 L1172 540" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M1042 276 L1042 542" stroke="#ba4919" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+<text x="53" y="352" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">较早测量</text>
+<text x="53" y="385" font-size="22" fill="#466472" font-weight="400" text-anchor="start">测量值  0.2</text>
+<path d="M262 346 L652 346" stroke="#037c72" stroke-width="11" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="262" cy="346" r="14" fill="#037c72"/>
+<circle cx="262" cy="346" r="7" fill="#ffffff"/>
+<circle cx="652" cy="346" r="14" fill="#037c72"/>
+<text x="262" y="317" font-size="22" fill="#037c72" font-weight="600" text-anchor="middle">-60 s  发生</text>
+<text x="652" y="394" font-size="22" fill="#037c72" font-weight="600" text-anchor="middle">-30 s  可读</text>
+<text x="53" y="482" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">最近测量</text>
+<text x="53" y="515" font-size="22" fill="#466472" font-weight="400" text-anchor="start">测量值  1.7</text>
+<path d="M1016 476 L1120 476" stroke="#ba4919" stroke-width="11" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="1016" cy="476" r="14" fill="#ba4919"/>
+<circle cx="1016" cy="476" r="7" fill="#ffffff"/>
+<circle cx="1120" cy="476" r="14" fill="#ba4919"/>
+<text x="1016" y="447" font-size="22" fill="#ba4919" font-weight="600" text-anchor="end">-2 s  发生</text>
+<text x="1120" y="524" font-size="22" fill="#ba4919" font-weight="600" text-anchor="middle">+6 s  可读</text>
+<text x="972" y="353" font-size="23" fill="#ba4919" font-weight="700" text-anchor="end">线上决策</text>
+<path d="M985 346 L1032 346" stroke="#ba4919" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="53" y="602" font-size="23" fill="#466472" font-weight="400" text-anchor="start">回填后的离线表会选中 1.7。当时只能拿到 0.2，两条路径必须使用相同的可见性规则。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">将最新记录的写入延迟从 8 秒改为 2 秒，恰好赶上决策。再延迟 1 秒，偏差就会重现。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">w07.py</text>
+</g></svg>

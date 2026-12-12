@@ -1,0 +1,64 @@
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), by=id=>document.getElementById(id);
+const lesson=all('article'),links=all('nav a'),days=all('[data-day]');
+$('#README figure').insertAdjacentHTML('afterend','<div id="hero"><div><b>8 周 · 从算子到上线</b>每日 90 分钟　·　8 项工程实验　·　10 道编程评分题<a style="display:table" id="go" href="#plan">开始第 1 天 →</a></div><svg viewBox="0 0 220 113" aria-hidden="true"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#81b2ae" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g fill="#113e42" stroke="#88dbbe" stroke-width="1.6"><path d="M28 72 110 37 192 72 110 107Z"/><path d="M28 56 110 21 192 56 110 91Z"/><path d="M28 40 110 5 192 40 110 75Z" fill="#215d57" stroke="#cefa97"/><path d="m48.5 31.25 82 35m-61.5-43.75 82 35m-61.5-43.75 82 35m0-17.5-82 35m61.5-43.75-82 35m61.5-43.75-82 35" stroke="#cefa97" opacity=".65"/><path fill="#cefa97" d="M69 40 89.5 31.25 110 40 89.5 48.75Z"/></g></svg></div>');
+function menu(open){document.body.classList.toggle('open',open)}
+$('#menu').onclick=()=>menu(true);$('#shade').onclick=$('#close').onclick=()=>menu(false);
+$('#print').onclick=()=>window.print();
+function route(){
+ let [id,lines]=location.hash.slice(1).split(':'),a=lesson.find(e=>e.id===id)||lesson[0];
+ lesson.forEach(el=>el.hidden=el!==a);links.forEach(l=>l.classList.toggle('on',l.hash==='#'+a.id));
+ let curr=$('nav a.on');$('#loc').textContent=curr.textContent;document.title=curr.textContent+' · AI Infra';
+ menu(false);window.scrollTo(0,0);all('.line.sel').forEach(el=>el.classList.remove('sel'));
+ if(lines && /^L[0-9]+(-L[0-9]+)?$/.test(lines) && a.querySelector('pre code')){
+   let [lo,hi]=lines.match(/\d+/g).map(Number),code=a.querySelector('pre code');
+   if(!code.querySelector('.line')){
+    let items=code.innerHTML.trimEnd().split('\n');code.innerHTML='';
+    items.forEach(txt=>{let span=document.createElement('span');span.className='line';span.innerHTML=txt||' ';code.append(span)})
+   }
+   let nodes=Array.from(code.children).slice(lo-1,hi||lo);nodes.forEach(el=>el.classList.add('sel'));nodes[0]?.scrollIntoView()
+ }
+ if(!$('#search').value&&curr.offsetParent){const side=$('aside');if(curr.offsetTop<side.scrollTop||curr.offsetTop>side.scrollTop+side.clientHeight-60)side.scrollTop=curr.offsetTop-160}
+}
+window.onhashchange=route;
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.hash&&a.getAttribute('href').startsWith('#')){e.preventDefault();if(a.hash===location.hash)route();else location.hash=a.hash;menu(false)}});
+function progress(){
+ let n=days.filter(d=>d.checked).length;$('#count').textContent=n+' / 56';$('progress').value=n;
+ let next=days.find(d=>!d.checked);$('#go').textContent=!next?'复习自测 →':(n?'继续':'开始')+'第 '+next.dataset.day+' 天 →';$('#go').href=next?'#plan':'#cards'
+}
+days.forEach(d=>{let key='ai-infra-202612-d'+d.dataset.day;
+ try{d.checked=localStorage.getItem(key)==='1'}catch{}
+ d.onchange=()=>{try{localStorage.setItem(key,d.checked?'1':'0')}catch{$('.progress').title='浏览器未允许保存进度'}progress()}
+});
+progress();
+$('#go').addEventListener('click',()=>setTimeout(()=>days.find(d=>!d.checked)?.closest('li').scrollIntoView({block:'center'}),90));
+const corpus=lesson.map(e=>e.textContent.replace(/\s+/g,' '));
+$('#search').oninput=function(){
+ let q=this.value.trim().toLowerCase(),r=$('#results');r.replaceChildren();$('nav').hidden=!!q;if(!q)return;
+ corpus.forEach((t,i)=>{let at=t.toLowerCase().indexOf(q);if(at<0)return;
+ let a=document.createElement('a'),snippet=document.createElement('small');a.href='#'+lesson[i].id;a.textContent=links[i].textContent;
+ snippet.textContent=t.slice(Math.max(0,at-14),at+q.length+28);a.append(snippet);r.append(a);
+ a.onclick=()=>{$('#search').value='';$('#search').oninput();window.setTimeout(()=>{let el=Array.from(lesson[i].querySelectorAll('h1,h2,h3,p,li,summary,pre,tr')).find(c=>c.textContent.toLowerCase().includes(q));if(el){if(el.closest('details'))el.closest('details').open=true;el.scrollIntoView({block:'center'});el.animate([{backgroundColor:'#fff1aa'},{}],1800)}},80)}
+ });if(!r.childNodes.length)r.textContent='没有找到相关内容'
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);$('#search').value='';$('#search').oninput();$('#search').blur()}if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();menu(true);$('#search').focus()}});
+all('.copy').forEach(btn=>btn.onclick=async()=>{let code=btn.parentNode.nextElementSibling.firstElementChild;
+ let value=code.querySelector('.line')?Array.from(code.children).map(s=>s.textContent).join('\n'):code.textContent;
+ try{await navigator.clipboard.writeText(value);btn.textContent='已复制'}catch{let range=new Range();range.selectNodeContents(code);let s=getSelection();s.removeAllRanges();s.addRange(range);btn.textContent='已选中，请复制'}
+ setTimeout(()=>btn.textContent='复制',1600)
+});
+all('figure').forEach(fig=>{fig.tabIndex=0;fig.onclick=()=>{$('dialog img').src=fig.querySelector('img').src;$('dialog img').width=Math.round(Math.max(600,fig.querySelector('img').width*1.6));$('dialog').showModal()};fig.onkeydown=e=>{if(e.key==='Enter')fig.click()}});
+$('dialog button').onclick=()=>$('dialog').close();
+function memory(){
+ let b=+by('batch').value,t=+by('length').value,h=+by('heads').value;
+ by('lenVal').value=t;by('batchVal').value=b;by('memory').textContent=(16*h)+' KiB / token　·　合计 '+(16*h*t*b/1048576).toFixed(3)+' GiB'
+}
+['batch','length','heads'].forEach(id=>by(id).oninput=memory);memory();
+function trace(){
+ let i=+$('#pages').value;$('#capacity').value=['0 页','128 页','1,024 页','8,192 页','不限'][i];
+ $('#chart').replaceChildren();
+ [[0,99.92,99.92,99.92,99.92],[0,4.27,4.69,19.38,37.33],[0,93.75,99.87,99.89,99.93],[0,32.07,35.30,46.42,57.02]].forEach((series,j)=>{
+ let pct=series[i],bar=document.createElement('i');bar.style.width=pct+'%';
+ $('#chart').append(['对话 · 请求命中','对话 · 输入复用','工具 · 请求命中','工具 · 输入复用'][j]+'　'+pct.toFixed(2)+'%',bar)
+ })
+}
+$('#pages').oninput=trace;trace();route();
