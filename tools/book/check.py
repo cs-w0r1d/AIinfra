@@ -20,7 +20,8 @@ with sync_playwright() as pw:
     assert page.locator('article:visible').count()==1
     print('diagrams',page.evaluate('''Array.from(document.querySelectorAll("figure img")).map(el=>[el.naturalWidth,el.naturalHeight])'''))
     assert page.evaluate('''Array.from(document.querySelectorAll("figure img")).every(el=>el.naturalHeight>0)''')
-    assert page.locator('article').count()==65
+    assert page.locator('article').count()==107
+    assert page.locator('figure img').count()==35
     assert page.locator('#ddp h1').inner_text().startswith('第 2 周选修')
     assert page.locator('#labs_ddp_py h1').inner_text()=='labs/ddp.py'
     assert page.evaluate("""Array.from(document.querySelectorAll('a[href^="#"]')).every(el=>document.getElementById(el.hash.slice(1).split(':')[0]))""")
@@ -44,9 +45,9 @@ with sync_playwright() as pw:
     page.locator('#pages').fill('4')
     assert '57.02%' in page.inner_text('#chart')
     page.click('nav [href="#cards"]')
-    assert page.locator('details').count()==24
-    page.locator('summary').first.click()
-    assert page.locator('details[open]').count()==1
+    assert page.locator('#cards details').count()==24
+    page.locator('#cards summary').first.click()
+    assert page.locator('#cards details[open]').count()==1
     page.click('nav [href="#parity"]')
     assert 'block2' in page.inner_text('#diverge')
     page.select_option('#fault','swap_rebuild')
@@ -60,6 +61,32 @@ with sync_playwright() as pw:
     assert '52.32' in page.inner_text('#bands')
     assert '无界等待' in page.inner_text('#advice')
     page.screenshot(path=shots/'gateway.png')
+    page.click('nav [href="#paper04"]')
+    assert '0.160' in page.inner_text('#tv')
+    page.click('#sameDraft')
+    assert '0.000' in page.inner_text('#tv')
+    page.locator('#draftA').fill('0')
+    assert '0.250' in page.inner_text('#tv')
+    page.click('#omitC')
+    assert 'C 4%' in page.inner_text('#distBars')
+    page.locator('#sampler').screenshot(path=shots/'sampler.png')
+    page.click('nav [href="#paper08"]')
+    assert '8 块' in page.inner_text('#threshold')
+    assert '2969' in page.inner_text('#hitInfo')
+    assert '3.5883' in page.inner_text('#tradeoff')
+    page.click('#slowNetwork')
+    assert '148.6542' in page.inner_text('#tradeoff')
+    page.click('#defaultNetwork')
+    page.select_option('#workload','synthetic')
+    assert '1520' in page.inner_text('#hitInfo')
+    page.screenshot(path=shots/'transport.png')
+    page.click('nav [href="#viva"]')
+    assert page.locator('#viva details').count()==24
+    page.locator('#viva summary').first.click()
+    page.locator('#viva select').first.select_option('3')
+    assert '合计 3 / 72' in page.inner_text('#totalMark')
+    page.reload()
+    assert '合计 3 / 72' in page.inner_text('#totalMark')
     page.click('nav [href="#06"]')
     page.locator('a[href^="#labs_w06_py:"]').first.click()
     page.wait_for_timeout(120)

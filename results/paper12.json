@@ -1,0 +1,169 @@
+{
+  "ratings": {
+    "files": [
+      "https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/65b-guanaco-vicuna-generations-topp0.9-temp0.7-vs-gpt-3.5-gpt4-reviewer.jsonl",
+      "https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/gpt-3.5-vs-65b-guanaco-vicuna-generations-topp0.9-temp0.7-gpt4-reviewer.jsonl"
+    ],
+    "sha256": [
+      "fc20285c36ffd1b4f4ac0955d87d81cdf09dd1df5693e2493835a0273bb57d1a",
+      "f291f05e43fd18745afaacf42978df176c46f4a6f8b80270c427de8545ae3506"
+    ],
+    "ten_row_subtotals": [
+      [
+        [
+          87,
+          86,
+          86,
+          88,
+          82,
+          83,
+          85,
+          90
+        ],
+        [
+          88.5,
+          88,
+          89,
+          89,
+          70.5,
+          84,
+          71.5,
+          83.5
+        ]
+      ],
+      [
+        [
+          89,
+          85,
+          86,
+          88,
+          77,
+          89,
+          79,
+          88
+        ],
+        [
+          78.5,
+          85,
+          83,
+          80,
+          82,
+          79.5,
+          89,
+          91
+        ]
+      ]
+    ],
+    "guanaco_first": [
+      687,
+      664.0
+    ],
+    "guanaco_second": [
+      668.0,
+      681
+    ],
+    "ratios": [
+      1.0346385542168675,
+      0.9809104258443465
+    ],
+    "pooled_ratio": 1.0074349442379182
+  },
+  "training": {
+    "seed": 12,
+    "initialization_seed": 42,
+    "learning_rate": 0.4,
+    "rank1_lower_bound": 0.5800000000000001,
+    "rms_error": {
+      "nf4": 0.008523377964465211,
+      "nested": 0.008519838703061432
+    },
+    "runs": {
+      "rank1": {
+        "rank": 1,
+        "trainable_params": 32,
+        "zero_both": false,
+        "loss": {
+          "0": 1.08,
+          "1": 1.068132963248835,
+          "10": 0.7619576978687825,
+          "40": 0.5853445078161454,
+          "160": 0.5800000000136903
+        }
+      },
+      "rank4": {
+        "rank": 4,
+        "trainable_params": 128,
+        "zero_both": false,
+        "loss": {
+          "0": 1.08,
+          "1": 1.046005189672325,
+          "10": 0.2941962459278202,
+          "40": 7.638645377628769e-05,
+          "160": 2.5294876710131777e-18
+        }
+      },
+      "zero_init": {
+        "rank": 4,
+        "trainable_params": 128,
+        "zero_both": true,
+        "loss": {
+          "0": 1.08,
+          "1": 1.08,
+          "10": 1.08,
+          "40": 1.08,
+          "160": 1.08
+        }
+      },
+      "original_plus_delta": {
+        "rank": 4,
+        "trainable_params": 128,
+        "zero_both": false,
+        "loss": {
+          "0": 1.090096131063402,
+          "1": 1.0544875206990034,
+          "10": 0.29940806856639945,
+          "40": 0.006290716523720286,
+          "160": 0.006236462102608799
+        }
+      }
+    }
+  },
+  "payload": [
+    {
+      "weights": 64,
+      "codes_bytes": 32,
+      "blocks": 1,
+      "second_level_blocks": 1,
+      "plain_bytes": 36,
+      "nested_bytes": 41,
+      "nested_bits_per_weight": 5.125
+    },
+    {
+      "weights": 256,
+      "codes_bytes": 128,
+      "blocks": 4,
+      "second_level_blocks": 1,
+      "plain_bytes": 144,
+      "nested_bytes": 140,
+      "nested_bits_per_weight": 4.375
+    },
+    {
+      "weights": 16384,
+      "codes_bytes": 8192,
+      "blocks": 256,
+      "second_level_blocks": 1,
+      "plain_bytes": 9216,
+      "nested_bytes": 8456,
+      "nested_bits_per_weight": 4.12890625
+    },
+    {
+      "weights": 65000000000,
+      "codes_bytes": 32500000000,
+      "blocks": 1015625000,
+      "second_level_blocks": 3967286,
+      "plain_bytes": 36562500000,
+      "nested_bytes": 33531494148,
+      "nested_bits_per_weight": 4.126953125907693
+    }
+  ]
+}

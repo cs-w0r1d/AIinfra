@@ -1,0 +1,2652 @@
+{
+  "table1": {
+    "pdf": "https://raw.githubusercontent.com/BytedTsinghua-SIA/DAPO/33fe3176f0bb212588e84fc8ccf50dd554975144/dapo_paper.pdf#page=9",
+    "metric": "AIME24 avg@32 (%)",
+    "external_baseline": 47,
+    "cumulative_rows": [
+      [
+        "Naive GRPO",
+        30
+      ],
+      [
+        "Overlong Filtering",
+        36
+      ],
+      [
+        "Clip-Higher",
+        38
+      ],
+      [
+        "Soft Overlong Punishment",
+        41
+      ],
+      [
+        "Token-level Loss",
+        42
+      ],
+      [
+        "Dynamic Sampling (DAPO)",
+        50
+      ]
+    ],
+    "adjacent_pp": [
+      6,
+      2,
+      3,
+      1,
+      8
+    ],
+    "full_gain_pp": 20,
+    "last_relative_pct": 19.047619047619047
+  },
+  "derivative": {
+    "correct": 1,
+    "group_size": 4,
+    "p": 0.3,
+    "analytic": 0.4330127018922193,
+    "numeric": 0.4330127018989382
+  },
+  "target": 512,
+  "exact": [
+    {
+      "group_size": 4,
+      "rho": 0.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.03940398,
+          "mean_gradient": 0.01710181639563223,
+          "share_after": 0.04131227841713545
+        },
+        {
+          "p": 0.5,
+          "keep": 0.875,
+          "mean_gradient": 0.40400635094610965,
+          "share_after": 0.917375443165729
+        },
+        {
+          "p": 0.99,
+          "keep": 0.03940398000000003,
+          "mean_gradient": 0.017101816395632248,
+          "share_after": 0.041312278417135494
+        }
+      ],
+      "keep": 0.31793598666666667,
+      "mean_grad_raw": 0.1460699945791247,
+      "mean_grad_kept": 0.4594320891779663,
+      "effective_groups_at_fixed_budget": 162.78322517333334,
+      "expected_groups_to_target": 1610.3870636600684,
+      "expected_answers_to_target": 6441.548254640274
+    },
+    {
+      "group_size": 4,
+      "rho": 0.5,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.01970199,
+          "mean_gradient": 0.008550908197816115,
+          "share_after": 0.04131227841713545
+        },
+        {
+          "p": 0.5,
+          "keep": 0.4375,
+          "mean_gradient": 0.20200317547305482,
+          "share_after": 0.917375443165729
+        },
+        {
+          "p": 0.99,
+          "keep": 0.019701990000000016,
+          "mean_gradient": 0.008550908197816124,
+          "share_after": 0.041312278417135494
+        }
+      ],
+      "keep": 0.15896799333333334,
+      "mean_grad_raw": 0.07303499728956235,
+      "mean_grad_kept": 0.4594320891779663,
+      "effective_groups_at_fixed_budget": 81.39161258666667,
+      "expected_groups_to_target": 3220.774127320137,
+      "expected_answers_to_target": 12883.096509280547
+    },
+    {
+      "group_size": 4,
+      "rho": 1.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.5,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.99,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        }
+      ],
+      "keep": 0.0,
+      "mean_grad_raw": 0.0,
+      "mean_grad_kept": null,
+      "effective_groups_at_fixed_budget": 0.0,
+      "expected_groups_to_target": null,
+      "expected_answers_to_target": null
+    },
+    {
+      "group_size": 16,
+      "rho": 0.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.14854222890512433,
+          "mean_gradient": 0.036956619279022905,
+          "share_after": 0.11452278451776715
+        },
+        {
+          "p": 0.5,
+          "keep": 0.999969482421875,
+          "mean_gradient": 0.48353065121961203,
+          "share_after": 0.7709544309644657
+        },
+        {
+          "p": 0.99,
+          "keep": 0.1485422289051245,
+          "mean_gradient": 0.03695661927902295,
+          "share_after": 0.11452278451776728
+        }
+      ],
+      "keep": 0.4323513134107079,
+      "mean_grad_raw": 0.18581462992588596,
+      "mean_grad_kept": 0.4297769525898795,
+      "effective_groups_at_fixed_budget": 221.36387246628246,
+      "expected_groups_to_target": 1184.2221455532635,
+      "expected_answers_to_target": 18947.554328852217
+    },
+    {
+      "group_size": 16,
+      "rho": 0.5,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.07427111445256217,
+          "mean_gradient": 0.018478309639511453,
+          "share_after": 0.11452278451776715
+        },
+        {
+          "p": 0.5,
+          "keep": 0.4999847412109375,
+          "mean_gradient": 0.24176532560980601,
+          "share_after": 0.7709544309644657
+        },
+        {
+          "p": 0.99,
+          "keep": 0.07427111445256225,
+          "mean_gradient": 0.018478309639511473,
+          "share_after": 0.11452278451776728
+        }
+      ],
+      "keep": 0.21617565670535396,
+      "mean_grad_raw": 0.09290731496294298,
+      "mean_grad_kept": 0.4297769525898795,
+      "effective_groups_at_fixed_budget": 110.68193623314123,
+      "expected_groups_to_target": 2368.444291106527,
+      "expected_answers_to_target": 37895.10865770443
+    },
+    {
+      "group_size": 16,
+      "rho": 1.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.5,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.99,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        }
+      ],
+      "keep": 0.0,
+      "mean_grad_raw": 0.0,
+      "mean_grad_kept": null,
+      "effective_groups_at_fixed_budget": 0.0,
+      "expected_groups_to_target": null,
+      "expected_answers_to_target": null
+    },
+    {
+      "group_size": 32,
+      "rho": 0.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.2750196640421463,
+          "mean_gradient": 0.05082978563071902,
+          "share_after": 0.17742753950937917
+        },
+        {
+          "p": 0.5,
+          "keep": 0.9999999995343387,
+          "mean_gradient": 0.49199264707091256,
+          "share_after": 0.6451449209812415
+        },
+        {
+          "p": 0.99,
+          "keep": 0.27501966404214656,
+          "mean_gradient": 0.050829785630719077,
+          "share_after": 0.17742753950937937
+        }
+      ],
+      "keep": 0.5166797758728772,
+      "mean_grad_raw": 0.19788407277745024,
+      "mean_grad_kept": 0.3829917136647075,
+      "effective_groups_at_fixed_budget": 264.5400452469131,
+      "expected_groups_to_target": 990.9425990886306,
+      "expected_answers_to_target": 31710.16317083618
+    },
+    {
+      "group_size": 32,
+      "rho": 0.5,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.13750983202107314,
+          "mean_gradient": 0.02541489281535951,
+          "share_after": 0.17742753950937917
+        },
+        {
+          "p": 0.5,
+          "keep": 0.49999999976716936,
+          "mean_gradient": 0.24599632353545628,
+          "share_after": 0.6451449209812415
+        },
+        {
+          "p": 0.99,
+          "keep": 0.13750983202107328,
+          "mean_gradient": 0.025414892815359538,
+          "share_after": 0.17742753950937937
+        }
+      ],
+      "keep": 0.2583398879364386,
+      "mean_grad_raw": 0.09894203638872512,
+      "mean_grad_kept": 0.3829917136647075,
+      "effective_groups_at_fixed_budget": 132.27002262345655,
+      "expected_groups_to_target": 1981.8851981772611,
+      "expected_answers_to_target": 63420.32634167236
+    },
+    {
+      "group_size": 32,
+      "rho": 1.0,
+      "strata": [
+        {
+          "p": 0.01,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.5,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        },
+        {
+          "p": 0.99,
+          "keep": 0.0,
+          "mean_gradient": 0.0,
+          "share_after": null
+        }
+      ],
+      "keep": 0.0,
+      "mean_grad_raw": 0.0,
+      "mean_grad_kept": null,
+      "effective_groups_at_fixed_budget": 0.0,
+      "expected_groups_to_target": null,
+      "expected_answers_to_target": null
+    }
+  ],
+  "simulations": [
+    {
+      "group_size": 16,
+      "rho": 0.0,
+      "seed": 2026,
+      "trials": 128,
+      "target": 512,
+      "mean_groups": 1184.2578125,
+      "p95_groups": 1249,
+      "mean_grad": 0.4296382288257687,
+      "runs": [
+        {
+          "proposed": 1134,
+          "accepted_by_stratum": [
+            45,
+            415,
+            52
+          ],
+          "mean_grad": 0.43915467789221047
+        },
+        {
+          "proposed": 1128,
+          "accepted_by_stratum": [
+            53,
+            408,
+            51
+          ],
+          "mean_grad": 0.43656585039762474
+        },
+        {
+          "proposed": 1239,
+          "accepted_by_stratum": [
+            65,
+            393,
+            54
+          ],
+          "mean_grad": 0.4292129798205626
+        },
+        {
+          "proposed": 1200,
+          "accepted_by_stratum": [
+            53,
+            400,
+            59
+          ],
+          "mean_grad": 0.43276167675774996
+        },
+        {
+          "proposed": 1208,
+          "accepted_by_stratum": [
+            70,
+            393,
+            49
+          ],
+          "mean_grad": 0.42882923493564284
+        },
+        {
+          "proposed": 1149,
+          "accepted_by_stratum": [
+            72,
+            386,
+            54
+          ],
+          "mean_grad": 0.4242021173464021
+        },
+        {
+          "proposed": 1193,
+          "accepted_by_stratum": [
+            60,
+            398,
+            54
+          ],
+          "mean_grad": 0.43095767794918577
+        },
+        {
+          "proposed": 1247,
+          "accepted_by_stratum": [
+            76,
+            389,
+            47
+          ],
+          "mean_grad": 0.42655890914815886
+        },
+        {
+          "proposed": 1140,
+          "accepted_by_stratum": [
+            67,
+            393,
+            52
+          ],
+          "mean_grad": 0.42889988700405157
+        },
+        {
+          "proposed": 1154,
+          "accepted_by_stratum": [
+            53,
+            395,
+            64
+          ],
+          "mean_grad": 0.42835362443404507
+        },
+        {
+          "proposed": 1151,
+          "accepted_by_stratum": [
+            61,
+            401,
+            50
+          ],
+          "mean_grad": 0.4320300858010544
+        },
+        {
+          "proposed": 1253,
+          "accepted_by_stratum": [
+            51,
+            401,
+            60
+          ],
+          "mean_grad": 0.43128453810061496
+        },
+        {
+          "proposed": 1227,
+          "accepted_by_stratum": [
+            62,
+            378,
+            72
+          ],
+          "mean_grad": 0.4218440004567524
+        },
+        {
+          "proposed": 1181,
+          "accepted_by_stratum": [
+            55,
+            398,
+            59
+          ],
+          "mean_grad": 0.431126010867251
+        },
+        {
+          "proposed": 1201,
+          "accepted_by_stratum": [
+            55,
+            388,
+            69
+          ],
+          "mean_grad": 0.4278280826063646
+        },
+        {
+          "proposed": 1129,
+          "accepted_by_stratum": [
+            48,
+            407,
+            57
+          ],
+          "mean_grad": 0.4351775766643626
+        },
+        {
+          "proposed": 1155,
+          "accepted_by_stratum": [
+            53,
+            383,
+            76
+          ],
+          "mean_grad": 0.42421867739487107
+        },
+        {
+          "proposed": 1145,
+          "accepted_by_stratum": [
+            55,
+            393,
+            64
+          ],
+          "mean_grad": 0.4280222060634142
+        },
+        {
+          "proposed": 1241,
+          "accepted_by_stratum": [
+            72,
+            388,
+            52
+          ],
+          "mean_grad": 0.42568252061937445
+        },
+        {
+          "proposed": 1153,
+          "accepted_by_stratum": [
+            64,
+            385,
+            63
+          ],
+          "mean_grad": 0.42350266036285217
+        },
+        {
+          "proposed": 1185,
+          "accepted_by_stratum": [
+            54,
+            399,
+            59
+          ],
+          "mean_grad": 0.43031021807470843
+        },
+        {
+          "proposed": 1171,
+          "accepted_by_stratum": [
+            57,
+            400,
+            55
+          ],
+          "mean_grad": 0.43340082087063314
+        },
+        {
+          "proposed": 1233,
+          "accepted_by_stratum": [
+            65,
+            389,
+            58
+          ],
+          "mean_grad": 0.4269035136155846
+        },
+        {
+          "proposed": 1161,
+          "accepted_by_stratum": [
+            53,
+            411,
+            48
+          ],
+          "mean_grad": 0.4374476326322722
+        },
+        {
+          "proposed": 1166,
+          "accepted_by_stratum": [
+            51,
+            392,
+            69
+          ],
+          "mean_grad": 0.4265426521971549
+        },
+        {
+          "proposed": 1138,
+          "accepted_by_stratum": [
+            52,
+            408,
+            52
+          ],
+          "mean_grad": 0.4351649911424106
+        },
+        {
+          "proposed": 1167,
+          "accepted_by_stratum": [
+            44,
+            400,
+            68
+          ],
+          "mean_grad": 0.4322734589967795
+        },
+        {
+          "proposed": 1120,
+          "accepted_by_stratum": [
+            44,
+            400,
+            68
+          ],
+          "mean_grad": 0.43140161491893175
+        },
+        {
+          "proposed": 1207,
+          "accepted_by_stratum": [
+            70,
+            387,
+            55
+          ],
+          "mean_grad": 0.42612043999041127
+        },
+        {
+          "proposed": 1147,
+          "accepted_by_stratum": [
+            72,
+            377,
+            63
+          ],
+          "mean_grad": 0.4226300815579819
+        },
+        {
+          "proposed": 1151,
+          "accepted_by_stratum": [
+            74,
+            388,
+            50
+          ],
+          "mean_grad": 0.42801433114442
+        },
+        {
+          "proposed": 1246,
+          "accepted_by_stratum": [
+            59,
+            407,
+            46
+          ],
+          "mean_grad": 0.4345565489297052
+        },
+        {
+          "proposed": 1209,
+          "accepted_by_stratum": [
+            62,
+            403,
+            47
+          ],
+          "mean_grad": 0.43499958361598284
+        },
+        {
+          "proposed": 1184,
+          "accepted_by_stratum": [
+            58,
+            395,
+            59
+          ],
+          "mean_grad": 0.4290946013539249
+        },
+        {
+          "proposed": 1157,
+          "accepted_by_stratum": [
+            72,
+            378,
+            62
+          ],
+          "mean_grad": 0.4207490356061838
+        },
+        {
+          "proposed": 1271,
+          "accepted_by_stratum": [
+            60,
+            385,
+            67
+          ],
+          "mean_grad": 0.42544608371157755
+        },
+        {
+          "proposed": 1151,
+          "accepted_by_stratum": [
+            60,
+            398,
+            54
+          ],
+          "mean_grad": 0.43193931335099234
+        },
+        {
+          "proposed": 1215,
+          "accepted_by_stratum": [
+            68,
+            399,
+            45
+          ],
+          "mean_grad": 0.4307103721089644
+        },
+        {
+          "proposed": 1174,
+          "accepted_by_stratum": [
+            45,
+            387,
+            80
+          ],
+          "mean_grad": 0.4260457881074301
+        },
+        {
+          "proposed": 1203,
+          "accepted_by_stratum": [
+            62,
+            379,
+            71
+          ],
+          "mean_grad": 0.42284551885931027
+        },
+        {
+          "proposed": 1199,
+          "accepted_by_stratum": [
+            53,
+            410,
+            49
+          ],
+          "mean_grad": 0.43871043005817423
+        },
+        {
+          "proposed": 1211,
+          "accepted_by_stratum": [
+            61,
+            398,
+            53
+          ],
+          "mean_grad": 0.432548399832008
+        },
+        {
+          "proposed": 1216,
+          "accepted_by_stratum": [
+            64,
+            400,
+            48
+          ],
+          "mean_grad": 0.43262207135488145
+        },
+        {
+          "proposed": 1224,
+          "accepted_by_stratum": [
+            66,
+            387,
+            59
+          ],
+          "mean_grad": 0.426053410948643
+        },
+        {
+          "proposed": 1174,
+          "accepted_by_stratum": [
+            55,
+            404,
+            53
+          ],
+          "mean_grad": 0.4340195193467312
+        },
+        {
+          "proposed": 1201,
+          "accepted_by_stratum": [
+            63,
+            384,
+            65
+          ],
+          "mean_grad": 0.4248215986676621
+        },
+        {
+          "proposed": 1119,
+          "accepted_by_stratum": [
+            65,
+            395,
+            52
+          ],
+          "mean_grad": 0.4297727575995743
+        },
+        {
+          "proposed": 1177,
+          "accepted_by_stratum": [
+            65,
+            392,
+            55
+          ],
+          "mean_grad": 0.4283152702438023
+        },
+        {
+          "proposed": 1222,
+          "accepted_by_stratum": [
+            70,
+            385,
+            57
+          ],
+          "mean_grad": 0.4249609167056131
+        },
+        {
+          "proposed": 1179,
+          "accepted_by_stratum": [
+            60,
+            391,
+            61
+          ],
+          "mean_grad": 0.4280877375244394
+        },
+        {
+          "proposed": 1144,
+          "accepted_by_stratum": [
+            70,
+            385,
+            57
+          ],
+          "mean_grad": 0.4242394607146375
+        },
+        {
+          "proposed": 1169,
+          "accepted_by_stratum": [
+            56,
+            402,
+            54
+          ],
+          "mean_grad": 0.43280717641723254
+        },
+        {
+          "proposed": 1167,
+          "accepted_by_stratum": [
+            50,
+            395,
+            67
+          ],
+          "mean_grad": 0.42860079743302415
+        },
+        {
+          "proposed": 1182,
+          "accepted_by_stratum": [
+            51,
+            397,
+            64
+          ],
+          "mean_grad": 0.43054652384044406
+        },
+        {
+          "proposed": 1196,
+          "accepted_by_stratum": [
+            50,
+            400,
+            62
+          ],
+          "mean_grad": 0.43307671327136216
+        },
+        {
+          "proposed": 1188,
+          "accepted_by_stratum": [
+            59,
+            412,
+            41
+          ],
+          "mean_grad": 0.4378281985547513
+        },
+        {
+          "proposed": 1148,
+          "accepted_by_stratum": [
+            65,
+            376,
+            71
+          ],
+          "mean_grad": 0.42054508022697773
+        },
+        {
+          "proposed": 1186,
+          "accepted_by_stratum": [
+            56,
+            392,
+            64
+          ],
+          "mean_grad": 0.4286038123859621
+        },
+        {
+          "proposed": 1190,
+          "accepted_by_stratum": [
+            55,
+            394,
+            63
+          ],
+          "mean_grad": 0.43082234819015025
+        },
+        {
+          "proposed": 1249,
+          "accepted_by_stratum": [
+            59,
+            394,
+            59
+          ],
+          "mean_grad": 0.42840310309309
+        },
+        {
+          "proposed": 1186,
+          "accepted_by_stratum": [
+            59,
+            401,
+            52
+          ],
+          "mean_grad": 0.43101176248726
+        },
+        {
+          "proposed": 1249,
+          "accepted_by_stratum": [
+            62,
+            387,
+            63
+          ],
+          "mean_grad": 0.42625377101496426
+        },
+        {
+          "proposed": 1143,
+          "accepted_by_stratum": [
+            69,
+            388,
+            55
+          ],
+          "mean_grad": 0.4274569049838725
+        },
+        {
+          "proposed": 1106,
+          "accepted_by_stratum": [
+            59,
+            392,
+            61
+          ],
+          "mean_grad": 0.4275386578859907
+        },
+        {
+          "proposed": 1192,
+          "accepted_by_stratum": [
+            62,
+            403,
+            47
+          ],
+          "mean_grad": 0.43420449367747027
+        },
+        {
+          "proposed": 1186,
+          "accepted_by_stratum": [
+            64,
+            379,
+            69
+          ],
+          "mean_grad": 0.42138173306968396
+        },
+        {
+          "proposed": 1137,
+          "accepted_by_stratum": [
+            56,
+            398,
+            58
+          ],
+          "mean_grad": 0.4303751677697549
+        },
+        {
+          "proposed": 1206,
+          "accepted_by_stratum": [
+            60,
+            388,
+            64
+          ],
+          "mean_grad": 0.42906219378776606
+        },
+        {
+          "proposed": 1224,
+          "accepted_by_stratum": [
+            52,
+            415,
+            45
+          ],
+          "mean_grad": 0.4402964313600434
+        },
+        {
+          "proposed": 1190,
+          "accepted_by_stratum": [
+            60,
+            400,
+            52
+          ],
+          "mean_grad": 0.43317907296850444
+        },
+        {
+          "proposed": 1160,
+          "accepted_by_stratum": [
+            64,
+            390,
+            58
+          ],
+          "mean_grad": 0.4295429419301292
+        },
+        {
+          "proposed": 1173,
+          "accepted_by_stratum": [
+            60,
+            382,
+            70
+          ],
+          "mean_grad": 0.4255306939813349
+        },
+        {
+          "proposed": 1156,
+          "accepted_by_stratum": [
+            47,
+            423,
+            42
+          ],
+          "mean_grad": 0.44266503303051236
+        },
+        {
+          "proposed": 1217,
+          "accepted_by_stratum": [
+            59,
+            397,
+            56
+          ],
+          "mean_grad": 0.4281002111815367
+        },
+        {
+          "proposed": 1146,
+          "accepted_by_stratum": [
+            48,
+            413,
+            51
+          ],
+          "mean_grad": 0.43851877946817297
+        },
+        {
+          "proposed": 1185,
+          "accepted_by_stratum": [
+            69,
+            388,
+            55
+          ],
+          "mean_grad": 0.42621695805045867
+        },
+        {
+          "proposed": 1187,
+          "accepted_by_stratum": [
+            58,
+            408,
+            46
+          ],
+          "mean_grad": 0.4360974901716723
+        },
+        {
+          "proposed": 1144,
+          "accepted_by_stratum": [
+            61,
+            386,
+            65
+          ],
+          "mean_grad": 0.4256104510173205
+        },
+        {
+          "proposed": 1244,
+          "accepted_by_stratum": [
+            60,
+            391,
+            61
+          ],
+          "mean_grad": 0.4308781943940538
+        },
+        {
+          "proposed": 1125,
+          "accepted_by_stratum": [
+            64,
+            400,
+            48
+          ],
+          "mean_grad": 0.4320306305427869
+        },
+        {
+          "proposed": 1195,
+          "accepted_by_stratum": [
+            53,
+            392,
+            67
+          ],
+          "mean_grad": 0.42875036681870016
+        },
+        {
+          "proposed": 1268,
+          "accepted_by_stratum": [
+            62,
+            396,
+            54
+          ],
+          "mean_grad": 0.43153688744676505
+        },
+        {
+          "proposed": 1190,
+          "accepted_by_stratum": [
+            58,
+            390,
+            64
+          ],
+          "mean_grad": 0.42745091207921604
+        },
+        {
+          "proposed": 1174,
+          "accepted_by_stratum": [
+            64,
+            379,
+            69
+          ],
+          "mean_grad": 0.4225060850255809
+        },
+        {
+          "proposed": 1188,
+          "accepted_by_stratum": [
+            63,
+            388,
+            61
+          ],
+          "mean_grad": 0.4276433164084448
+        },
+        {
+          "proposed": 1214,
+          "accepted_by_stratum": [
+            47,
+            404,
+            61
+          ],
+          "mean_grad": 0.43235748471744756
+        },
+        {
+          "proposed": 1164,
+          "accepted_by_stratum": [
+            59,
+            398,
+            55
+          ],
+          "mean_grad": 0.4315902405670109
+        },
+        {
+          "proposed": 1209,
+          "accepted_by_stratum": [
+            55,
+            388,
+            69
+          ],
+          "mean_grad": 0.4271901438568163
+        },
+        {
+          "proposed": 1165,
+          "accepted_by_stratum": [
+            63,
+            392,
+            57
+          ],
+          "mean_grad": 0.429242811114459
+        },
+        {
+          "proposed": 1306,
+          "accepted_by_stratum": [
+            59,
+            399,
+            54
+          ],
+          "mean_grad": 0.4310660706356239
+        },
+        {
+          "proposed": 1223,
+          "accepted_by_stratum": [
+            72,
+            374,
+            66
+          ],
+          "mean_grad": 0.42060513785365744
+        },
+        {
+          "proposed": 1216,
+          "accepted_by_stratum": [
+            51,
+            397,
+            64
+          ],
+          "mean_grad": 0.4299164142912532
+        },
+        {
+          "proposed": 1183,
+          "accepted_by_stratum": [
+            69,
+            388,
+            55
+          ],
+          "mean_grad": 0.42704165916251985
+        },
+        {
+          "proposed": 1192,
+          "accepted_by_stratum": [
+            55,
+            403,
+            54
+          ],
+          "mean_grad": 0.43235085519812494
+        },
+        {
+          "proposed": 1184,
+          "accepted_by_stratum": [
+            49,
+            394,
+            69
+          ],
+          "mean_grad": 0.43238595883921876
+        },
+        {
+          "proposed": 1230,
+          "accepted_by_stratum": [
+            52,
+            409,
+            51
+          ],
+          "mean_grad": 0.43673074910885606
+        },
+        {
+          "proposed": 1162,
+          "accepted_by_stratum": [
+            57,
+            394,
+            61
+          ],
+          "mean_grad": 0.429522294151382
+        },
+        {
+          "proposed": 1213,
+          "accepted_by_stratum": [
+            61,
+            400,
+            51
+          ],
+          "mean_grad": 0.432238591263387
+        },
+        {
+          "proposed": 1113,
+          "accepted_by_stratum": [
+            63,
+            392,
+            57
+          ],
+          "mean_grad": 0.4283252662588245
+        },
+        {
+          "proposed": 1174,
+          "accepted_by_stratum": [
+            63,
+            394,
+            55
+          ],
+          "mean_grad": 0.4290083096474822
+        },
+        {
+          "proposed": 1213,
+          "accepted_by_stratum": [
+            53,
+            388,
+            71
+          ],
+          "mean_grad": 0.4267005858379182
+        },
+        {
+          "proposed": 1183,
+          "accepted_by_stratum": [
+            74,
+            395,
+            43
+          ],
+          "mean_grad": 0.42957860092886013
+        },
+        {
+          "proposed": 1238,
+          "accepted_by_stratum": [
+            62,
+            393,
+            57
+          ],
+          "mean_grad": 0.42873869407840853
+        },
+        {
+          "proposed": 1172,
+          "accepted_by_stratum": [
+            65,
+            382,
+            65
+          ],
+          "mean_grad": 0.4216939320642808
+        },
+        {
+          "proposed": 1136,
+          "accepted_by_stratum": [
+            53,
+            400,
+            59
+          ],
+          "mean_grad": 0.4304429932989022
+        },
+        {
+          "proposed": 1198,
+          "accepted_by_stratum": [
+            61,
+            395,
+            56
+          ],
+          "mean_grad": 0.43040157554042424
+        },
+        {
+          "proposed": 1149,
+          "accepted_by_stratum": [
+            46,
+            399,
+            67
+          ],
+          "mean_grad": 0.4319767524390723
+        },
+        {
+          "proposed": 1182,
+          "accepted_by_stratum": [
+            50,
+            398,
+            64
+          ],
+          "mean_grad": 0.4317038547242324
+        },
+        {
+          "proposed": 1095,
+          "accepted_by_stratum": [
+            51,
+            401,
+            60
+          ],
+          "mean_grad": 0.432919766572767
+        },
+        {
+          "proposed": 1178,
+          "accepted_by_stratum": [
+            52,
+            400,
+            60
+          ],
+          "mean_grad": 0.4324741470852057
+        },
+        {
+          "proposed": 1228,
+          "accepted_by_stratum": [
+            59,
+            391,
+            62
+          ],
+          "mean_grad": 0.42707743152840294
+        },
+        {
+          "proposed": 1192,
+          "accepted_by_stratum": [
+            59,
+            391,
+            62
+          ],
+          "mean_grad": 0.42793494152164196
+        },
+        {
+          "proposed": 1147,
+          "accepted_by_stratum": [
+            60,
+            405,
+            47
+          ],
+          "mean_grad": 0.4364509233226895
+        },
+        {
+          "proposed": 1211,
+          "accepted_by_stratum": [
+            59,
+            398,
+            55
+          ],
+          "mean_grad": 0.43038550528580816
+        },
+        {
+          "proposed": 1120,
+          "accepted_by_stratum": [
+            57,
+            404,
+            51
+          ],
+          "mean_grad": 0.4330545133774118
+        },
+        {
+          "proposed": 1151,
+          "accepted_by_stratum": [
+            52,
+            390,
+            70
+          ],
+          "mean_grad": 0.42764476446982314
+        },
+        {
+          "proposed": 1158,
+          "accepted_by_stratum": [
+            64,
+            391,
+            57
+          ],
+          "mean_grad": 0.42826776336608374
+        },
+        {
+          "proposed": 1227,
+          "accepted_by_stratum": [
+            70,
+            382,
+            60
+          ],
+          "mean_grad": 0.4239084512725566
+        },
+        {
+          "proposed": 1186,
+          "accepted_by_stratum": [
+            58,
+            389,
+            65
+          ],
+          "mean_grad": 0.42747864813588043
+        },
+        {
+          "proposed": 1193,
+          "accepted_by_stratum": [
+            54,
+            398,
+            60
+          ],
+          "mean_grad": 0.43063342738522337
+        },
+        {
+          "proposed": 1190,
+          "accepted_by_stratum": [
+            45,
+            397,
+            70
+          ],
+          "mean_grad": 0.4301874674869993
+        },
+        {
+          "proposed": 1134,
+          "accepted_by_stratum": [
+            70,
+            379,
+            63
+          ],
+          "mean_grad": 0.4235110728505857
+        },
+        {
+          "proposed": 1184,
+          "accepted_by_stratum": [
+            53,
+            392,
+            67
+          ],
+          "mean_grad": 0.42915935086808593
+        },
+        {
+          "proposed": 1143,
+          "accepted_by_stratum": [
+            77,
+            373,
+            62
+          ],
+          "mean_grad": 0.4207225066614239
+        },
+        {
+          "proposed": 1117,
+          "accepted_by_stratum": [
+            56,
+            389,
+            67
+          ],
+          "mean_grad": 0.4271268008678836
+        },
+        {
+          "proposed": 1242,
+          "accepted_by_stratum": [
+            59,
+            398,
+            55
+          ],
+          "mean_grad": 0.4305581839399005
+        },
+        {
+          "proposed": 1215,
+          "accepted_by_stratum": [
+            49,
+            412,
+            51
+          ],
+          "mean_grad": 0.4379097777372725
+        },
+        {
+          "proposed": 1259,
+          "accepted_by_stratum": [
+            56,
+            400,
+            56
+          ],
+          "mean_grad": 0.4334448080155243
+        }
+      ]
+    },
+    {
+      "group_size": 16,
+      "rho": 0.5,
+      "seed": 2027,
+      "trials": 128,
+      "target": 512,
+      "mean_groups": 2371.140625,
+      "p95_groups": 2519,
+      "mean_grad": 0.43032039843065034,
+      "runs": [
+        {
+          "proposed": 2320,
+          "accepted_by_stratum": [
+            64,
+            392,
+            56
+          ],
+          "mean_grad": 0.42718135356676634
+        },
+        {
+          "proposed": 2499,
+          "accepted_by_stratum": [
+            62,
+            401,
+            49
+          ],
+          "mean_grad": 0.4322672436931659
+        },
+        {
+          "proposed": 2506,
+          "accepted_by_stratum": [
+            68,
+            386,
+            58
+          ],
+          "mean_grad": 0.42718664606317086
+        },
+        {
+          "proposed": 2265,
+          "accepted_by_stratum": [
+            65,
+            387,
+            60
+          ],
+          "mean_grad": 0.42712047292261546
+        },
+        {
+          "proposed": 2488,
+          "accepted_by_stratum": [
+            50,
+            395,
+            67
+          ],
+          "mean_grad": 0.4289397503559205
+        },
+        {
+          "proposed": 2158,
+          "accepted_by_stratum": [
+            50,
+            411,
+            51
+          ],
+          "mean_grad": 0.4374269926589559
+        },
+        {
+          "proposed": 2249,
+          "accepted_by_stratum": [
+            66,
+            378,
+            68
+          ],
+          "mean_grad": 0.42225059038800833
+        },
+        {
+          "proposed": 2399,
+          "accepted_by_stratum": [
+            46,
+            408,
+            58
+          ],
+          "mean_grad": 0.43647241940798476
+        },
+        {
+          "proposed": 2350,
+          "accepted_by_stratum": [
+            62,
+            390,
+            60
+          ],
+          "mean_grad": 0.4275502568493114
+        },
+        {
+          "proposed": 2376,
+          "accepted_by_stratum": [
+            63,
+            398,
+            51
+          ],
+          "mean_grad": 0.43083156711001286
+        },
+        {
+          "proposed": 2443,
+          "accepted_by_stratum": [
+            56,
+            397,
+            59
+          ],
+          "mean_grad": 0.43125650463966825
+        },
+        {
+          "proposed": 2386,
+          "accepted_by_stratum": [
+            49,
+            398,
+            65
+          ],
+          "mean_grad": 0.4306557928391703
+        },
+        {
+          "proposed": 2381,
+          "accepted_by_stratum": [
+            68,
+            391,
+            53
+          ],
+          "mean_grad": 0.42649547374816965
+        },
+        {
+          "proposed": 2260,
+          "accepted_by_stratum": [
+            58,
+            396,
+            58
+          ],
+          "mean_grad": 0.43287705542988014
+        },
+        {
+          "proposed": 2231,
+          "accepted_by_stratum": [
+            50,
+            412,
+            50
+          ],
+          "mean_grad": 0.4381236544938459
+        },
+        {
+          "proposed": 2253,
+          "accepted_by_stratum": [
+            64,
+            381,
+            67
+          ],
+          "mean_grad": 0.4245737045338737
+        },
+        {
+          "proposed": 2365,
+          "accepted_by_stratum": [
+            55,
+            395,
+            62
+          ],
+          "mean_grad": 0.43018857730346044
+        },
+        {
+          "proposed": 2231,
+          "accepted_by_stratum": [
+            60,
+            391,
+            61
+          ],
+          "mean_grad": 0.42749287350815796
+        },
+        {
+          "proposed": 2396,
+          "accepted_by_stratum": [
+            58,
+            406,
+            48
+          ],
+          "mean_grad": 0.43359899826705217
+        },
+        {
+          "proposed": 2368,
+          "accepted_by_stratum": [
+            60,
+            389,
+            63
+          ],
+          "mean_grad": 0.4280640374231707
+        },
+        {
+          "proposed": 2445,
+          "accepted_by_stratum": [
+            54,
+            393,
+            65
+          ],
+          "mean_grad": 0.4292076707694139
+        },
+        {
+          "proposed": 2370,
+          "accepted_by_stratum": [
+            56,
+            398,
+            58
+          ],
+          "mean_grad": 0.43230498493412406
+        },
+        {
+          "proposed": 2510,
+          "accepted_by_stratum": [
+            49,
+            400,
+            63
+          ],
+          "mean_grad": 0.43199589850998354
+        },
+        {
+          "proposed": 2326,
+          "accepted_by_stratum": [
+            51,
+            394,
+            67
+          ],
+          "mean_grad": 0.43091147723823053
+        },
+        {
+          "proposed": 2350,
+          "accepted_by_stratum": [
+            50,
+            407,
+            55
+          ],
+          "mean_grad": 0.434544668131088
+        },
+        {
+          "proposed": 2334,
+          "accepted_by_stratum": [
+            57,
+            395,
+            60
+          ],
+          "mean_grad": 0.431323456075047
+        },
+        {
+          "proposed": 2477,
+          "accepted_by_stratum": [
+            52,
+            405,
+            55
+          ],
+          "mean_grad": 0.4358904679486651
+        },
+        {
+          "proposed": 2465,
+          "accepted_by_stratum": [
+            50,
+            398,
+            64
+          ],
+          "mean_grad": 0.43136308444071
+        },
+        {
+          "proposed": 2377,
+          "accepted_by_stratum": [
+            56,
+            401,
+            55
+          ],
+          "mean_grad": 0.4336557434721423
+        },
+        {
+          "proposed": 2322,
+          "accepted_by_stratum": [
+            56,
+            399,
+            57
+          ],
+          "mean_grad": 0.43132789665274224
+        },
+        {
+          "proposed": 2411,
+          "accepted_by_stratum": [
+            55,
+            403,
+            54
+          ],
+          "mean_grad": 0.4352360639279191
+        },
+        {
+          "proposed": 2250,
+          "accepted_by_stratum": [
+            45,
+            411,
+            56
+          ],
+          "mean_grad": 0.4389871236794178
+        },
+        {
+          "proposed": 2426,
+          "accepted_by_stratum": [
+            66,
+            389,
+            57
+          ],
+          "mean_grad": 0.4267623716473989
+        },
+        {
+          "proposed": 2294,
+          "accepted_by_stratum": [
+            60,
+            401,
+            51
+          ],
+          "mean_grad": 0.43298219110934355
+        },
+        {
+          "proposed": 2318,
+          "accepted_by_stratum": [
+            56,
+            398,
+            58
+          ],
+          "mean_grad": 0.4301446869321899
+        },
+        {
+          "proposed": 2402,
+          "accepted_by_stratum": [
+            62,
+            402,
+            48
+          ],
+          "mean_grad": 0.43167706303192976
+        },
+        {
+          "proposed": 2377,
+          "accepted_by_stratum": [
+            58,
+            413,
+            41
+          ],
+          "mean_grad": 0.43785480806283267
+        },
+        {
+          "proposed": 2050,
+          "accepted_by_stratum": [
+            63,
+            394,
+            55
+          ],
+          "mean_grad": 0.4287353570879468
+        },
+        {
+          "proposed": 2413,
+          "accepted_by_stratum": [
+            66,
+            384,
+            62
+          ],
+          "mean_grad": 0.427294097452876
+        },
+        {
+          "proposed": 2392,
+          "accepted_by_stratum": [
+            63,
+            373,
+            76
+          ],
+          "mean_grad": 0.42058909094174346
+        },
+        {
+          "proposed": 2289,
+          "accepted_by_stratum": [
+            64,
+            373,
+            75
+          ],
+          "mean_grad": 0.4203378130157134
+        },
+        {
+          "proposed": 2403,
+          "accepted_by_stratum": [
+            63,
+            387,
+            62
+          ],
+          "mean_grad": 0.4255373563707924
+        },
+        {
+          "proposed": 2450,
+          "accepted_by_stratum": [
+            62,
+            396,
+            54
+          ],
+          "mean_grad": 0.43079309951530426
+        },
+        {
+          "proposed": 2370,
+          "accepted_by_stratum": [
+            61,
+            392,
+            59
+          ],
+          "mean_grad": 0.4288075363991069
+        },
+        {
+          "proposed": 2523,
+          "accepted_by_stratum": [
+            60,
+            401,
+            51
+          ],
+          "mean_grad": 0.43521165471036277
+        },
+        {
+          "proposed": 2243,
+          "accepted_by_stratum": [
+            56,
+            402,
+            54
+          ],
+          "mean_grad": 0.4331401773818818
+        },
+        {
+          "proposed": 2331,
+          "accepted_by_stratum": [
+            72,
+            386,
+            54
+          ],
+          "mean_grad": 0.42671722955963476
+        },
+        {
+          "proposed": 2520,
+          "accepted_by_stratum": [
+            66,
+            391,
+            55
+          ],
+          "mean_grad": 0.42839483786452337
+        },
+        {
+          "proposed": 2345,
+          "accepted_by_stratum": [
+            56,
+            398,
+            58
+          ],
+          "mean_grad": 0.4320818964668027
+        },
+        {
+          "proposed": 2484,
+          "accepted_by_stratum": [
+            56,
+            395,
+            61
+          ],
+          "mean_grad": 0.42908245076701423
+        },
+        {
+          "proposed": 2408,
+          "accepted_by_stratum": [
+            49,
+            404,
+            59
+          ],
+          "mean_grad": 0.43616696887088885
+        },
+        {
+          "proposed": 2230,
+          "accepted_by_stratum": [
+            57,
+            396,
+            59
+          ],
+          "mean_grad": 0.43238966723228267
+        },
+        {
+          "proposed": 2390,
+          "accepted_by_stratum": [
+            68,
+            403,
+            41
+          ],
+          "mean_grad": 0.4334960492609018
+        },
+        {
+          "proposed": 2319,
+          "accepted_by_stratum": [
+            53,
+            401,
+            58
+          ],
+          "mean_grad": 0.4325559673169701
+        },
+        {
+          "proposed": 2459,
+          "accepted_by_stratum": [
+            63,
+            384,
+            65
+          ],
+          "mean_grad": 0.4238761496588808
+        },
+        {
+          "proposed": 2510,
+          "accepted_by_stratum": [
+            48,
+            418,
+            46
+          ],
+          "mean_grad": 0.4398168212706395
+        },
+        {
+          "proposed": 2514,
+          "accepted_by_stratum": [
+            63,
+            382,
+            67
+          ],
+          "mean_grad": 0.4242296164781167
+        },
+        {
+          "proposed": 2323,
+          "accepted_by_stratum": [
+            49,
+            414,
+            49
+          ],
+          "mean_grad": 0.4378718457264475
+        },
+        {
+          "proposed": 2479,
+          "accepted_by_stratum": [
+            59,
+            397,
+            56
+          ],
+          "mean_grad": 0.43178649596623575
+        },
+        {
+          "proposed": 2361,
+          "accepted_by_stratum": [
+            65,
+            398,
+            49
+          ],
+          "mean_grad": 0.4309764532179366
+        },
+        {
+          "proposed": 2376,
+          "accepted_by_stratum": [
+            67,
+            398,
+            47
+          ],
+          "mean_grad": 0.4319921157148357
+        },
+        {
+          "proposed": 2382,
+          "accepted_by_stratum": [
+            48,
+            405,
+            59
+          ],
+          "mean_grad": 0.43453493425289924
+        },
+        {
+          "proposed": 2550,
+          "accepted_by_stratum": [
+            66,
+            391,
+            55
+          ],
+          "mean_grad": 0.42770692314831554
+        },
+        {
+          "proposed": 2392,
+          "accepted_by_stratum": [
+            64,
+            393,
+            55
+          ],
+          "mean_grad": 0.429965808321581
+        },
+        {
+          "proposed": 2441,
+          "accepted_by_stratum": [
+            57,
+            389,
+            66
+          ],
+          "mean_grad": 0.426239791940583
+        },
+        {
+          "proposed": 2267,
+          "accepted_by_stratum": [
+            55,
+            401,
+            56
+          ],
+          "mean_grad": 0.4320951883805665
+        },
+        {
+          "proposed": 2308,
+          "accepted_by_stratum": [
+            52,
+            413,
+            47
+          ],
+          "mean_grad": 0.43803021610181764
+        },
+        {
+          "proposed": 2340,
+          "accepted_by_stratum": [
+            53,
+            404,
+            55
+          ],
+          "mean_grad": 0.434479880681245
+        },
+        {
+          "proposed": 2414,
+          "accepted_by_stratum": [
+            56,
+            395,
+            61
+          ],
+          "mean_grad": 0.4289157852203717
+        },
+        {
+          "proposed": 2521,
+          "accepted_by_stratum": [
+            66,
+            387,
+            59
+          ],
+          "mean_grad": 0.42703160780285104
+        },
+        {
+          "proposed": 2348,
+          "accepted_by_stratum": [
+            58,
+            403,
+            51
+          ],
+          "mean_grad": 0.43379440055533486
+        },
+        {
+          "proposed": 2224,
+          "accepted_by_stratum": [
+            66,
+            376,
+            70
+          ],
+          "mean_grad": 0.4206313137501251
+        },
+        {
+          "proposed": 2424,
+          "accepted_by_stratum": [
+            65,
+            384,
+            63
+          ],
+          "mean_grad": 0.42559114500830736
+        },
+        {
+          "proposed": 2250,
+          "accepted_by_stratum": [
+            53,
+            404,
+            55
+          ],
+          "mean_grad": 0.4358563420456013
+        },
+        {
+          "proposed": 2249,
+          "accepted_by_stratum": [
+            59,
+            398,
+            55
+          ],
+          "mean_grad": 0.43134621390399197
+        },
+        {
+          "proposed": 2342,
+          "accepted_by_stratum": [
+            62,
+            383,
+            67
+          ],
+          "mean_grad": 0.4239041411054199
+        },
+        {
+          "proposed": 2360,
+          "accepted_by_stratum": [
+            61,
+            400,
+            51
+          ],
+          "mean_grad": 0.43299133801812656
+        },
+        {
+          "proposed": 2201,
+          "accepted_by_stratum": [
+            54,
+            402,
+            56
+          ],
+          "mean_grad": 0.43251919488282564
+        },
+        {
+          "proposed": 2252,
+          "accepted_by_stratum": [
+            62,
+            394,
+            56
+          ],
+          "mean_grad": 0.42826158324928654
+        },
+        {
+          "proposed": 2366,
+          "accepted_by_stratum": [
+            57,
+            393,
+            62
+          ],
+          "mean_grad": 0.430322132717144
+        },
+        {
+          "proposed": 2543,
+          "accepted_by_stratum": [
+            51,
+            391,
+            70
+          ],
+          "mean_grad": 0.4284069850843529
+        },
+        {
+          "proposed": 2260,
+          "accepted_by_stratum": [
+            58,
+            404,
+            50
+          ],
+          "mean_grad": 0.43313684979906225
+        },
+        {
+          "proposed": 2436,
+          "accepted_by_stratum": [
+            63,
+            394,
+            55
+          ],
+          "mean_grad": 0.4292214236632098
+        },
+        {
+          "proposed": 2546,
+          "accepted_by_stratum": [
+            59,
+            395,
+            58
+          ],
+          "mean_grad": 0.4295528465096856
+        },
+        {
+          "proposed": 2338,
+          "accepted_by_stratum": [
+            67,
+            396,
+            49
+          ],
+          "mean_grad": 0.4288267508953611
+        },
+        {
+          "proposed": 2507,
+          "accepted_by_stratum": [
+            51,
+            401,
+            60
+          ],
+          "mean_grad": 0.4327841089481263
+        },
+        {
+          "proposed": 2501,
+          "accepted_by_stratum": [
+            50,
+            413,
+            49
+          ],
+          "mean_grad": 0.43983628307166156
+        },
+        {
+          "proposed": 2425,
+          "accepted_by_stratum": [
+            54,
+            401,
+            57
+          ],
+          "mean_grad": 0.43096843641511035
+        },
+        {
+          "proposed": 2396,
+          "accepted_by_stratum": [
+            56,
+            405,
+            51
+          ],
+          "mean_grad": 0.43558175323398574
+        },
+        {
+          "proposed": 2222,
+          "accepted_by_stratum": [
+            70,
+            375,
+            67
+          ],
+          "mean_grad": 0.42102417615675464
+        },
+        {
+          "proposed": 2236,
+          "accepted_by_stratum": [
+            70,
+            388,
+            54
+          ],
+          "mean_grad": 0.4261937695627403
+        },
+        {
+          "proposed": 2397,
+          "accepted_by_stratum": [
+            61,
+            397,
+            54
+          ],
+          "mean_grad": 0.43090723767743344
+        },
+        {
+          "proposed": 2460,
+          "accepted_by_stratum": [
+            66,
+            379,
+            67
+          ],
+          "mean_grad": 0.4216960135037174
+        },
+        {
+          "proposed": 2373,
+          "accepted_by_stratum": [
+            55,
+            406,
+            51
+          ],
+          "mean_grad": 0.43540381926809124
+        },
+        {
+          "proposed": 2357,
+          "accepted_by_stratum": [
+            58,
+            396,
+            58
+          ],
+          "mean_grad": 0.4299757162144231
+        },
+        {
+          "proposed": 2271,
+          "accepted_by_stratum": [
+            61,
+            387,
+            64
+          ],
+          "mean_grad": 0.42630206752290317
+        },
+        {
+          "proposed": 2463,
+          "accepted_by_stratum": [
+            72,
+            397,
+            43
+          ],
+          "mean_grad": 0.43114464990946455
+        },
+        {
+          "proposed": 2369,
+          "accepted_by_stratum": [
+            49,
+            405,
+            58
+          ],
+          "mean_grad": 0.434316702718701
+        },
+        {
+          "proposed": 2423,
+          "accepted_by_stratum": [
+            52,
+            410,
+            50
+          ],
+          "mean_grad": 0.4387470307831596
+        },
+        {
+          "proposed": 2298,
+          "accepted_by_stratum": [
+            49,
+            402,
+            61
+          ],
+          "mean_grad": 0.4323048092343781
+        },
+        {
+          "proposed": 2501,
+          "accepted_by_stratum": [
+            53,
+            402,
+            57
+          ],
+          "mean_grad": 0.43327019474560813
+        },
+        {
+          "proposed": 2234,
+          "accepted_by_stratum": [
+            62,
+            383,
+            67
+          ],
+          "mean_grad": 0.42488399593221327
+        },
+        {
+          "proposed": 2445,
+          "accepted_by_stratum": [
+            62,
+            386,
+            64
+          ],
+          "mean_grad": 0.4257398281205158
+        },
+        {
+          "proposed": 2304,
+          "accepted_by_stratum": [
+            55,
+            389,
+            68
+          ],
+          "mean_grad": 0.42788734464297096
+        },
+        {
+          "proposed": 2272,
+          "accepted_by_stratum": [
+            71,
+            373,
+            68
+          ],
+          "mean_grad": 0.4197548307995309
+        },
+        {
+          "proposed": 2416,
+          "accepted_by_stratum": [
+            55,
+            407,
+            50
+          ],
+          "mean_grad": 0.4363190302964433
+        },
+        {
+          "proposed": 2519,
+          "accepted_by_stratum": [
+            59,
+            406,
+            47
+          ],
+          "mean_grad": 0.4352082177856736
+        },
+        {
+          "proposed": 2350,
+          "accepted_by_stratum": [
+            55,
+            404,
+            53
+          ],
+          "mean_grad": 0.43393105335154153
+        },
+        {
+          "proposed": 2360,
+          "accepted_by_stratum": [
+            74,
+            380,
+            58
+          ],
+          "mean_grad": 0.4206718818510106
+        },
+        {
+          "proposed": 2451,
+          "accepted_by_stratum": [
+            51,
+            404,
+            57
+          ],
+          "mean_grad": 0.4317348175485129
+        },
+        {
+          "proposed": 2244,
+          "accepted_by_stratum": [
+            60,
+            402,
+            50
+          ],
+          "mean_grad": 0.4331742247489776
+        },
+        {
+          "proposed": 2408,
+          "accepted_by_stratum": [
+            57,
+            387,
+            68
+          ],
+          "mean_grad": 0.4267999884043573
+        },
+        {
+          "proposed": 2470,
+          "accepted_by_stratum": [
+            76,
+            384,
+            52
+          ],
+          "mean_grad": 0.42549783956391124
+        },
+        {
+          "proposed": 2478,
+          "accepted_by_stratum": [
+            56,
+            404,
+            52
+          ],
+          "mean_grad": 0.4337338880295971
+        },
+        {
+          "proposed": 2357,
+          "accepted_by_stratum": [
+            63,
+            398,
+            51
+          ],
+          "mean_grad": 0.4302079689658701
+        },
+        {
+          "proposed": 2284,
+          "accepted_by_stratum": [
+            55,
+            388,
+            69
+          ],
+          "mean_grad": 0.4270150314587065
+        },
+        {
+          "proposed": 2290,
+          "accepted_by_stratum": [
+            56,
+            396,
+            60
+          ],
+          "mean_grad": 0.4303198316547989
+        },
+        {
+          "proposed": 2344,
+          "accepted_by_stratum": [
+            62,
+            393,
+            57
+          ],
+          "mean_grad": 0.4298125903171496
+        },
+        {
+          "proposed": 2427,
+          "accepted_by_stratum": [
+            62,
+            395,
+            55
+          ],
+          "mean_grad": 0.43117411031169867
+        },
+        {
+          "proposed": 2405,
+          "accepted_by_stratum": [
+            57,
+            394,
+            61
+          ],
+          "mean_grad": 0.4306691345523745
+        },
+        {
+          "proposed": 2388,
+          "accepted_by_stratum": [
+            62,
+            378,
+            72
+          ],
+          "mean_grad": 0.4227332842289349
+        },
+        {
+          "proposed": 2281,
+          "accepted_by_stratum": [
+            64,
+            387,
+            61
+          ],
+          "mean_grad": 0.42601512782209355
+        },
+        {
+          "proposed": 2326,
+          "accepted_by_stratum": [
+            55,
+            387,
+            70
+          ],
+          "mean_grad": 0.4253139135183565
+        },
+        {
+          "proposed": 2228,
+          "accepted_by_stratum": [
+            65,
+            392,
+            55
+          ],
+          "mean_grad": 0.42623588273548796
+        },
+        {
+          "proposed": 2434,
+          "accepted_by_stratum": [
+            58,
+            399,
+            55
+          ],
+          "mean_grad": 0.4316235399105381
+        },
+        {
+          "proposed": 2376,
+          "accepted_by_stratum": [
+            60,
+            378,
+            74
+          ],
+          "mean_grad": 0.42271279176474946
+        },
+        {
+          "proposed": 2386,
+          "accepted_by_stratum": [
+            59,
+            412,
+            41
+          ],
+          "mean_grad": 0.4386300330185421
+        },
+        {
+          "proposed": 2516,
+          "accepted_by_stratum": [
+            59,
+            396,
+            57
+          ],
+          "mean_grad": 0.43078688177098234
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ with sync_playwright() as t:
     document.querySelectorAll('a[href^="#"]').forEach(el=>{if(!document.getElementById(el.hash.slice(1)))el.replaceWith(document.createTextNode(el.textContent))});
     document.querySelectorAll('img').forEach(el=>el.removeAttribute('alt'));
     const hero=document.querySelector('#README figure');
-    document.querySelector('#README').insertAdjacentHTML('afterbegin','<section class="front"><div>AI INFRA　 /　 2026.12　　 02</div><h1>AI 基础设施<br>求职实战课</h1><p>56 天学习手册　·　第二版</p><section id="art"></section><h3>从算子到集群，从训练到上线</h3><p>八周主课　 /　 八项进阶工程实验　 /　 五项选修<br>编程挑战　 /　 自测与模拟面试　 /　 作品答辩</p></section>');
+    document.querySelector('#README').insertAdjacentHTML('afterbegin','<section class="front"><div>AI INFRA　 /　 2026.12　　 03</div><h1>AI 基础设施<br>求职实战课</h1><p>56 天学习手册　·　第三版</p><section id="art"></section><h3>从算子到集群，从训练到上线</h3><p>八周主课　 /　 十二节论文课　 /　 八项工程实验<br>专项选修　 /　 编程挑战　 /　 闭卷自测与答辩</p></section>');
     document.getElementById('art').append(hero.querySelector('img'));hero.remove()
     document.querySelector('#README h1:not(.front h1)+p+p').innerText='从 56 天日历开始，每天完成一项任务。代码与配套记录见课程包，所有命令从解压后的根目录执行。';
     for (let a of document.querySelectorAll('figure.plate figcaption')) a.textContent=a.textContent.replace('　·　点击放大','');
@@ -36,7 +36,7 @@ with sync_playwright() as t:
  p,li{orphans:2;widows:2}td,th{white-space:normal;padding:6px 8px;word-break:normal;overflow-wrap:anywhere;font-size:9pt}
  .tbl{margin:10px 0}summary{list-style:none}details{break-inside:avoid}
  figure{padding:2mm;margin:4mm 0}figure img{max-height:148mm}
- #trace,#cuda,#bench{font-size:10.2pt;line-height:1.57} #cards details{margin:8px 0;padding:13px} #plan label{padding:6px 8px 6px 38px}#plan input{top:8px;width:15px;height:15px}
+ article[id="07"],#trace,#cuda,#bench{font-size:10.2pt;line-height:1.57} #cards details,#viva details{margin:8px 0;padding:13px} #plan label{padding:6px 8px 6px 38px}#plan input{top:8px;width:15px;height:15px}
  #plan li{margin:6px 0}#plan h2{margin-top:13px}
  """)
  page.evaluate('document.fonts.ready')

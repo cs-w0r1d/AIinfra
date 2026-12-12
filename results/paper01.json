@@ -1,0 +1,347 @@
+{
+  "sources": {
+    "Saha_Ye_2024": {
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/saha24a/saha24a.pdf",
+      "sha256": "141e17808e01ef3a07353ebbd2dfefcd62d3ae645a3508d6a73718ce80c14143",
+      "location": "Theorem 3.1, PDF page 4"
+    },
+    "FA4": {
+      "pdf": "https://raw.githubusercontent.com/Dao-AILab/flash-attention/b4a674a0405241d66756abe10d9e1f455145ae8c/assets/fa4_paper.pdf",
+      "sha256": "9b269854c3fe3f66db6fd607b122578fd3f453d13d4142c67b48892c2d2ad78c",
+      "location": "Tables 1 and 3, section 3.1.4"
+    }
+  },
+  "scope": "analytical model and exact arithmetic, no GPU measurements",
+  "io": {
+    "length": 4096,
+    "d": 128,
+    "cases": [
+      {
+        "capacity": 4096,
+        "sqrt_term": 33554432,
+        "flash_term": 67108864,
+        "smaller": 33554432
+      },
+      {
+        "capacity": 16384,
+        "sqrt_term": 16777216,
+        "flash_term": 16777216,
+        "smaller": 16777216
+      },
+      {
+        "capacity": 65536,
+        "sqrt_term": 8388608,
+        "flash_term": 4194304,
+        "smaller": 4194304
+      }
+    ]
+  },
+  "table1": [
+    {
+      "m": 128,
+      "n": 128,
+      "d": 128,
+      "mma_rate": 8192,
+      "exp_rate": 16,
+      "shared_bytes": 98304,
+      "cycles": {
+        "mma": 1024.0,
+        "smem": 768.0,
+        "exp": 1024.0
+      },
+      "floor": 1024.0,
+      "binding": [
+        "mma",
+        "exp"
+      ]
+    },
+    {
+      "m": 256,
+      "n": 128,
+      "d": 128,
+      "mma_rate": 8192,
+      "exp_rate": 16,
+      "shared_bytes": 196608,
+      "cycles": {
+        "mma": 2048.0,
+        "smem": 1536.0,
+        "exp": 2048.0
+      },
+      "floor": 2048.0,
+      "binding": [
+        "mma",
+        "exp"
+      ]
+    }
+  ],
+  "table3": [
+    {
+      "cta": 1,
+      "smem_terms": {
+        "operands": 2048,
+        "dS_write": 256,
+        "dS_exchange": 0,
+        "dQ_read_write": 1024
+      },
+      "smem_total": 3328,
+      "mma": 2560,
+      "exp": 1024,
+      "floor": 3328,
+      "smem_excess_over_mma": 0.3
+    },
+    {
+      "cta": 2,
+      "smem_terms": {
+        "operands": 1536,
+        "dS_write": 256,
+        "dS_exchange": 384,
+        "dQ_read_write": 512
+      },
+      "smem_total": 2688,
+      "mma": 2560,
+      "exp": 1024,
+      "floor": 2688,
+      "smem_excess_over_mma": 0.05
+    }
+  ],
+  "counterfactual": {
+    "mma_only_x2": {
+      "m": 128,
+      "n": 128,
+      "d": 128,
+      "mma_rate": 16384,
+      "exp_rate": 16,
+      "shared_bytes": 98304,
+      "cycles": {
+        "mma": 512.0,
+        "smem": 768.0,
+        "exp": 1024.0
+      },
+      "floor": 1024.0,
+      "binding": [
+        "exp"
+      ]
+    },
+    "exp_only_x2": {
+      "m": 128,
+      "n": 128,
+      "d": 128,
+      "mma_rate": 8192,
+      "exp_rate": 32,
+      "shared_bytes": 98304,
+      "cycles": {
+        "mma": 1024.0,
+        "smem": 768.0,
+        "exp": 512.0
+      },
+      "floor": 1024.0,
+      "binding": [
+        "mma"
+      ]
+    },
+    "both_x2": {
+      "m": 128,
+      "n": 128,
+      "d": 128,
+      "mma_rate": 16384,
+      "exp_rate": 32,
+      "shared_bytes": 98304,
+      "cycles": {
+        "mma": 512.0,
+        "smem": 768.0,
+        "exp": 512.0
+      },
+      "floor": 768.0,
+      "binding": [
+        "smem"
+      ]
+    },
+    "exchange_tie": 1024,
+    "exchange_variant": {
+      "cta": 2,
+      "smem_terms": {
+        "operands": 1536,
+        "dS_write": 256,
+        "dS_exchange": 1152,
+        "dQ_read_write": 512
+      },
+      "smem_total": 3456,
+      "mma": 2560,
+      "exp": 1024,
+      "floor": 3456,
+      "smem_excess_over_mma": 0.35
+    },
+    "floor_ratio_1cta_over_variant": 0.9629629629629629
+  },
+  "conditional": {
+    "logits_base2": [
+      0,
+      4,
+      8,
+      9,
+      10,
+      18
+    ],
+    "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "exact": "3161666/263953",
+    "policies": [
+      {
+        "threshold": 0,
+        "rescale_count": 5,
+        "ratio": "3161666/263953",
+        "output": 11.97814004766,
+        "trace": [
+          {
+            "index": 0,
+            "score": 0,
+            "anchor": 0,
+            "rescaled": false,
+            "weight": "1"
+          },
+          {
+            "index": 1,
+            "score": 4,
+            "anchor": 4,
+            "rescaled": true,
+            "weight": "1"
+          },
+          {
+            "index": 2,
+            "score": 8,
+            "anchor": 8,
+            "rescaled": true,
+            "weight": "1"
+          },
+          {
+            "index": 3,
+            "score": 9,
+            "anchor": 9,
+            "rescaled": true,
+            "weight": "1"
+          },
+          {
+            "index": 4,
+            "score": 10,
+            "anchor": 10,
+            "rescaled": true,
+            "weight": "1"
+          },
+          {
+            "index": 5,
+            "score": 18,
+            "anchor": 18,
+            "rescaled": true,
+            "weight": "1"
+          }
+        ]
+      },
+      {
+        "threshold": 8,
+        "rescale_count": 2,
+        "ratio": "3161666/263953",
+        "output": 11.97814004766,
+        "trace": [
+          {
+            "index": 0,
+            "score": 0,
+            "anchor": 0,
+            "rescaled": false,
+            "weight": "1"
+          },
+          {
+            "index": 1,
+            "score": 4,
+            "anchor": 0,
+            "rescaled": false,
+            "weight": "16"
+          },
+          {
+            "index": 2,
+            "score": 8,
+            "anchor": 0,
+            "rescaled": false,
+            "weight": "256"
+          },
+          {
+            "index": 3,
+            "score": 9,
+            "anchor": 9,
+            "rescaled": true,
+            "weight": "1"
+          },
+          {
+            "index": 4,
+            "score": 10,
+            "anchor": 9,
+            "rescaled": false,
+            "weight": "2"
+          },
+          {
+            "index": 5,
+            "score": 18,
+            "anchor": 18,
+            "rescaled": true,
+            "weight": "1"
+          }
+        ]
+      }
+    ],
+    "broken_tau8": {
+      "threshold": 8,
+      "rescale_count": 0,
+      "ratio": "7",
+      "output": 7.0,
+      "trace": [
+        {
+          "index": 0,
+          "score": 0,
+          "anchor": 0,
+          "rescaled": false,
+          "weight": "1"
+        },
+        {
+          "index": 1,
+          "score": 4,
+          "anchor": 4,
+          "rescaled": false,
+          "weight": "1"
+        },
+        {
+          "index": 2,
+          "score": 8,
+          "anchor": 8,
+          "rescaled": false,
+          "weight": "1"
+        },
+        {
+          "index": 3,
+          "score": 9,
+          "anchor": 9,
+          "rescaled": false,
+          "weight": "1"
+        },
+        {
+          "index": 4,
+          "score": 10,
+          "anchor": 10,
+          "rescaled": false,
+          "weight": "1"
+        },
+        {
+          "index": 5,
+          "score": 18,
+          "anchor": 18,
+          "rescaled": false,
+          "weight": "1"
+        }
+      ]
+    }
+  }
+}

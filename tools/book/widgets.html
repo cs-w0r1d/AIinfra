@@ -13,3 +13,31 @@
 <label>总时限 <output id="lastVal"></output><input id="last" type="range" min="60" max="450" step="5" value="145"></label>
 <div class="preset"><button id="strict">75 / 145 ms</button><button id="loose">180 / 240 ms</button></div>
 <div id="bands"></div><p id="advice" aria-live="polite"></p></section>
+<section class="tool" id="transport">
+<b>带宽实验 · 取远端缓存，还是本地重算？</b>
+<p>命中分布取自发布轨迹，每块按 64 MiB 建模。调整带宽、固定成本与本地重算耗时，找出值得远取的最短前缀。</p>
+<label>轨迹<select id="workload"><option value="conversation">对话</option><option value="toolagent">工具与智能体</option><option value="synthetic">合成</option></select></label>
+<label>有效带宽 <output id="bandwidthShow"></output><input id="bandwidth" type="range" min="24" max="400" value="100"></label>
+<label>固定成本 <output id="overheadShow"></output><input id="overhead" type="range" min="0" max="30" value="5"></label>
+<label>本地每块耗时 <output id="recomputeShow"></output><input id="recompute" type="range" min="1" max="15" value="6"></label>
+<div class="preset"><button id="slowNetwork">24 Gbps</button><button id="defaultNetwork">恢复假设</button></div>
+<strong id="threshold"></strong>
+<div class="slices" id="pulled" aria-hidden="true"><div></div><div></div><div></div></div>
+<p id="hitInfo"></p>
+<p id="tradeoff" aria-live="polite"></p>
+</section>
+<section class="tool" id="marking">
+<b>闭卷练习 · 打开答案后给自己评分</b>
+<p>每题 0–3 分。A 为手算，B 为实验设计。进度保存在当前浏览器，空白表示尚未评分。</p>
+<strong id="totalMark" aria-live="polite"></strong>
+<p id="retryList"></p>
+<div class="preset"><button id="nextWeak">定位第一道待复习题</button><button id="fold">收起全部答案</button></div>
+</section>
+<section class="tool" id="sampler">
+<b>概率实验 · 把被拒绝的那一份分给谁？</b>
+<p>目标始终是 A 50%、B 30%、C 20%。草稿给 B 的概率固定，拖动滑块让 A 和 C 此消彼长。先猜哪一个词会被低估。</p>
+<label>草稿给 A 的概率 <output id="draftAVal"></output><input type="range" min="0" max="70" id="draftA" value="70"></label>
+<div class="preset"><button id="sameDraft">与目标一致</button><button id="omitC">草稿漏掉 C</button></div>
+<div id="distBars"></div>
+<strong id="tv" aria-live="polite"></strong><p id="massNote"></p>
+</section>

@@ -40,3 +40,81 @@ by('first').oninput=by('last').oninput=rescore;
 by('strict').onclick=()=>{by('first').value=75;by('last').value=145;rescore()};
 by('loose').onclick=()=>{by('first').value=180;by('last').value=240;rescore()};
 rescore();
+function simulateBandwidth(){
+ const b=Number(by('bandwidth').value),f=Number(by('overhead').value),c=Number(by('recompute').value);
+ by('bandwidthShow').value=b+' Gbps';
+ by('overheadShow').value=f+' ms'; by('recomputeShow').value=c+' ms';
+ const hist=records.prefix[by('workload').value];
+ const diff=c-64*1024*1024*8/(b*1e6);
+ let n=0,wins=0,allDelta=0,selectedDelta=0;
+ hist.forEach((count,k)=>{
+  n+=count;
+  if(!k)return;
+  const saved=k*diff-f;
+  if(saved>0){wins+=count;selectedDelta+=saved*count}
+  allDelta+=saved*count
+ });
+ const min=diff>0?Math.floor(f/diff)+1:null;
+ by('threshold').textContent=min?'至少 '+min+' 块才值得远取':'传一块已不比重算快';
+ [wins,n-wins-hist[0],hist[0]].forEach((v,i)=>by('pulled').children[i].style.width=(v/n*100)+'%');
+ by('hitInfo').textContent='远取 '+wins+' 条　命中后本地算 '+(n-wins-hist[0])+' 条　未命中 '+hist[0]+' 条';
+ const fmt=x=>(x>=0?'省 ':'多花 ')+Math.abs(x/n).toFixed(4)+' ms';
+ by('tradeoff').textContent='相对全部本地重算，按每个到达请求平均，命中全拉'+fmt(allDelta)+'，按门槛选择'+fmt(selectedDelta)+'。'
+}
+['bandwidth','overhead','recompute','workload'].forEach(id=>by(id).oninput=simulateBandwidth);
+by('slowNetwork').onclick=()=>{by('bandwidth').value=24;simulateBandwidth()};
+by('defaultNetwork').onclick=()=>{
+ by('workload').value='conversation';by('bandwidth').value=100;by('overhead').value=5;by('recompute').value=6;simulateBandwidth()
+};
+simulateBandwidth();
+const study=all('#viva details');
+function markReview(){
+ const sums={A:0,B:0},retry=[]; let marked=0;
+ study.forEach(card=>{
+  const key=card.dataset.code,v=card.querySelector('select').value;
+  if(v!==''){sums[key[2]]+=Number(v);marked++}
+  if(v===''||Number(v)<2) retry.push(card)
+ });
+ by('totalMark').textContent='已评 '+marked+' / 24　A '+sums.A+'　B '+sums.B+'　合计 '+(sums.A+sums.B)+' / 72';
+ by('retryList').textContent=retry.length?'未评或低于 2 分的题　'+retry.map(x=>x.dataset.code).join('　'):'已全部完成。隔两天换一组数字，再检查一次。';
+ by('nextWeak').disabled=!retry.length;
+ by('nextWeak').onclick=()=>retry[0]?.scrollIntoView({block:'center'})
+}
+study.forEach(card=>{
+ const code=card.querySelector('summary').textContent.trim().slice(0,3);
+ card.dataset.code=code;
+ const score=document.createElement('select'),bar=document.createElement('label');
+ bar.className='selfgrade';bar.textContent=code+'　自评　';
+ score.add(new Option('未评',''));[0,1,2,3].forEach(i=>score.add(new Option(i+' 分',String(i))));
+ const key='aiinfra-v3-viva-'+code;
+ try{score.value=localStorage.getItem(key)??''}catch{}
+ score.onchange=()=>{try{localStorage.setItem(key,score.value)}catch{}markReview()};
+ bar.append(score);card.append(bar)
+});
+by('fold').onclick=()=>study.forEach(el=>el.open=false);
+markReview();
+function showDistribution(){
+ const a=Number(by('draftA').value),q=[a,30,70-a],target=[50,30,20];
+ by('draftAVal').value=a+'%';
+ const accepted=q.map((v,i)=>Math.min(v,target[i]));
+ const remaining=target.map((v,i)=>v-accepted[i]);
+ const reject=remaining.reduce((s,v)=>s+v,0);
+ const wrong=accepted.map((v,i)=>v+reject*target[i]/100);
+ const correct=accepted.map((v,i)=>v+remaining[i]);
+ const gap=wrong.reduce((s,v,i)=>s+Math.abs(v-target[i]),0)/2;
+ const out=by('distBars');out.replaceChildren();
+ const names=['草稿','按正缺口补抽','直接从目标重抽'];
+ [q,correct,wrong].forEach((dist,j)=>{
+  const tag=document.createElement('p'),bar=document.createElement('div');
+  tag.textContent=names[j]+'　'+dist.map((v,i)=>'ABC'[i]+' '+Number(v.toFixed(1))+'%').join('　');
+  bar.className='slices';bar.setAttribute('aria-hidden','true');
+  dist.forEach(x=>{const block=document.createElement('div');block.style.width=x+'%';bar.append(block)});
+  out.append(tag,bar)
+ });
+ by('tv').textContent='拒绝率 '+reject+'%　错误重抽的总变差距离 '+(gap/100).toFixed(3);
+ by('massNote').textContent=reject?'正确策略把所有拒绝事件补给 '+(a>50?'C':'A')+'。总变差距离等于三个词与目标概率的绝对差之和的一半。':'每个草稿都接受，没有概率需要补回。'
+}
+by('draftA').oninput=showDistribution;
+by('sameDraft').onclick=()=>{by('draftA').value=50;showDistribution()};
+by('omitC').onclick=()=>{by('draftA').value=70;showDistribution()};
+showDistribution();

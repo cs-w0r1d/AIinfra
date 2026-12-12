@@ -15,14 +15,18 @@ command -v chromium || python -m playwright install chromium
 set -e
 python -B -m unittest discover -s tests
 python -B challenge/grade.py --reference
+python -B tools/papers.py
 python tools/plates.py
+python tools/paper_figs.py
+python tools/paper_figs_b.py
+python tools/paper_figs_c.py
 python tools/book/build.py
 python tools/book/pdf.py
 python tools/book/check.py
 python tools/book/pack.py
 ```
 
-- `plates.py` 读取 `results/` 的记录与教学算例，生成 10 张 SVG。两张概念插画是独立的 PNG 源文件。
+- `plates.py` 与三个 `paper_figs` 脚本读取 `results/` 的记录与教学算例，生成 22 张 SVG。两张概念插画是独立的 PNG 源文件。
 - `build.py` 根据目录清单整合讲义、源代码和数据。可用环境变量 `MERMAID_JS` 指向已有的 `mermaid.min.js`。新增章节时请同步检查目录和 `check.py` 中的章节计数。
 - `pdf.py` 生成带书签的 A4 讲义。源码、原始记录和交互控件保留在 HTML 中。字体和浏览器版本可能影响分页。
 - `check.py` 在回环地址启动临时服务，检查链接、进度、图表、手机布局和交互结果，输出截图目录。

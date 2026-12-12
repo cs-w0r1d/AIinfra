@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">单条正确率没变，为什么采样成本翻倍？</title><desc id="desc">合成概率模型 · 每题生成 16 份回答 · 只保留有对有错的整组 · 目标为 512 个保留组</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">16    /    RL SYSTEMS    /    DAPO</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">单条正确率没变，为什么采样成本翻倍？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成概率模型 · 每题生成 16 份回答 · 只保留有对有错的整组 · 目标为 512 个保留组</text>
+<text x="50" y="267" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">01    过滤改变了题目构成</text>
+<text x="650" y="267" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">02    组内共享抽样结果，保留率下降</text>
+<path d="M612 244 L612 614" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="53" y="300" width="19" height="19" rx="3" fill="#3f5899"/>
+<text x="82" y="317" font-size="20" fill="#466472" font-weight="600" text-anchor="start">难  p=0.01</text>
+<rect x="228" y="300" width="19" height="19" rx="3" fill="#037c72"/>
+<text x="257" y="317" font-size="20" fill="#466472" font-weight="600" text-anchor="start">中  p=0.5</text>
+<rect x="403" y="300" width="19" height="19" rx="3" fill="#ba4919"/>
+<text x="432" y="317" font-size="20" fill="#466472" font-weight="600" text-anchor="start">易  p=0.99</text>
+<text x="52" y="364" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">原始题库</text>
+<rect x="52" y="380" width="169.66666666666666" height="51" rx="3" fill="#3f5899"/>
+<text x="136.83333333333331" y="413" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">33.3%</text>
+<rect x="223.66666666666666" y="380" width="169.66666666666666" height="51" rx="3" fill="#037c72"/>
+<text x="308.5" y="413" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">33.3%</text>
+<rect x="395.3333333333333" y="380" width="169.66666666666666" height="51" rx="3" fill="#ba4919"/>
+<text x="480.16666666666663" y="413" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">33.3%</text>
+<text x="52" y="483" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">独立采样后保留的题目</text>
+<rect x="52" y="499" width="56.97923402665008" height="51" rx="3" fill="#3f5899"/>
+<text x="80.48961701332505" y="532" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">11.5%</text>
+<rect x="110.97923402665009" y="499" width="395.0415319466998" height="51" rx="3" fill="#037c72"/>
+<text x="308.5" y="532" font-size="22" fill="#ffffff" font-weight="700" text-anchor="middle">77.1%</text>
+<rect x="508.0207659733499" y="499" width="56.97923402665015" height="51" rx="3" fill="#ba4919"/>
+<text x="536.510382986675" y="532" font-size="18" fill="#ffffff" font-weight="700" text-anchor="middle">11.5%</text>
+<text x="51" y="603" font-size="20" fill="#466472" font-weight="400" text-anchor="start">p 表示该难度下单份回答的正确率。</text>
+<text x="651" y="318" font-size="21" fill="#466472" font-weight="600" text-anchor="start">共享概率</text>
+<text x="824" y="318" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">保留率</text>
+<text x="1217" y="318" font-size="21" fill="#466472" font-weight="600" text-anchor="end">预计生成回答数</text>
+<text x="651" y="374" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">ρ = 0</text>
+<text x="824" y="374" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">43.24%</text>
+<rect x="899" y="353" width="198" height="26" rx="4" fill="#eff4f4"/>
+<rect x="899" y="353" width="99.0" height="26" rx="4" fill="#037c72"/>
+<text x="1217" y="374" font-size="23" fill="#037c72" font-weight="700" text-anchor="end">18,948</text>
+<text x="651" y="456" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">ρ = 0.5</text>
+<text x="824" y="456" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">21.62%</text>
+<rect x="899" y="435" width="198" height="26" rx="4" fill="#eff4f4"/>
+<rect x="899" y="435" width="198.0" height="26" rx="4" fill="#ba4919"/>
+<text x="1217" y="456" font-size="23" fill="#ba4919" font-weight="700" text-anchor="end">37,895</text>
+<text x="651" y="538" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">ρ = 1</text>
+<text x="824" y="538" font-size="22" fill="#466472" font-weight="700" text-anchor="middle">0.00%</text>
+<rect x="900" y="509" width="316" height="42" rx="6" fill="#eff4f4"/>
+<text x="1058" y="538" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">同组全对或全错，无法凑齐</text>
+<text x="650" y="603" font-size="20" fill="#466472" font-weight="400" text-anchor="start">共享组只抽一次，其余组仍独立抽样。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">当一半的组共享抽样结果，保留率减半。固定保留组数时，预计回答数翻倍。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper06.json</text>
+</g></svg>

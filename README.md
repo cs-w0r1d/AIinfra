@@ -4,11 +4,31 @@
 
 为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [阅读第二版 PDF](AIinfra-56days.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第三版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
-解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、查看流程图和源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
+解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、做闭卷题、调整实验参数和查看源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
 
-## 工程实验 · 第二版
+## 论文实验 · 第三版
+
+选一个问题，先手算，再读作者给出的表或公开记录，最后运行缩小实验并尝试推翻原来的判断。从[十二节论文课与高分论文筛选依据](docs/research.md)进入，或直接做[24 道闭卷迁移题](docs/viva.md)。每课附一张技术图、实验脚本与参考结果。
+
+|学习阶段|前四周|后四周|深入选修|
+|---|---|---|---|
+|算子与内存|[01 · FlashAttention-4](docs/paper01.md)|[05 · SmoothQuant 与 QuIP#](docs/paper05.md)|[09 · StreamingLLM 与 FastGen](docs/paper09.md)|
+|训练与通信|[02 · DeepSeekMoE 与 V2](docs/paper02.md)|[06 · DAPO 动态采样](docs/paper06.md)|[10 · Engram 条件记忆](docs/paper10.md)|
+|资源与测量|[03 · Gavel 与 POP](docs/paper03.md)|[07 · JTT 与 WILDS](docs/paper07.md)|[11 · DuQuant 真机记录](docs/paper11.md)|
+|推理与适配|[04 · 投机解码与 EAGLE](docs/paper04.md)|[08 · Mooncake 最佳论文复核](docs/paper08.md)|[12 · QLoRA 微调](docs/paper12.md)|
+
+第一次建议读第 04 课，在交互手册里调节三个词的概率，自己算出拒绝草稿后该把概率补到哪里。再运行下面两条命令。第一条只做这一题，第二条在独立目录重跑全部 12 项并核对 JSON。只需 Python 3.11+ 标准库，无需联网。
+
+```bash
+python3 labs/paper04.py
+python3 -B tools/papers.py
+```
+
+六篇高分选读附[公开评分复算](results/ratings.json)。[第 08 课](docs/paper08.md)可另行下载 39,632 条公开记录核对论文表 2，[第 11 课](docs/paper11.md)复核作者的 A100 与 A40 计时。讲义区分作者的硬件实测、公开数据重算和本地模拟。完整模型与集群训练另需硬件。
+
+## 工程实验
 
 基础路线保留原有八个小实验。进阶路线每周选一天做下面的工程题。按[复跑指南](docs/reproduce.md)先建立基线，再独立改变一个变量，保留命令、原始结果和失败样本。课程包附有八组参考记录，可以直接审计。
 
@@ -76,6 +96,6 @@ python3 labs/mooncake.py
 
 第二条串行复跑三个离线工程实验。第三条只在本机启动短暂模拟服务，第四条无参只测合成输入。公开轨迹的下载和校验见选修。PyTorch 选修需要单独环境。CUDA、真实推理引擎与 Kubernetes 集群部分提供实验或阅读路径，未在本机跑 GPU、集群或生产压测。CPU 估算、模拟器时间、真实进程与公开轨迹各有不同证据范围。
 
-封面与集群插画为概念示意。技术图见 `assets/`，在根目录运行 `python3 tools/plates.py` 可依据参考结果和教学算例重新绘制。
+封面与集群插画为概念示意。技术图见 `assets/`，依据参考结果和教学算例绘制。重建讲义和配图的方法见 `tools/book/README.md`。
 
 **版本说明**　资料截点 2026-12-12。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。

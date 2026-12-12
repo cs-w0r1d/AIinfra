@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">损失不再下降，是秩不够还是梯度为零？</title><desc id="desc">合成线性层 · 冻结量化解码后的权重 · 目标增量秩为 4 · 学习率 0.4 · 短条长度表示损失</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">22    /    FINE-TUNING    /    QLORA</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">损失不再下降，是秩不够还是梯度为零？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成线性层 · 冻结量化解码后的权重 · 目标增量秩为 4 · 学习率 0.4 · 短条长度表示损失</text>
+<text x="49" y="266" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">更新矩阵 BA</text>
+<text x="363" y="266" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">第 0 步</text>
+<text x="553" y="266" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">第 1 步</text>
+<text x="743" y="266" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">第 10 步</text>
+<text x="933" y="266" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">第 40 步</text>
+<text x="1123" y="266" font-size="22" fill="#466472" font-weight="600" text-anchor="middle">第 160 步</text>
+<text x="50" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="start">秩上限 1</text>
+<text x="50" y="353" font-size="20" fill="#466472" font-weight="400" text-anchor="start">A 随机，B 为零</text>
+<text x="363" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="288" y="335" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="288" y="335" width="150.0" height="17" rx="3" fill="#3f5899"/>
+<path d="M368.55555555555554 330 L368.55555555555554 357" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="553" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">1.0681</text>
+<rect x="478" y="335" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="478" y="335" width="148.35180045122706" height="17" rx="3" fill="#3f5899"/>
+<path d="M558.5555555555555 330 L558.5555555555555 357" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="743" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">0.7620</text>
+<rect x="668" y="335" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="668" y="335" width="105.8274580373309" height="17" rx="3" fill="#3f5899"/>
+<path d="M748.5555555555555 330 L748.5555555555555 357" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="933" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">0.5853</text>
+<rect x="858" y="335" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="858" y="335" width="81.29784830779798" height="17" rx="3" fill="#3f5899"/>
+<path d="M938.5555555555555 330 L938.5555555555555 357" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1123" y="320" font-size="23" fill="#3f5899" font-weight="700" text-anchor="middle">0.5800</text>
+<rect x="1048" y="335" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="1048" y="335" width="80.55555555745698" height="17" rx="3" fill="#3f5899"/>
+<path d="M1128.5555555555557 330 L1128.5555555555557 357" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="50" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="start">秩上限 4</text>
+<text x="50" y="452" font-size="20" fill="#466472" font-weight="400" text-anchor="start">A 随机，B 为零</text>
+<text x="363" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="288" y="434" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="288" y="434" width="150.0" height="17" rx="3" fill="#037c72"/>
+<text x="553" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">1.0460</text>
+<rect x="478" y="434" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="478" y="434" width="145.27849856560067" height="17" rx="3" fill="#037c72"/>
+<text x="743" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">0.2942</text>
+<rect x="668" y="434" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="668" y="434" width="40.860589712197246" height="17" rx="3" fill="#037c72"/>
+<text x="933" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">7.64e-5</text>
+<rect x="858" y="434" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="858" y="434" width="0.010609229691151068" height="17" rx="3" fill="#037c72"/>
+<text x="1123" y="419" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">2.53e-18</text>
+<rect x="1048" y="434" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="1048" y="434" width="3.5131773208516356e-16" height="17" rx="3" fill="#037c72"/>
+<text x="50" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">秩上限 4</text>
+<text x="50" y="551" font-size="20" fill="#466472" font-weight="400" text-anchor="start">A、B 都为零</text>
+<text x="363" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="288" y="533" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="288" y="533" width="150.0" height="17" rx="3" fill="#ba4919"/>
+<text x="553" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="478" y="533" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="478" y="533" width="150.0" height="17" rx="3" fill="#ba4919"/>
+<text x="743" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="668" y="533" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="668" y="533" width="150.0" height="17" rx="3" fill="#ba4919"/>
+<text x="933" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="858" y="533" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="858" y="533" width="150.0" height="17" rx="3" fill="#ba4919"/>
+<text x="1123" y="518" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">1.0800</text>
+<rect x="1048" y="533" width="150" height="17" rx="3" fill="#eff4f4"/>
+<rect x="1048" y="533" width="150.0" height="17" rx="3" fill="#ba4919"/>
+<path d="M59 584 L59 612" stroke="#112f39" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="79" y="606" font-size="22" fill="#466472" font-weight="400" text-anchor="start">黑线是秩 1 的理论下界 0.58。三行的初始损失均为 1.08，横向按记录步数阅读。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">A 和 B 同时为零时，两个梯度也同时为零。即使秩上限足够，第一步也不会更新。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper12.json</text>
+</g></svg>

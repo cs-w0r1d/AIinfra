@@ -1,0 +1,106 @@
+{
+  "tau": 0.95,
+  "selected": {
+    "local": "window",
+    "sink": "initial_recent",
+    "broad": "full"
+  },
+  "rows": [
+    {
+      "shift": false,
+      "policy": "window",
+      "kv_slots_128": [
+        4,
+        4,
+        4
+      ],
+      "min_mass": 0.000625,
+      "max_error": 1.96125,
+      "mean_error": 0.66866508
+    },
+    {
+      "shift": false,
+      "policy": "initial_recent",
+      "kv_slots_128": [
+        5,
+        5,
+        5
+      ],
+      "min_mass": 0.0390625,
+      "max_error": 0.36875,
+      "mean_error": 0.13117336
+    },
+    {
+      "shift": false,
+      "policy": "full",
+      "kv_slots_128": [
+        128,
+        128,
+        128
+      ],
+      "min_mass": 1.0,
+      "max_error": 0.0,
+      "mean_error": 0.0
+    },
+    {
+      "shift": false,
+      "policy": "adaptive",
+      "kv_slots_128": [
+        4,
+        5,
+        128
+      ],
+      "min_mass": 0.980625,
+      "max_error": 0.03810051,
+      "mean_error": 0.01273234
+    },
+    {
+      "shift": true,
+      "policy": "window",
+      "kv_slots_128": [
+        4,
+        4,
+        4
+      ],
+      "min_mass": 0.000625,
+      "max_error": 1.96125,
+      "mean_error": 0.66866508
+    },
+    {
+      "shift": true,
+      "policy": "initial_recent",
+      "kv_slots_128": [
+        5,
+        5,
+        5
+      ],
+      "min_mass": 0.00078125,
+      "max_error": 1.56125,
+      "mean_error": 0.6390307
+    },
+    {
+      "shift": true,
+      "policy": "full",
+      "kv_slots_128": [
+        128,
+        128,
+        128
+      ],
+      "min_mass": 1.0,
+      "max_error": 0.0,
+      "mean_error": 0.0
+    },
+    {
+      "shift": true,
+      "policy": "adaptive",
+      "kv_slots_128": [
+        4,
+        5,
+        128
+      ],
+      "min_mass": 0.00078125,
+      "max_error": 1.56125,
+      "mean_error": 0.52058968
+    }
+  ]
+}

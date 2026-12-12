@@ -1,0 +1,146 @@
+{
+  "paper_table4_tok_s": {
+    "4B": {
+      "baseline": 9031.62,
+      "offload": 8858.28,
+      "drop_pct": 1.91926
+    },
+    "8B": {
+      "baseline": 6315.52,
+      "offload": 6140.02,
+      "drop_pct": 2.77887
+    }
+  },
+  "synthetic": {
+    "seed": 23,
+    "steps": 32,
+    "batch": 256,
+    "dim": 1280,
+    "GBps": 17.0,
+    "window_us": 24.0,
+    "launch_us": 4.0,
+    "raw_bytes_per_step": 655360,
+    "cases": {
+      "h1_from257_cache0": {
+        "heads_per_order": 1,
+        "moduli": [
+          257,
+          263
+        ],
+        "row_bytes": 1280,
+        "cache_slots": 0,
+        "distinct_grams": 8270,
+        "signature_excess": 7750,
+        "collision_fraction": 0.9371221281741233,
+        "unique_lookups": 7092,
+        "host_lookups": 7092,
+        "host_bytes": 9077760,
+        "peak_bytes_per_step": 299520,
+        "required_GBps_for_zero_stall": 14.976,
+        "stall_steps": 0,
+        "max_stall_us": 0.0,
+        "mean_stall_us": 0.0
+      },
+      "h2_from257_cache0": {
+        "heads_per_order": 2,
+        "moduli": [
+          257,
+          263,
+          269,
+          271
+        ],
+        "row_bytes": 640,
+        "cache_slots": 0,
+        "distinct_grams": 8270,
+        "signature_excess": 234,
+        "collision_fraction": 0.0282950423216445,
+        "unique_lookups": 14248,
+        "host_lookups": 14248,
+        "host_bytes": 9118720,
+        "peak_bytes_per_step": 294400,
+        "required_GBps_for_zero_stall": 14.72,
+        "stall_steps": 0,
+        "max_stall_us": 0.0,
+        "mean_stall_us": 0.0
+      },
+      "h4_from257_cache0": {
+        "heads_per_order": 4,
+        "moduli": [
+          257,
+          263,
+          269,
+          271,
+          277,
+          281,
+          283,
+          293
+        ],
+        "row_bytes": 320,
+        "cache_slots": 0,
+        "distinct_grams": 8270,
+        "signature_excess": 0,
+        "collision_fraction": 0.0,
+        "unique_lookups": 28684,
+        "host_lookups": 28684,
+        "host_bytes": 9178880,
+        "peak_bytes_per_step": 292800,
+        "required_GBps_for_zero_stall": 14.64,
+        "stall_steps": 0,
+        "max_stall_us": 0.0,
+        "mean_stall_us": 0.0
+      },
+      "h4_from65537_cache0": {
+        "heads_per_order": 4,
+        "moduli": [
+          65537,
+          65539,
+          65543,
+          65551,
+          65557,
+          65563,
+          65579,
+          65581
+        ],
+        "row_bytes": 320,
+        "cache_slots": 0,
+        "distinct_grams": 8270,
+        "signature_excess": 0,
+        "collision_fraction": 0.0,
+        "unique_lookups": 36824,
+        "host_lookups": 36824,
+        "host_bytes": 11783680,
+        "peak_bytes_per_step": 368640,
+        "required_GBps_for_zero_stall": 18.432,
+        "stall_steps": 32,
+        "max_stall_us": 1.6847058823529402,
+        "mean_stall_us": 1.6611764705882346
+      },
+      "h4_from65537_cache2048": {
+        "heads_per_order": 4,
+        "moduli": [
+          65537,
+          65539,
+          65543,
+          65551,
+          65557,
+          65563,
+          65579,
+          65581
+        ],
+        "row_bytes": 320,
+        "cache_slots": 2048,
+        "distinct_grams": 8270,
+        "signature_excess": 0,
+        "collision_fraction": 0.0,
+        "unique_lookups": 36824,
+        "host_lookups": 32926,
+        "host_bytes": 10536320,
+        "peak_bytes_per_step": 367360,
+        "required_GBps_for_zero_stall": 18.368,
+        "stall_steps": 3,
+        "max_stall_us": 1.6094117647058823,
+        "mean_stall_us": 0.10911764705882354
+      }
+    }
+  }
+}

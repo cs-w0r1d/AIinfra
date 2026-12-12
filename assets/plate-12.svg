@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">派发量降了，最忙的卡却分到更多工作</title><desc id="desc">合成热点路由 · 512 个 token 各选 6 个专家 · M 为每个 token 最多可去的设备数</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">12    /    PAPER 02    /    EXPERT PARALLELISM</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">派发量降了，最忙的卡却分到更多工作</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成热点路由 · 512 个 token 各选 6 个专家 · M 为每个 token 最多可去的设备数</text>
+<text x="48" y="258" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">每卡专家分配次数</text>
+<rect x="447" y="241" width="19" height="19" rx="4" fill="#3f5899"/>
+<text x="477" y="258" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">M = 8</text>
+<rect x="579" y="241" width="19" height="19" rx="4" fill="#ba4919"/>
+<text x="609" y="258" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">M = 3</text>
+<path d="M728 247 L728 615" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M56 551 L698 551" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="92" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">0</text>
+<rect x="61" y="383.1537053979872" width="28" height="167.8462946020128" rx="3" fill="#3f5899"/>
+<text x="75" y="371.1537053979872" font-size="21" fill="#3f5899" font-weight="700" text-anchor="middle">819</text>
+<rect x="95" y="327.0" width="28" height="224.0" rx="3" fill="#ba4919"/>
+<text x="109" y="315.0" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">1093</text>
+<text x="173" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">1</text>
+<rect x="142" y="489.5178408051235" width="28" height="61.48215919487649" rx="3" fill="#3f5899"/>
+<rect x="176" y="495.256175663312" width="28" height="55.74382433668802" rx="3" fill="#ba4919"/>
+<text x="254" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">2</text>
+<rect x="223" y="484.39432753888383" width="28" height="66.60567246111617" rx="3" fill="#3f5899"/>
+<rect x="257" y="493.4117108874657" width="28" height="57.58828911253431" rx="3" fill="#ba4919"/>
+<text x="335" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">3</text>
+<rect x="304" y="487.05855443732844" width="28" height="63.94144556267156" rx="3" fill="#3f5899"/>
+<rect x="338" y="490.1326623970723" width="28" height="60.867337602927705" rx="3" fill="#ba4919"/>
+<text x="416" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">4</text>
+<rect x="385" y="485.21408966148215" width="28" height="65.78591033851785" rx="3" fill="#3f5899"/>
+<rect x="419" y="493.4117108874657" width="28" height="57.58828911253431" rx="3" fill="#ba4919"/>
+<text x="497" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">5</text>
+<rect x="466" y="476.6065873741994" width="28" height="74.39341262580058" rx="3" fill="#3f5899"/>
+<rect x="500" y="486.4437328453797" width="28" height="64.55626715462029" rx="3" fill="#ba4919"/>
+<text x="578" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">6</text>
+<rect x="547" y="485.41903019213174" width="28" height="65.58096980786826" rx="3" fill="#3f5899"/>
+<rect x="581" y="493.2067703568161" width="28" height="57.793229643183906" rx="3" fill="#ba4919"/>
+<text x="659" y="582" font-size="21" fill="#112f39" font-weight="600" text-anchor="middle">7</text>
+<rect x="628" y="487.05855443732844" width="28" height="63.94144556267156" rx="3" fill="#3f5899"/>
+<rect x="662" y="499.55992680695334" width="28" height="51.44007319304666" rx="3" fill="#ba4919"/>
+<path d="M155 472.3028362305581 L694 472.3028362305581" stroke="#466472" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<text x="698" y="450.3028362305581" font-size="20" fill="#466472" font-weight="600" text-anchor="end">平均每卡 384 次</text>
+<text x="377" y="617" font-size="20" fill="#466472" font-weight="400" text-anchor="middle">设备编号</text>
+<text x="764" y="258" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">统计口径</text>
+<text x="1035" y="258" font-size="22" fill="#3f5899" font-weight="700" text-anchor="middle">M = 8</text>
+<text x="1170" y="258" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">M = 3</text>
+<text x="764" y="318" font-size="22" fill="#112f39" font-weight="500" text-anchor="start">远程向量总数</text>
+<text x="1035" y="318" font-size="24" fill="#3f5899" font-weight="700" text-anchor="middle">1999</text>
+<text x="1170" y="318" font-size="24" fill="#ba4919" font-weight="700" text-anchor="middle">1335</text>
+<path d="M765 337 L1224 337" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="764" y="380" font-size="22" fill="#112f39" font-weight="500" text-anchor="start">单卡接收峰值</text>
+<text x="1035" y="380" font-size="24" fill="#3f5899" font-weight="700" text-anchor="middle">448</text>
+<text x="1170" y="380" font-size="24" fill="#ba4919" font-weight="700" text-anchor="middle">448</text>
+<path d="M765 399 L1224 399" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="764" y="442" font-size="22" fill="#112f39" font-weight="500" text-anchor="start">单卡分配峰值</text>
+<text x="1035" y="442" font-size="24" fill="#3f5899" font-weight="700" text-anchor="middle">819</text>
+<text x="1170" y="442" font-size="24" fill="#ba4919" font-weight="700" text-anchor="middle">1093</text>
+<path d="M765 461 L1224 461" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="764" y="504" font-size="22" fill="#112f39" font-weight="500" text-anchor="start">分配峰均比</text>
+<text x="1035" y="504" font-size="24" fill="#3f5899" font-weight="700" text-anchor="middle">2.133</text>
+<text x="1170" y="504" font-size="24" fill="#ba4919" font-weight="700" text-anchor="middle">2.846</text>
+<path d="M765 523 L1224 523" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="755" y="550" width="228" height="58" rx="9" fill="#dcf3ed"/>
+<text x="869" y="587" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">派发少 33.2%</text>
+<rect x="995" y="550" width="228" height="58" rx="9" fill="#ffe6cf"/>
+<text x="1109" y="587" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">峰值多 33.5%</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">设备 0 上的专家 0 每次都入选。一个向量可在同卡交给多个专家，接收数相同也会有不同计算量。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper02.json</text>
+</g></svg>

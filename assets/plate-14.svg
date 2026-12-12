@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">同样的接受率，最佳草稿长度从 9 变成 0</title><desc id="desc">课堂成本模型 · 接受率 75% · 每个草稿词成本 0.02 · 单位为目标模型普通一步耗时</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">14    /    PAPER 04    /    SPECULATIVE DECODING</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">同样的接受率，最佳草稿长度从 9 变成 0</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">课堂成本模型 · 接受率 75% · 每个草稿词成本 0.02 · 单位为目标模型普通一步耗时</text>
+<text x="49" y="255" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">预测加速倍数</text>
+<text x="784" y="255" font-size="20" fill="#466472" font-weight="400" text-anchor="end">虚线为关闭投机时的基准</text>
+<path d="M109 566 L781 566" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="83" y="573" font-size="20" fill="#466472" font-weight="600" text-anchor="end">0×</text>
+<path d="M109 480 L781 480" stroke="#466472" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+<text x="83" y="487" font-size="20" fill="#466472" font-weight="600" text-anchor="end">1×</text>
+<path d="M109 394 L781 394" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="83" y="401" font-size="20" fill="#466472" font-weight="600" text-anchor="end">2×</text>
+<path d="M109 308 L781 308" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="83" y="315" font-size="20" fill="#466472" font-weight="600" text-anchor="end">3×</text>
+<text x="109" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">0</text>
+<text x="193" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">2</text>
+<text x="277" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">4</text>
+<text x="361" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">6</text>
+<text x="445" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">8</text>
+<text x="529" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">10</text>
+<text x="613" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">12</text>
+<text x="697" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">14</text>
+<text x="781" y="596" font-size="20" fill="#466472" font-weight="500" text-anchor="middle">16</text>
+<text x="450" y="627" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">每轮提议的草稿词数 k</text>
+<path d="M823 247 L823 610" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="856" y="255" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">每个候选增加的验证成本</text>
+<path d="M109 480.0 L151 418.4509803921569" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M151 418.4509803921569 L193 374.77403846153845" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M193 374.77403846153845 L235 344.1544811320755" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M235 344.1544811320755 L277 323.06741898148147" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M277 323.06741898148147 L319 308.93146306818187" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M319 308.93146306818187 L361 299.8557652064733" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M361 299.8557652064733 L403 294.45512523985747" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M403 294.45512523985747 L445 291.7147690345501" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M445 291.7147690345501 L487 290.8913975085242" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M487 290.8913975085242 L529 291.44073899586994" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M529 291.44073899586994 L571 292.9644795871172" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M571 292.9644795871172 L613 295.1713700179131" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M613 295.1713700179131 L655 297.84870961639615" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M655 297.84870961639615 L697 300.84143014648" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M697 300.84143014648 L739 304.0367484158621" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M739 304.0367484158621 L781 307.3529012920194" stroke="#037c72" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="109" cy="480.0" r="3.5" fill="#037c72"/>
+<circle cx="151" cy="418.4509803921569" r="3.5" fill="#037c72"/>
+<circle cx="193" cy="374.77403846153845" r="3.5" fill="#037c72"/>
+<circle cx="235" cy="344.1544811320755" r="3.5" fill="#037c72"/>
+<circle cx="277" cy="323.06741898148147" r="3.5" fill="#037c72"/>
+<circle cx="319" cy="308.93146306818187" r="3.5" fill="#037c72"/>
+<circle cx="361" cy="299.8557652064733" r="3.5" fill="#037c72"/>
+<circle cx="403" cy="294.45512523985747" r="3.5" fill="#037c72"/>
+<circle cx="445" cy="291.7147690345501" r="3.5" fill="#037c72"/>
+<circle cx="487" cy="290.8913975085242" r="3.5" fill="#037c72"/>
+<circle cx="529" cy="291.44073899586994" r="3.5" fill="#037c72"/>
+<circle cx="571" cy="292.9644795871172" r="3.5" fill="#037c72"/>
+<circle cx="613" cy="295.1713700179131" r="3.5" fill="#037c72"/>
+<circle cx="655" cy="297.84870961639615" r="3.5" fill="#037c72"/>
+<circle cx="697" cy="300.84143014648" r="3.5" fill="#037c72"/>
+<circle cx="739" cy="304.0367484158621" r="3.5" fill="#037c72"/>
+<circle cx="781" cy="307.3529012920194" r="3.5" fill="#037c72"/>
+<circle cx="487" cy="290.8913975085242" r="11" fill="#037c72"/>
+<circle cx="487" cy="290.8913975085242" r="5" fill="#ffffff"/>
+<rect x="854" y="280" width="367" height="96" rx="9" fill="#dcf3ed"/>
+<rect x="854" y="280" width="6" height="96" rx="3" fill="#037c72"/>
+<text x="878" y="314" font-size="22" fill="#037c72" font-weight="700" text-anchor="start">d = 0.00</text>
+<text x="878" y="354" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">最优 k = 9</text>
+<text x="1198" y="354" font-size="25" fill="#037c72" font-weight="700" text-anchor="end">3.199×</text>
+<path d="M109 480.0 L151 437.36752136752136" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M151 437.36752136752136 L193 417.5858208955224" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M193 417.5858208955224 L235 410.2673841059603" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M235 410.2673841059603 L277 409.8290550595238" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M277 409.8290550595238 L319 413.1484375" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M319 413.1484375 L361 418.4348797184406" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M361 418.4348797184406 L403 424.6478734125285" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M403 424.6478734125285 L445 431.1818356271517" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M445 431.1818356271517 L487 437.68847788935125" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M487 437.68847788935125 L529 443.9736617759422" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M529 443.9736617759422 L571 449.93612024260733" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M571 449.93612024260733 L613 455.53042724414877" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M613 455.53042724414877 L655 460.7443533073705" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M655 460.7443533073705 L697 465.58492029215813" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M697 465.58492029215813 L739 470.06979519454103" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M739 470.06979519454103 L781 474.22199723265203" stroke="#3f5899" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="109" cy="480.0" r="3.5" fill="#3f5899"/>
+<circle cx="151" cy="437.36752136752136" r="3.5" fill="#3f5899"/>
+<circle cx="193" cy="417.5858208955224" r="3.5" fill="#3f5899"/>
+<circle cx="235" cy="410.2673841059603" r="3.5" fill="#3f5899"/>
+<circle cx="277" cy="409.8290550595238" r="3.5" fill="#3f5899"/>
+<circle cx="319" cy="413.1484375" r="3.5" fill="#3f5899"/>
+<circle cx="361" cy="418.4348797184406" r="3.5" fill="#3f5899"/>
+<circle cx="403" cy="424.6478734125285" r="3.5" fill="#3f5899"/>
+<circle cx="445" cy="431.1818356271517" r="3.5" fill="#3f5899"/>
+<circle cx="487" cy="437.68847788935125" r="3.5" fill="#3f5899"/>
+<circle cx="529" cy="443.9736617759422" r="3.5" fill="#3f5899"/>
+<circle cx="571" cy="449.93612024260733" r="3.5" fill="#3f5899"/>
+<circle cx="613" cy="455.53042724414877" r="3.5" fill="#3f5899"/>
+<circle cx="655" cy="460.7443533073705" r="3.5" fill="#3f5899"/>
+<circle cx="697" cy="465.58492029215813" r="3.5" fill="#3f5899"/>
+<circle cx="739" cy="470.06979519454103" r="3.5" fill="#3f5899"/>
+<circle cx="781" cy="474.22199723265203" r="3.5" fill="#3f5899"/>
+<circle cx="277" cy="409.8290550595238" r="11" fill="#3f5899"/>
+<circle cx="277" cy="409.8290550595238" r="5" fill="#ffffff"/>
+<rect x="854" y="393" width="367" height="96" rx="9" fill="#e2eafa"/>
+<rect x="854" y="393" width="6" height="96" rx="3" fill="#3f5899"/>
+<text x="878" y="427" font-size="22" fill="#3f5899" font-weight="700" text-anchor="start">d = 0.15</text>
+<text x="878" y="467" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">最优 k = 4</text>
+<text x="1198" y="467" font-size="25" fill="#3f5899" font-weight="700" text-anchor="end">1.816×</text>
+<path d="M109 480.0 L151 483.3076923076923" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M151 483.3076923076923 L193 490.6685606060606" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M193 490.6685606060606 L235 498.0357658959538" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M235 498.0357658959538 L277 504.6992552570093" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M277 504.6992552570093 L319 510.5538449754902" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M319 510.5538449754902 L361 515.6483880120354" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M361 515.6483880120354 L403 520.071044921875" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M403 520.071044921875 L445 523.9139063597987" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M445 523.9139063597987 L487 527.2615571670715" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M487 527.2615571670715 L529 530.1879224777222" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M529 530.1879224777222 L571 532.7561542012259" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M571 532.7561542012259 L613 535.0196032123812" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M613 535.0196032123812 L655 537.0231024113773" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M655 537.0231024113773 L697 538.8042492457928" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M697 538.8042492457928 L739 540.3945693940317" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M739 540.3945693940317 L781 541.8205261831066" stroke="#ba4919" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="109" cy="480.0" r="3.5" fill="#ba4919"/>
+<circle cx="151" cy="483.3076923076923" r="3.5" fill="#ba4919"/>
+<circle cx="193" cy="490.6685606060606" r="3.5" fill="#ba4919"/>
+<circle cx="235" cy="498.0357658959538" r="3.5" fill="#ba4919"/>
+<circle cx="277" cy="504.6992552570093" r="3.5" fill="#ba4919"/>
+<circle cx="319" cy="510.5538449754902" r="3.5" fill="#ba4919"/>
+<circle cx="361" cy="515.6483880120354" r="3.5" fill="#ba4919"/>
+<circle cx="403" cy="520.071044921875" r="3.5" fill="#ba4919"/>
+<circle cx="445" cy="523.9139063597987" r="3.5" fill="#ba4919"/>
+<circle cx="487" cy="527.2615571670715" r="3.5" fill="#ba4919"/>
+<circle cx="529" cy="530.1879224777222" r="3.5" fill="#ba4919"/>
+<circle cx="571" cy="532.7561542012259" r="3.5" fill="#ba4919"/>
+<circle cx="613" cy="535.0196032123812" r="3.5" fill="#ba4919"/>
+<circle cx="655" cy="537.0231024113773" r="3.5" fill="#ba4919"/>
+<circle cx="697" cy="538.8042492457928" r="3.5" fill="#ba4919"/>
+<circle cx="739" cy="540.3945693940317" r="3.5" fill="#ba4919"/>
+<circle cx="781" cy="541.8205261831066" r="3.5" fill="#ba4919"/>
+<circle cx="109" cy="480.0" r="11" fill="#ba4919"/>
+<circle cx="109" cy="480.0" r="5" fill="#ffffff"/>
+<rect x="854" y="506" width="367" height="96" rx="9" fill="#ffe6cf"/>
+<rect x="854" y="506" width="6" height="96" rx="3" fill="#ba4919"/>
+<text x="878" y="540" font-size="22" fill="#ba4919" font-weight="700" text-anchor="start">d = 0.80</text>
+<text x="878" y="580" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">最优 k = 0</text>
+<text x="1198" y="580" font-size="25" fill="#ba4919" font-weight="700" text-anchor="end">1.000×</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">圆环标出各曲线的最高点。在这组模型参数下，验证成本最高的方案以关闭投机为最优。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper04.json</text>
+</g></svg>

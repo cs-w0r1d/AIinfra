@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">远程命中多少块，才比本地重算快？</title><desc id="desc">课堂成本模型 · 每块 64 MiB · 每次远取启动 5 ms · 本地重算 6 ms / 块 · 不考虑传输与计算重叠</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">18    /    PAPER 08    /    MOONCAKE</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">远程命中多少块，才比本地重算快？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">课堂成本模型 · 每块 64 MiB · 每次远取启动 5 ms · 本地重算 6 ms / 块 · 不考虑传输与计算重叠</text>
+<text x="49" y="256" font-size="25" fill="#112f39" font-weight="700" text-anchor="start">远取节省的时间  /  毫秒</text>
+<rect x="732" y="232" width="26" height="26" rx="5" fill="#ffe6cf"/>
+<circle cx="745" cy="245" r="5" fill="#ba4919"/>
+<text x="772" y="253" font-size="21" fill="#ba4919" font-weight="700" text-anchor="start">负数 · 本地更快</text>
+<rect x="1004" y="232" width="26" height="26" rx="5" fill="#dcf3ed"/>
+<circle cx="1017" cy="245" r="5" fill="#037c72"/>
+<text x="1044" y="253" font-size="21" fill="#037c72" font-weight="700" text-anchor="start">正数 · 远取更快</text>
+<text x="51" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="start">带宽</text>
+<text x="1159" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">远取门槛</text>
+<text x="264" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">1 块</text>
+<text x="407" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">2 块</text>
+<text x="550" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">4 块</text>
+<text x="693" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">7 块</text>
+<text x="836" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">8 块</text>
+<text x="979" y="306" font-size="21" fill="#466472" font-weight="600" text-anchor="middle">16 块</text>
+<path d="M1071 286 L1071 574" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="49" y="360" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">24 Gbps</text>
+<text x="1159" y="360" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">无解</text>
+<rect x="196" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="264" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−21.37</text>
+<rect x="339" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="407" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−37.74</text>
+<rect x="482" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="550" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−70.48</text>
+<rect x="625" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="693" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−119.59</text>
+<rect x="768" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="836" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−135.96</text>
+<rect x="911" y="324" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="979" y="360" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−266.91</text>
+<text x="49" y="424" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">100 Gbps</text>
+<text x="1159" y="424" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">8 块起</text>
+<rect x="196" y="388" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="264" y="424" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−4.37</text>
+<rect x="339" y="388" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="407" y="424" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−3.74</text>
+<rect x="482" y="388" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="550" y="424" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−2.47</text>
+<rect x="625" y="388" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="693" y="424" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−0.58</text>
+<rect x="768" y="388" width="136" height="54" rx="7" fill="#037c72"/>
+<text x="836" y="424" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">+0.05</text>
+<rect x="911" y="388" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="979" y="424" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+5.10</text>
+<text x="49" y="488" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">200 Gbps</text>
+<text x="1159" y="488" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">2 块起</text>
+<rect x="196" y="452" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="264" y="488" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−1.68</text>
+<rect x="339" y="452" width="136" height="54" rx="7" fill="#037c72"/>
+<text x="407" y="488" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">+1.63</text>
+<rect x="482" y="452" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="550" y="488" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+8.26</text>
+<rect x="625" y="452" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="693" y="488" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+18.21</text>
+<rect x="768" y="452" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="836" y="488" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+21.53</text>
+<rect x="911" y="452" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="979" y="488" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+48.05</text>
+<text x="49" y="552" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">400 Gbps</text>
+<text x="1159" y="552" font-size="22" fill="#037c72" font-weight="700" text-anchor="middle">2 块起</text>
+<rect x="196" y="516" width="136" height="54" rx="7" fill="#ffe6cf"/>
+<text x="264" y="552" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">−0.34</text>
+<rect x="339" y="516" width="136" height="54" rx="7" fill="#037c72"/>
+<text x="407" y="552" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">+4.32</text>
+<rect x="482" y="516" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="550" y="552" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+13.63</text>
+<rect x="625" y="516" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="693" y="552" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+27.60</text>
+<rect x="768" y="516" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="836" y="552" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+32.26</text>
+<rect x="911" y="516" width="136" height="54" rx="7" fill="#dcf3ed"/>
+<text x="979" y="552" font-size="23" fill="#037c72" font-weight="700" text-anchor="middle">+69.53</text>
+<text x="50" y="617" font-size="22" fill="#466472" font-weight="400" text-anchor="start">节省时间 = 块数 ×（本地每块耗时 − 远程每块传输耗时）− 5 ms。深绿色标出首次划算的块数。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">100 Gbps 时每块只省 0.631 ms，需 8 块才抵消启动成本。24 Gbps 时，单块传输已比重算慢。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper08.json</text>
+</g></svg>

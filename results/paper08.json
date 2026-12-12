@@ -1,0 +1,153 @@
+{
+  "fixed_ms": 5.0,
+  "local_ms_per_block": 6.0,
+  "workloads": {
+    "conversation": {
+      "table2": [
+        12031,
+        12035,
+        343,
+        40
+      ],
+      "count": 12031,
+      "input_tokens": 144793823,
+      "output_tokens": 4122048,
+      "mean_input": 12035.0613,
+      "mean_output": 342.6189,
+      "reuse_pct": 37.3348,
+      "nonempty": 12021,
+      "sweep": [
+        {
+          "gbps": 24,
+          "ms_per_block": 22.369621,
+          "min_blocks": null,
+          "beneficial": 0,
+          "always_ms_per_request": -148.6542,
+          "selective_ms_per_request": 0.0
+        },
+        {
+          "gbps": 100,
+          "ms_per_block": 5.368709,
+          "min_blocks": 8,
+          "beneficial": 2969,
+          "always_ms_per_request": 0.5443,
+          "selective_ms_per_request": 3.5883
+        },
+        {
+          "gbps": 200,
+          "ms_per_block": 2.684355,
+          "min_blocks": 2,
+          "beneficial": 4630,
+          "always_ms_per_request": 24.102,
+          "selective_ms_per_request": 25.1367
+        },
+        {
+          "gbps": 400,
+          "ms_per_block": 1.342177,
+          "min_blocks": 2,
+          "beneficial": 4630,
+          "always_ms_per_request": 35.8808,
+          "selective_ms_per_request": 36.091
+        }
+      ]
+    },
+    "toolagent": {
+      "table2": [
+        23608,
+        8596,
+        182,
+        59
+      ],
+      "count": 23608,
+      "input_tokens": 202940084,
+      "output_tokens": 4299817,
+      "mean_input": 8596.2421,
+      "mean_output": 182.1339,
+      "reuse_pct": 57.0201,
+      "nonempty": 23592,
+      "sweep": [
+        {
+          "gbps": 24,
+          "ms_per_block": 22.369621,
+          "min_blocks": null,
+          "beneficial": 0,
+          "always_ms_per_request": -161.7097,
+          "selective_ms_per_request": 0.0
+        },
+        {
+          "gbps": 100,
+          "ms_per_block": 5.368709,
+          "min_blocks": 8,
+          "beneficial": 11989,
+          "always_ms_per_request": 1.047,
+          "selective_ms_per_request": 2.7047
+        },
+        {
+          "gbps": 200,
+          "ms_per_block": 2.684355,
+          "min_blocks": 2,
+          "beneficial": 17024,
+          "always_ms_per_request": 26.7454,
+          "selective_ms_per_request": 27.214
+        },
+        {
+          "gbps": 400,
+          "ms_per_block": 1.342177,
+          "min_blocks": 2,
+          "beneficial": 17024,
+          "always_ms_per_request": 39.5946,
+          "selective_ms_per_request": 39.6898
+        }
+      ]
+    },
+    "synthetic": {
+      "table2": [
+        3993,
+        15325,
+        149,
+        66
+      ],
+      "count": 3993,
+      "input_tokens": 61194628,
+      "output_tokens": 595432,
+      "mean_input": 15325.4766,
+      "mean_output": 149.119,
+      "reuse_pct": 65.0431,
+      "nonempty": 1761,
+      "sweep": [
+        {
+          "gbps": 24,
+          "ms_per_block": 22.369621,
+          "min_blocks": null,
+          "beneficial": 0,
+          "always_ms_per_request": -320.9064,
+          "selective_ms_per_request": 0.0
+        },
+        {
+          "gbps": 100,
+          "ms_per_block": 5.368709,
+          "min_blocks": 8,
+          "beneficial": 1520,
+          "always_ms_per_request": 10.0855,
+          "selective_ms_per_request": 10.187
+        },
+        {
+          "gbps": 200,
+          "ms_per_block": 2.684355,
+          "min_blocks": 2,
+          "beneficial": 1748,
+          "always_ms_per_request": 62.3474,
+          "selective_ms_per_request": 62.3529
+        },
+        {
+          "gbps": 400,
+          "ms_per_block": 1.342177,
+          "min_blocks": 2,
+          "beneficial": 1748,
+          "always_ms_per_request": 88.4784,
+          "selective_ms_per_request": 88.4795
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">尖峰换了通道，平滑还有效吗？</title><desc id="desc">合成线性层 · 静态 W8A8 · 纵轴是输出相对 L2 误差，越低越好 · 相邻水平线相差 10 倍</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">15    /    QUANTIZATION    /    SMOOTHQUANT</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">尖峰换了通道，平滑还有效吗？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成线性层 · 静态 W8A8 · 纵轴是输出相对 L2 误差，越低越好 · 相邻水平线相差 10 倍</text>
+<circle cx="59" cy="242" r="8" fill="#037c72"/>
+<text x="80" y="250" font-size="22" fill="#037c72" font-weight="700" text-anchor="start">尖峰与校准时一致</text>
+<circle cx="327" cy="242" r="8" fill="#ba4919"/>
+<text x="348" y="250" font-size="22" fill="#ba4919" font-weight="700" text-anchor="start">尖峰移至另一通道</text>
+<text x="1214" y="250" font-size="21" fill="#466472" font-weight="500" text-anchor="end">无变换单列，α = 0 仍会改变权重。</text>
+<rect x="686" y="268" width="152" height="352" rx="8" fill="#dcf3ed"/>
+<text x="112" y="304.0" font-size="21" fill="#466472" font-weight="500" text-anchor="end">1</text>
+<path d="M132 297.0 L1215 297.0" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="112" y="408.0" font-size="21" fill="#466472" font-weight="500" text-anchor="end">0.1</text>
+<path d="M132 401.0 L1215 401.0" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="112" y="512.0" font-size="21" fill="#466472" font-weight="500" text-anchor="end">0.01</text>
+<path d="M132 505.0 L1215 505.0" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M292.0 276 L292.0 610" stroke="#466472" stroke-width="1.5" stroke-dasharray="5 6" stroke-linecap="round"/>
+<text x="198" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">无变换</text>
+<text x="386" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">α = 0</text>
+<text x="574" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">α = 0.25</text>
+<text x="762" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">α = 0.5</text>
+<text x="950" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">α = 0.75</text>
+<text x="1138" y="600" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">α = 1</text>
+<path d="M386 490.36185397581085 L574 508.7995726147601" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M574 508.7995726147601 L762 514.9609880841052" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M762 514.9609880841052 L950 510.2142052245496" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M950 510.2142052245496 L1138 494.423376158954" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="198" cy="398.3574743147545" r="8" fill="#037c72"/>
+<text x="198" y="383.3574743147545" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.1060</text>
+<circle cx="386" cy="490.36185397581085" r="8" fill="#037c72"/>
+<text x="386" y="524.3618539758108" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.0138</text>
+<circle cx="574" cy="508.7995726147601" r="8" fill="#037c72"/>
+<text x="574" y="542.7995726147601" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.0092</text>
+<circle cx="762" cy="514.9609880841052" r="8" fill="#037c72"/>
+<text x="762" y="548.9609880841052" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.0080</text>
+<circle cx="950" cy="510.2142052245496" r="8" fill="#037c72"/>
+<text x="950" y="544.2142052245496" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.0089</text>
+<circle cx="1138" cy="494.423376158954" r="8" fill="#037c72"/>
+<text x="1138" y="528.4233761589539" font-size="21" fill="#037c72" font-weight="700" text-anchor="middle">0.0126</text>
+<path d="M386 306.7847987496085 L574 302.6720655790201" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M574 302.6720655790201 L762 300.33235329066906" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M762 300.33235329066906 L950 299.016485088597" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M950 299.016485088597 L1138 298.22158230934855" stroke="#ba4919" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="198" cy="479.95644129633797" r="8" fill="#ba4919"/>
+<text x="198" y="528.956441296338" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.0174</text>
+<circle cx="386" cy="306.7847987496085" r="8" fill="#ba4919"/>
+<text x="386" y="291.7847987496085" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.8052</text>
+<circle cx="574" cy="302.6720655790201" r="8" fill="#ba4919"/>
+<text x="574" y="287.6720655790201" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.8820</text>
+<circle cx="762" cy="300.33235329066906" r="8" fill="#ba4919"/>
+<text x="762" y="285.33235329066906" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.9289</text>
+<circle cx="950" cy="299.016485088597" r="8" fill="#ba4919"/>
+<text x="950" y="284.016485088597" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.9563</text>
+<circle cx="1138" cy="298.22158230934855" r="8" fill="#ba4919"/>
+<text x="1138" y="283.22158230934855" font-size="21" fill="#ba4919" font-weight="700" text-anchor="middle">0.9733</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">移位后，α = 0.5 时有 6.01% 的输入超界，输出相对误差约为无变换时的 53.4 倍。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper05.json</text>
+</g></svg>

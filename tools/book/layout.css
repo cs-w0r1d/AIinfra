@@ -8,3 +8,10 @@
 #README h1{margin-bottom:18px}#hero{padding:18px 24px;margin:14px 0}#hero b{font-size:20px}
 #hero a{margin-top:10px}#hero svg{max-width:180px}
 .tool select{font-size:14px;max-width:70%}.tool label{clear:both}
+#viva details{margin:14px 0}#viva summary{line-height:1.7}
+.selfgrade{display:block;font-size:14px;font-weight:600;color:#176259;padding-top:12px;border-top:1px solid #cde2db}
+.selfgrade select{border:1px solid #47837e;background:white;color:#16484b;border-radius:6px;padding:6px 12px}
+#marking .preset{flex-wrap:wrap}.preset button:disabled{opacity:.55}
+#pulled{background:#dde6ea}.preset button{cursor:pointer}
+@media print{.selfgrade{display:none}}
+#distBars p{margin:14px 0 5px;font-variant-numeric:tabular-nums}#sampler .preset{flex-wrap:wrap}

@@ -1,0 +1,106 @@
+{
+  "iclr2024": [
+    {
+      "title": "Model Tells You What to Discard: Adaptive KV Cache Compression for LLMs",
+      "forum": "uNrFpDPMyo",
+      "track": "main",
+      "status": "Oral",
+      "ratings": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "mean": 8.0,
+      "rated_accepted": 2260,
+      "at_least_as_high": 104,
+      "share_pct": 4.6
+    },
+    {
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "forum": "NG7sS51zVF",
+      "track": "main",
+      "status": "Poster",
+      "ratings": [
+        6,
+        8,
+        8,
+        8
+      ],
+      "mean": 7.5,
+      "rated_accepted": 2260,
+      "at_least_as_high": 231,
+      "share_pct": 10.22
+    }
+  ],
+  "nips2023": [
+    {
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "forum": "OUIFPHEgJU",
+      "track": "main",
+      "status": "Oral",
+      "ratings": [
+        7,
+        7,
+        8,
+        9
+      ],
+      "mean": 7.75,
+      "rated_accepted": 3218,
+      "at_least_as_high": 17,
+      "share_pct": 0.53
+    }
+  ],
+  "nips2024": [
+    {
+      "title": "DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs",
+      "forum": "mp8u2Pcmqz",
+      "track": "main",
+      "status": "Oral",
+      "ratings": [
+        7,
+        7,
+        8,
+        8,
+        8
+      ],
+      "mean": 7.6,
+      "rated_accepted": 4035,
+      "at_least_as_high": 15,
+      "share_pct": 0.37
+    },
+    {
+      "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+      "forum": "tVConYid20",
+      "track": "main",
+      "status": "Spotlight",
+      "ratings": [
+        7,
+        7,
+        8,
+        8
+      ],
+      "mean": 7.5,
+      "rated_accepted": 4035,
+      "at_least_as_high": 30,
+      "share_pct": 0.74
+    },
+    {
+      "title": "LLMCBench: Benchmarking Large Language Model Compression for Efficient Deployment",
+      "forum": "wmO7z57wNK",
+      "track": "Datasets & Benchmarks",
+      "status": "Spotlight",
+      "ratings": [
+        7,
+        8,
+        8
+      ],
+      "mean": 7.6667,
+      "rated_accepted": 459,
+      "at_least_as_high": 34,
+      "share_pct": 7.41
+    }
+  ]
+}

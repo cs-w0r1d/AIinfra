@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">把错例加权，最差组一定会改善吗？</title><desc id="desc">合成分类实验 · 训练时给首轮错例加权 · 测试集四组等大，标签干净 · 5 个种子取均值</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">17    /    ML SYSTEMS    /    JUST TRAIN TWICE</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">把错例加权，最差组一定会改善吗？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成分类实验 · 训练时给首轮错例加权 · 测试集四组等大，标签干净 · 5 个种子取均值</text>
+<path d="M638 240 L638 616" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="51" y="262" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">训练标签翻转概率  0%</text>
+<text x="51" y="304" font-size="20" fill="#466472" font-weight="600" text-anchor="start">权重</text>
+<rect x="159" y="287" width="19" height="19" rx="3" fill="#3f5899"/>
+<text x="188" y="304" font-size="20" fill="#3f5899" font-weight="700" text-anchor="start">平均准确率</text>
+<rect x="361" y="287" width="19" height="19" rx="3" fill="#037c72"/>
+<text x="390" y="304" font-size="20" fill="#037c72" font-weight="700" text-anchor="start">最差组准确率</text>
+<text x="114" y="368" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×1</text>
+<rect x="147" y="338" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="147" y="338" width="173.0" height="20" rx="4" fill="#3f5899"/>
+<text x="606" y="355" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">50.00%</text>
+<rect x="147" y="369" width="346" height="20" rx="4" fill="#eff4f4"/>
+<path d="M147 369 L147 389" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="606" y="386" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">0.00%</text>
+<text x="114" y="457" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×19</text>
+<rect x="147" y="427" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="147" y="427" width="299.636" height="20" rx="4" fill="#3f5899"/>
+<text x="606" y="444" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">86.60%</text>
+<rect x="147" y="458" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="147" y="458" width="293.5464" height="20" rx="4" fill="#037c72"/>
+<text x="606" y="475" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">84.84%</text>
+<text x="114" y="546" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×100</text>
+<rect x="147" y="516" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="147" y="516" width="223.9312" height="20" rx="4" fill="#3f5899"/>
+<text x="606" y="533" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">64.72%</text>
+<rect x="147" y="547" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="147" y="547" width="116.11760000000001" height="20" rx="4" fill="#037c72"/>
+<text x="606" y="564" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">33.56%</text>
+<text x="51" y="611" font-size="21" fill="#466472" font-weight="500" text-anchor="start">合并首轮错例后，少数组占 100.0%。</text>
+<text x="659" y="262" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">训练标签翻转概率  10%</text>
+<text x="659" y="304" font-size="20" fill="#466472" font-weight="600" text-anchor="start">权重</text>
+<rect x="767" y="287" width="19" height="19" rx="3" fill="#3f5899"/>
+<text x="796" y="304" font-size="20" fill="#3f5899" font-weight="700" text-anchor="start">平均准确率</text>
+<rect x="969" y="287" width="19" height="19" rx="3" fill="#037c72"/>
+<text x="998" y="304" font-size="20" fill="#037c72" font-weight="700" text-anchor="start">最差组准确率</text>
+<text x="722" y="368" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×1</text>
+<rect x="755" y="338" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="755" y="338" width="173.0" height="20" rx="4" fill="#3f5899"/>
+<text x="1214" y="355" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">50.00%</text>
+<rect x="755" y="369" width="346" height="20" rx="4" fill="#eff4f4"/>
+<path d="M755 369 L755 389" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1214" y="386" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">0.00%</text>
+<text x="722" y="457" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×19</text>
+<rect x="755" y="427" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="755" y="427" width="173.0" height="20" rx="4" fill="#3f5899"/>
+<text x="1214" y="444" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">50.00%</text>
+<rect x="755" y="458" width="346" height="20" rx="4" fill="#eff4f4"/>
+<path d="M755 458 L755 478" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1214" y="475" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">0.00%</text>
+<text x="722" y="546" font-size="23" fill="#112f39" font-weight="700" text-anchor="end">×100</text>
+<rect x="755" y="516" width="346" height="20" rx="4" fill="#eff4f4"/>
+<rect x="755" y="516" width="173.0" height="20" rx="4" fill="#3f5899"/>
+<text x="1214" y="533" font-size="21" fill="#3f5899" font-weight="700" text-anchor="end">50.00%</text>
+<rect x="755" y="547" width="346" height="20" rx="4" fill="#eff4f4"/>
+<path d="M755 547 L755 567" stroke="#037c72" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1214" y="564" font-size="21" fill="#037c72" font-weight="700" text-anchor="end">0.00%</text>
+<text x="659" y="611" font-size="21" fill="#466472" font-weight="500" text-anchor="start">合并首轮错例后，少数组占 32.6%。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">标签含噪时，错例中会混入错标样本。即使最差组准确率相同，受影响的组也可能改变。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper07.json</text>
+</g></svg>

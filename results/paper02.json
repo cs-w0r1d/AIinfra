@@ -1,0 +1,365 @@
+{
+  "paper": {
+    "table_1": {
+      "models": [
+        "GShard",
+        "DeepSeekMoE"
+      ],
+      "tokens_B": 100,
+      "parameters_B": [
+        2.0,
+        2.0
+      ],
+      "active_B": [
+        0.3,
+        0.3
+      ],
+      "flops_per_2k_T": [
+        4.3,
+        4.3
+      ],
+      "pile_loss": [
+        1.867,
+        1.808
+      ],
+      "hellaswag_accuracy_pct": [
+        50.5,
+        54.8
+      ],
+      "pile_loss_relative_drop_pct": 3.1601,
+      "hellaswag_gain_pp": 4.3
+    },
+    "possible_sets": {
+      "large": 120,
+      "segmented": 4426165368,
+      "one_shared": 553270671
+    },
+    "v2_gpu_hours_per_trillion": {
+      "dense_67b": 300600,
+      "moe_v2": 172800,
+      "saved_pct": 42.515
+    }
+  },
+  "config": {
+    "seed": 19,
+    "tokens_per_rank": 64,
+    "devices": 8,
+    "experts_per_device": 20,
+    "top_k": 6,
+    "hidden": 5120,
+    "intermediate": 1536
+  },
+  "uniform_expected_devices": 4.458599775505169,
+  "replica_weight_bytes_bf16": 47185920,
+  "replica_grad_bytes_fp32": 94371840,
+  "uniform": {
+    "cap_8": {
+      "topk_overlap": 1.0,
+      "devices_per_token": 4.47265625,
+      "cap_violations": 0,
+      "dispatch_vectors": 2001,
+      "dispatch_bytes_bf16": 20490240,
+      "send": [
+        250,
+        258,
+        253,
+        254,
+        252,
+        241,
+        245,
+        248
+      ],
+      "recv": [
+        256,
+        228,
+        262,
+        239,
+        246,
+        281,
+        244,
+        245
+      ],
+      "expert_assignments": [
+        389,
+        351,
+        384,
+        368,
+        375,
+        437,
+        381,
+        387
+      ],
+      "peak_over_mean": 1.1380208333333333
+    },
+    "cap_3": {
+      "topk_overlap": 0.7259114583333334,
+      "devices_per_token": 2.99609375,
+      "cap_violations": 0,
+      "dispatch_vectors": 1343,
+      "dispatch_bytes_bf16": 13752320,
+      "send": [
+        166,
+        166,
+        160,
+        173,
+        171,
+        166,
+        175,
+        166
+      ],
+      "recv": [
+        168,
+        157,
+        182,
+        164,
+        166,
+        189,
+        166,
+        151
+      ],
+      "expert_assignments": [
+        387,
+        370,
+        418,
+        372,
+        379,
+        432,
+        360,
+        354
+      ],
+      "peak_over_mean": 1.125
+    },
+    "cap_1": {
+      "topk_overlap": 0.2649739583333333,
+      "devices_per_token": 1.0,
+      "cap_violations": 0,
+      "dispatch_vectors": 447,
+      "dispatch_bytes_bf16": 4577280,
+      "send": [
+        55,
+        57,
+        53,
+        58,
+        56,
+        54,
+        58,
+        56
+      ],
+      "recv": [
+        57,
+        56,
+        51,
+        64,
+        46,
+        57,
+        64,
+        52
+      ],
+      "expert_assignments": [
+        396,
+        378,
+        372,
+        420,
+        324,
+        402,
+        420,
+        360
+      ],
+      "peak_over_mean": 1.09375
+    }
+  },
+  "hot": {
+    "cap_8": {
+      "topk_overlap": 1.0,
+      "devices_per_token": 4.47265625,
+      "cap_violations": 0,
+      "dispatch_vectors": 1999,
+      "dispatch_bytes_bf16": 20469760,
+      "send": [
+        218,
+        258,
+        253,
+        259,
+        257,
+        244,
+        258,
+        252
+      ],
+      "recv": [
+        448,
+        204,
+        233,
+        215,
+        226,
+        251,
+        214,
+        208
+      ],
+      "expert_assignments": [
+        819,
+        300,
+        325,
+        312,
+        321,
+        363,
+        320,
+        312
+      ],
+      "peak_over_mean": 2.1328125
+    },
+    "cap_3": {
+      "topk_overlap": 0.7255859375,
+      "devices_per_token": 2.986328125,
+      "cap_violations": 0,
+      "dispatch_vectors": 1335,
+      "dispatch_bytes_bf16": 13670400,
+      "send": [
+        126,
+        173,
+        166,
+        178,
+        174,
+        171,
+        177,
+        170
+      ],
+      "recv": [
+        448,
+        117,
+        126,
+        139,
+        125,
+        144,
+        132,
+        104
+      ],
+      "expert_assignments": [
+        1093,
+        272,
+        281,
+        297,
+        281,
+        315,
+        282,
+        251
+      ],
+      "peak_over_mean": 2.8463541666666665
+    },
+    "copy": {
+      "replica_rank": 7,
+      "moves": 421,
+      "devices_per_token": 3.388671875,
+      "cap_violations": 231,
+      "dispatch_vectors": 1519,
+      "dispatch_bytes_bf16": 15554560,
+      "send": [
+        164,
+        204,
+        189,
+        203,
+        202,
+        200,
+        201,
+        156
+      ],
+      "recv": [
+        348,
+        117,
+        126,
+        139,
+        125,
+        144,
+        132,
+        388
+      ],
+      "expert_assignments": [
+        672,
+        272,
+        281,
+        297,
+        281,
+        315,
+        282,
+        672
+      ],
+      "peak_over_mean": 1.75
+    },
+    "copy_strict": {
+      "replica_rank": 7,
+      "moves": 230,
+      "devices_per_token": 2.93359375,
+      "cap_violations": 0,
+      "dispatch_vectors": 1310,
+      "dispatch_bytes_bf16": 13414400,
+      "send": [
+        137,
+        173,
+        161,
+        171,
+        171,
+        168,
+        175,
+        154
+      ],
+      "recv": [
+        330,
+        117,
+        126,
+        139,
+        125,
+        144,
+        132,
+        197
+      ],
+      "expert_assignments": [
+        863,
+        272,
+        281,
+        297,
+        281,
+        315,
+        282,
+        481
+      ],
+      "peak_over_mean": 2.2473958333333335
+    },
+    "cap_1": {
+      "topk_overlap": 0.2666015625,
+      "devices_per_token": 1.0,
+      "cap_violations": 0,
+      "dispatch_vectors": 448,
+      "dispatch_bytes_bf16": 4587520,
+      "send": [
+        0,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "recv": [
+        448,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expert_assignments": [
+        3072,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak_over_mean": 8.0
+    }
+  }
+}

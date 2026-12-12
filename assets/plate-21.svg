@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">模型生成更快，单层选错分块仍会变慢</title><desc id="desc">作者 2026 年 Ampere 记录 · 左侧为 LLaMA-2-7B 单卡生成，右侧为随机输入的单层配置扫描</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">21    /    PAPER 11    /    DUQUANT</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">模型生成更快，单层选错分块仍会变慢</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">作者 2026 年 Ampere 记录 · 左侧为 LLaMA-2-7B 单卡生成，右侧为随机输入的单层配置扫描</text>
+<path d="M643 245 L643 614" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="49" y="263" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">01    每个解码步  /  毫秒</text>
+<text x="685" y="263" font-size="24" fill="#112f39" font-weight="700" text-anchor="start">02    A100 单层前向  /  微秒</text>
+<text x="50" y="307" font-size="21" fill="#466472" font-weight="400" text-anchor="start">批量 1 · 输入 1,024 · 生成 32 · 解码 31 步</text>
+<text x="686" y="307" font-size="21" fill="#466472" font-weight="400" text-anchor="start">投影形状    M = 8     K = 4096     N = 4096</text>
+<text x="51" y="378" font-size="26" fill="#112f39" font-weight="700" text-anchor="start">A100</text>
+<text x="208" y="369" font-size="20" fill="#3f5899" font-weight="700" text-anchor="end">FP16</text>
+<rect x="225" y="349" width="295" height="25" rx="4" fill="#eff4f4"/>
+<rect x="225" y="349" width="134.49950207627208" height="25" rx="4" fill="#3f5899"/>
+<text x="600" y="370" font-size="22" fill="#3f5899" font-weight="700" text-anchor="end">11.65</text>
+<text x="208" y="412" font-size="20" fill="#037c72" font-weight="700" text-anchor="end">INT4</text>
+<rect x="225" y="392" width="295" height="25" rx="4" fill="#eff4f4"/>
+<rect x="225" y="392" width="74.05260260198132" height="25" rx="4" fill="#037c72"/>
+<text x="600" y="413" font-size="22" fill="#037c72" font-weight="700" text-anchor="end">6.41</text>
+<text x="51" y="512" font-size="26" fill="#112f39" font-weight="700" text-anchor="start">A40</text>
+<text x="208" y="503" font-size="20" fill="#3f5899" font-weight="700" text-anchor="end">FP16</text>
+<rect x="225" y="483" width="295" height="25" rx="4" fill="#eff4f4"/>
+<rect x="225" y="483" width="295.0" height="25" rx="4" fill="#3f5899"/>
+<text x="600" y="504" font-size="22" fill="#3f5899" font-weight="700" text-anchor="end">25.55</text>
+<text x="208" y="546" font-size="20" fill="#037c72" font-weight="700" text-anchor="end">INT4</text>
+<rect x="225" y="526" width="295" height="25" rx="4" fill="#eff4f4"/>
+<rect x="225" y="526" width="106.13098712433369" height="25" rx="4" fill="#037c72"/>
+<text x="600" y="547" font-size="22" fill="#037c72" font-weight="700" text-anchor="end">9.19</text>
+<text x="51" y="608" font-size="22" fill="#112f39" font-weight="700" text-anchor="start">端到端加速比    A100  1.84×       A40  2.68×</text>
+<text x="686" y="376" font-size="22" fill="#3f5899" font-weight="700" text-anchor="start">FP16</text>
+<rect x="836" y="353" width="310" height="29" rx="5" fill="#eff4f4"/>
+<rect x="836" y="353" width="188.26212193951034" height="29" rx="5" fill="#3f5899"/>
+<text x="1232" y="376" font-size="22" fill="#3f5899" font-weight="700" text-anchor="end">25.30</text>
+<text x="686" y="451" font-size="22" fill="#ba4919" font-weight="700" text-anchor="start">INT4 配置 4</text>
+<rect x="836" y="428" width="310" height="29" rx="5" fill="#eff4f4"/>
+<rect x="836" y="428" width="310.0" height="29" rx="5" fill="#ba4919"/>
+<text x="1232" y="451" font-size="22" fill="#ba4919" font-weight="700" text-anchor="end">41.66</text>
+<text x="686" y="526" font-size="22" fill="#037c72" font-weight="700" text-anchor="start">INT4 最快</text>
+<rect x="836" y="503" width="310" height="29" rx="5" fill="#eff4f4"/>
+<rect x="836" y="503" width="143.98703792606818" height="29" rx="5" fill="#037c72"/>
+<text x="1232" y="526" font-size="22" fill="#037c72" font-weight="700" text-anchor="end">19.35</text>
+<text x="686" y="608" font-size="22" fill="#ba4919" font-weight="700" text-anchor="start">固定配置 4 比 FP16 多耗时 64.7%。</text>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">配置 4 跑一次 M=4096 的大矩阵省 2,188 微秒。再跑 134 次右图的小矩阵，总耗时超过 FP16。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper11.json</text>
+</g></svg>

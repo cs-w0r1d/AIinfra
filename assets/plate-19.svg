@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="744" viewBox="0 0 1280 744" role="img" aria-labelledby="title desc">
+<title id="title">注意力从位置 0 移到 8，缓存还在吗？</title><desc id="desc">合成注意力 · 序列长 128 · 校准保留阈值 95% · 各头固定策略 · 省略位置 10 至 123</desc>
+<defs>
+<linearGradient id="nav"><stop stop-color="#092836"/><stop offset="1" stop-color="#084a4b"/></linearGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.25" fill="#61a698" opacity=".55"/></pattern>
+</defs>
+<rect width="1280" height="744" fill="#fafcfb"/>
+<rect width="1280" height="153" fill="url(#nav)"/><rect x="840" width="440" height="153" fill="url(#grid)"/>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="45" y="42" font-size="20" fill="#82e0c9" font-weight="700" text-anchor="start">19    /    KV CACHE    /    STREAMINGLLM + FASTGEN</text>
+<text x="43" y="110" font-size="44" fill="#ffffff" font-weight="700" text-anchor="start">注意力从位置 0 移到 8，缓存还在吗？</text>
+<path d="M1150 62l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="1.0"/>
+<path d="M1180 76l27 -12 27 12 -27 12Z" fill="#efb371" opacity="1.0"/>
+<path d="M1210 90l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="1.0"/>
+<path d="M1120 76l27 -12 27 12 -27 12Z" fill="#77d7bf" opacity="0.75"/>
+<path d="M1150 90l27 -12 27 12 -27 12Z" fill="#efb371" opacity="0.75"/>
+<path d="M1180 104l27 -12 27 12 -27 12Z" fill="#78d9c4" opacity="0.75"/>
+<text x="46" y="199" font-size="24" fill="#466472" font-weight="400" text-anchor="start">合成注意力 · 序列长 128 · 校准保留阈值 95% · 各头固定策略 · 省略位置 10 至 123</text>
+<rect x="49" y="232" width="25" height="25" rx="4" fill="#037c72"/>
+<text x="85" y="253" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">保留</text>
+<rect x="176" y="232" width="25" height="25" rx="4" fill="#e1e9eb"/>
+<text x="212" y="253" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">丢弃</text>
+<circle cx="319" cy="245" r="10" fill="#112f39"/>
+<text x="341" y="253" font-size="21" fill="#112f39" font-weight="600" text-anchor="start">圆点面积表示完整注意力中的权重</text>
+<circle cx="763" cy="245" r="10" fill="#ba4919"/>
+<text x="784" y="253" font-size="21" fill="#ba4919" font-weight="600" text-anchor="start">漂移后的主要关注位置已丢弃</text>
+<text x="50" y="302" font-size="21" fill="#466472" font-weight="600" text-anchor="start">注意力头</text>
+<text x="257" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">0</text>
+<text x="305" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">1</text>
+<text x="353" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">2</text>
+<text x="401" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">3</text>
+<text x="449" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">4</text>
+<text x="497" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">5</text>
+<text x="545" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">6</text>
+<text x="593" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">7</text>
+<text x="641" y="302" font-size="20" fill="#ba4919" font-weight="600" text-anchor="middle">8</text>
+<text x="689" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">9</text>
+<text x="792" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">124</text>
+<text x="840" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">125</text>
+<text x="888" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">126</text>
+<text x="936" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">127</text>
+<text x="1045" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">保留槽数</text>
+<text x="1179" y="302" font-size="20" fill="#466472" font-weight="600" text-anchor="middle">保留权重</text>
+<text x="50" y="355" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">局部头</text>
+<text x="740.5" y="354" font-size="24" fill="#466472" font-weight="700" text-anchor="middle">···</text>
+<rect x="236" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="257" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="284" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="305" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="332" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="353" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="380" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="401" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="428" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="449" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="476" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="497" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="524" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="545" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="572" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="593" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="620" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="641" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="668" y="323" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="689" cy="347" r="0.21250000000000002" fill="#112f39"/>
+<rect x="771" y="323" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="792" cy="347" r="8.417253486143803" fill="#ffffff"/>
+<rect x="819" y="323" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="840" cy="347" r="8.417253486143803" fill="#ffffff"/>
+<rect x="867" y="323" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="888" cy="347" r="8.417253486143803" fill="#ffffff"/>
+<rect x="915" y="323" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="936" cy="347" r="8.417253486143803" fill="#ffffff"/>
+<text x="1045" y="355" font-size="23" fill="#112f39" font-weight="700" text-anchor="middle">4</text>
+<text x="1179" y="355" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">98.062%</text>
+<text x="50" y="427" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">首位头</text>
+<text x="740.5" y="426" font-size="24" fill="#466472" font-weight="700" text-anchor="middle">···</text>
+<rect x="236" y="395" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="257" cy="419" r="16.83048294761621" fill="#ffffff"/>
+<rect x="284" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="305" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="332" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="353" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="380" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="401" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="428" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="449" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="476" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="497" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="524" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="545" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="572" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="593" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="620" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="641" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="668" y="395" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="689" cy="419" r="0.21250000000000002" fill="#112f39"/>
+<rect x="771" y="395" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="792" cy="419" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="819" y="395" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="840" cy="419" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="867" y="395" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="888" cy="419" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="915" y="395" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="936" cy="419" r="0.21250000000000002" fill="#ffffff"/>
+<text x="1045" y="427" font-size="23" fill="#112f39" font-weight="700" text-anchor="middle">5</text>
+<text x="1179" y="427" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">98.078%</text>
+<text x="50" y="499" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">均匀头</text>
+<text x="740.5" y="498" font-size="24" fill="#466472" font-weight="700" text-anchor="middle">···</text>
+<rect x="236" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="257" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="284" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="305" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="332" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="353" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="380" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="401" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="428" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="449" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="476" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="497" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="524" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="545" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="572" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="593" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="620" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="641" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="668" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="689" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="771" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="792" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="819" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="840" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="867" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="888" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<rect x="915" y="467" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="936" cy="491" r="1.5026019100214136" fill="#ffffff"/>
+<text x="1045" y="499" font-size="23" fill="#112f39" font-weight="700" text-anchor="middle">128</text>
+<text x="1179" y="499" font-size="22" fill="#112f39" font-weight="700" text-anchor="middle">100.000%</text>
+<text x="50" y="588" font-size="23" fill="#ba4919" font-weight="700" text-anchor="start">首位头漂移后</text>
+<text x="740.5" y="587" font-size="24" fill="#466472" font-weight="700" text-anchor="middle">···</text>
+<rect x="236" y="556" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="257" cy="580" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="284" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="305" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="332" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="353" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="380" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="401" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="428" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="449" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="476" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="497" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="524" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="545" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="572" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="593" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="620" y="556" width="42" height="48" rx="5" fill="#ffe6cf"/>
+<circle cx="641" cy="580" r="16.83048294761621" fill="#ba4919"/>
+<rect x="668" y="556" width="42" height="48" rx="5" fill="#e1e9eb"/>
+<circle cx="689" cy="580" r="0.21250000000000002" fill="#112f39"/>
+<rect x="771" y="556" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="792" cy="580" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="819" y="556" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="840" cy="580" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="867" y="556" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="888" cy="580" r="0.21250000000000002" fill="#ffffff"/>
+<rect x="915" y="556" width="42" height="48" rx="5" fill="#037c72"/>
+<circle cx="936" cy="580" r="0.21250000000000002" fill="#ffffff"/>
+<text x="1045" y="588" font-size="23" fill="#ba4919" font-weight="700" text-anchor="middle">5</text>
+<text x="1179" y="588" font-size="22" fill="#ba4919" font-weight="700" text-anchor="middle">0.078%</text>
+<path d="M49 534 L1223 534" stroke="#e1e9eb" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="40" y="648" width="1200" height="66" rx="12" fill="#e1f1ec"/>
+<rect x="40" y="648" width="7" height="66" rx="3" fill="#037c72"/>
+<text x="68" y="690" font-size="23" fill="#112f39" font-weight="700" text-anchor="start">首位头仍保留位置 0 和最后 4 项。漂移后重新归一化，此时输出绝对误差为 1.560625。</text>
+<text x="1214" y="689" font-size="19" fill="#037c72" font-weight="700" text-anchor="end">paper09.json</text>
+</g></svg>
