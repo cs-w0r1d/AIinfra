@@ -12,7 +12,7 @@
 
 |想解决的问题|真机条件|本课已经验证到哪里|
 |---|---|---|
-|① 融合算子是否更快|单张支持对应 Triton 构建的 NVIDIA 卡|CPU 解释执行核对数值，SM80、90、100 离线编译|
+|① 融合或分块能否提速|单张支持对应 Triton 构建的 NVIDIA 卡|CPU 解释执行核对数值，SM80、90、100 离线编译|
 |② 少一次通信能否缩短训练步|同机两张可见 NVIDIA 卡，NCCL、CUPTI|两个 CPU 进程实跑 FSDP2、Gloo、异步断点重放和 Kineto 采集|
 |③ 7B 服务先调缓存还是预算|单张原生 BF16 卡，建议从 24 GiB 起|本机 HTTP 模拟服务验证投放、流式协议和缓存计数|
 |④ 小模型训练是否真的改了权重|单张原生 BF16 卡，支持 bitsandbytes NF4|CPU 上用随机初始化的微型 Qwen2 跑通 SFT 与 GRPO|
@@ -45,7 +45,7 @@ python3 -B gpu_labs/serve_bench.py --self-test
 
 ## [数学推导 / 源码机制] 3. 每条路线交什么
 
-**① [Triton 算子](hardware.md)**　用 [triton_ops.py](../gpu_labs/triton_ops.py) 的 `--interpret` 先查非整块尾列。上卡去掉该参数，分别比较 Fused RMSNorm、Online Softmax 与 PyTorch。交逐元素误差、交错计时的中位数和同一输入的 Nsight 时间线与计数器截图。若只能运行解释器，速度一栏留空。选做 [FP8 配方](../gpu_labs/fp8_recipe.py)，看输入尖峰之后的尺度和梯度。
+**① [Triton 算子](hardware.md)**　用 [triton_ops.py](../gpu_labs/triton_ops.py) 的 `--interpret` 先查非整块尾列。上卡去掉该参数，从 Fused RMSNorm、Online Softmax 和二维分块矩阵乘中选一项与 PyTorch 对照。矩阵乘要加 `--op matmul`，固定形状再改 `--block`，核对理论强度和实测 TFLOP/s。交逐元素误差、交错计时的中位数和同一输入的 Nsight 时间线与计数器截图。若只能运行解释器，速度一栏留空。选做 [FP8 配方](../gpu_labs/fp8_recipe.py)，看输入尖峰之后的尺度和梯度。
 
 **② [双卡通信](network.md)**　用 `torchrun` 拉起 [fsdp2_profile.py](../gpu_labs/fsdp2_profile.py)，默认与 `--keep` 各一轮。每轮核对两个 rank 均通过[断点重放](storage.md)。用 [kineto.py](../gpu_labs/kineto.py) 读主机区间，再按[火焰图排障](reliability.md)查看原始设备流。圈出一次下游计算真正等住的区间，区分调用次数和等待时长。
 

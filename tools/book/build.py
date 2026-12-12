@@ -14,15 +14,15 @@ extras = {p.as_posix().replace('/', '_').replace('.', '_'):p
           for pattern in ['labs/*.py', 'labs/*.cu', 'starters/*.py','gpu_labs/*.py', 'challenge/*.py','tools/reproduce.py','tools/papers.py','tools/ratings.py','tests/*.py','results/*.json']
           for p in sorted(Path('.').glob(pattern))}
 ids={p:key for key,p in extras.items()}
-widgets=BeautifulSoup((tmp/'widgets.html').read_text(),'html.parser')
-records={name:json.loads(Path(f'results/{name}.json').read_text()) for name in ['gateway','parity']}
-records['quizzes']=json.loads((tmp/'pictures.json').read_text())
+widgets=BeautifulSoup((tmp/'widgets.html').read_text(encoding="utf-8"),'html.parser')
+records={name:json.loads(Path(f'results/{name}.json').read_text(encoding="utf-8")) for name in ['gateway','parity']}
+records['quizzes']=json.loads((tmp/'pictures.json').read_text(encoding="utf-8"))
 picture_slugs = {
     '核心直觉-' + title.lower().replace(' ', '-'): 'pic-' + title[:2]
-    for title in re.findall(r'^## \[核心直觉\] (.+)$', Path('docs/pictures.md').read_text(), re.M)
+    for title in re.findall(r'^## \[核心直觉\] (.+)$', Path('docs/pictures.md').read_text(encoding="utf-8"), re.M)
 }
 # Data-only extraction keeps the build independent of modules installed in the lab environment.
-counter_node = next(n for n in ast.parse(Path('labs/paper08.py').read_text()).body
+counter_node = next(n for n in ast.parse(Path('labs/paper08.py').read_text(encoding="utf-8")).body
                     if isinstance(n, ast.Assign) and n.targets[0].id == 'SNAPSHOT')
 records['prefix'] = {k: row[2] for k, row in ast.literal_eval(counter_node.value).items()}
 
@@ -94,10 +94,10 @@ def math_css(directory):
     def font(match):
         data = base64.b64encode((directory / match[1]).read_bytes()).decode()
         return f'url(data:font/woff2;base64,{data}) format("woff2")'
-    css = (directory / 'katex.min.css').read_text()
+    css = (directory / 'katex.min.css').read_text(encoding="utf-8")
     css = re.sub(r'url\((fonts/[^)]+\.woff2)\)[^}]*', font, css)
     assert 'url(fonts/' not in css
-    return '/*\n' + (directory.parent / 'LICENSE').read_text() + '\n*/\n' + css
+    return '/*\n' + (directory.parent / 'LICENSE').read_text(encoding="utf-8") + '\n*/\n' + css
 
 
 with sync_playwright() as pw:
@@ -112,10 +112,10 @@ with sync_playwright() as pw:
         if k in extras:
             path=extras[k]
             soup=BeautifulSoup(f'<h1>{path}</h1>','html.parser')
-            soup.append(wrap_pre(soup,path.read_text(),{'.cu':'cuda','.py':'python','.json':'text'}[path.suffix]))
+            soup.append(wrap_pre(soup,path.read_text(encoding="utf-8"),{'.cu':'cuda','.py':'python','.json':'text'}[path.suffix]))
         else:
             path=Path('README.md' if k=='README' else f'docs/{k}.md')
-            txt=path.read_text()
+            txt=path.read_text(encoding="utf-8")
             if k=='README':
                 txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 怎么用这套课'):]
             labels = [tag for _,tag in badge.findall(txt)]
@@ -209,9 +209,9 @@ with sync_playwright() as pw:
                                 '08': ('5.5 ', 'lifetime')}[k]
                 next(h for h in soup.select('h3') if h.get_text().startswith(heading)).insert_before(widgets.find(id=wid))
             if k=='04':
-                soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'calc').read_text(),'html.parser'))
+                soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'calc').read_text(encoding="utf-8"),'html.parser'))
             if k=='README':soup.h1.string='AI Infra 求职实战课'
-            if k=='trace':soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'trace').read_text(),'html.parser'))
+            if k=='trace':soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'trace').read_text(encoding="utf-8"),'html.parser'))
             if k != 'README':
                 annotate(soup, labels, k)
             if k in ('cards','viva','studio'):
@@ -229,7 +229,7 @@ with sync_playwright() as pw:
         extra=f'<a class="lablink" href="#labs_w{k}_py">查看配套实验 w{k}.py ↗</a>' if k.isdigit() and int(k) else ''
         panes.append(f'<article id="{k}" hidden><header>{intro}{extra}</header>{soup}<footer>{prev}{nxt}</footer></article>')
     b.close()
-script=(tmp/'script').read_text()+'\nconst records='+json.dumps(records,ensure_ascii=False).replace('</','<\\/')+';\n'+(tmp/'widgets.js').read_text()
-result=(tmp/'template').read_text().replace("</style>",math_css(katex)+(tmp/"layout.css").read_text()+"</style>").replace("@@SCRIPT@@",script).replace("@@NAV@@",nav).replace('@@PANES@@',''.join(panes))
-Path('course.html').write_text(result)
+script=(tmp/'script').read_text(encoding="utf-8")+'\nconst records='+json.dumps(records,ensure_ascii=False).replace('</','<\\/')+';\n'+(tmp/'widgets.js').read_text(encoding="utf-8")
+result=(tmp/'template').read_text(encoding="utf-8").replace("</style>",math_css(katex)+(tmp/"layout.css").read_text(encoding="utf-8")+"</style>").replace("@@SCRIPT@@",script).replace("@@NAV@@",nav).replace('@@PANES@@',''.join(panes))
+Path('course.html').write_text(result, encoding="utf-8")
 print(len(toc),'pages',figs,'charts',len(result))

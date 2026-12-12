@@ -372,7 +372,7 @@ class AdditionalStudies(unittest.TestCase):
         self.assertEqual(values["share_pct"], 66.67)
 
     def test_public_scores_and_integrated_figures(self):
-        scores = json.loads((ROOT / "results/ratings.json").read_text())
+        scores = json.loads((ROOT / "results/ratings.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(map(len, scores.values())), 6)
         for items in scores.values():
             for row in items:
@@ -380,7 +380,7 @@ class AdditionalStudies(unittest.TestCase):
                 self.assertGreaterEqual(row["mean"], 7.5)
                 self.assertEqual(round(100*row["at_least_as_high"]/row["rated_accepted"], 2), row["share_pct"])
         for i in range(1, 13):
-            text = (ROOT / f"docs/paper{i:02}.md").read_text()
+            text = (ROOT / f"docs/paper{i:02}.md").read_text(encoding="utf-8")
             self.assertIn(f"../assets/plate-{10+i}.svg", text)
             self.assertIn(f"../results/paper{i:02}.json", text)
             self.assertIn(f"../labs/paper{i:02}.py", text)

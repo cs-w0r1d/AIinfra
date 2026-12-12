@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     docs = list(Path("docs").glob("*.md"))
     assert page.locator('article').count()==171
     assert page.locator('.intuition').count()==len(docs)
-    expected = sum(p.read_text().splitlines().count('$$') for p in docs) // 2
+    expected = sum(p.read_text(encoding="utf-8").splitlines().count('$$') for p in docs) // 2
     assert expected >= 83 and page.locator('.formula .katex math').count()==expected
     assert page.evaluate("""async () => {
         await document.fonts.load("16px KaTeX_Main");
@@ -37,6 +37,12 @@ with sync_playwright() as pw:
     assert page.locator('#ddp h1').inner_text().startswith('第 2 周选修')
     assert page.locator('#labs_ddp_py h1').inner_text()=='labs/ddp.py'
     assert page.evaluate("""Array.from(document.querySelectorAll('a[href^="#"]')).every(el=>document.getElementById(el.hash.slice(1).split(':')[0]))""")
+    route = page.locator('#joint')
+    for prefix in ('00-01-', '00-02-', '00-03-', '00-04-', '07-09-', '07-10-', '07-11-', '07-12-'):
+        assert route.locator(f'a[href*="/LLM/blob/main/docs/{prefix}"]').count() == 1, prefix
+    assert '只选一套实验' in route.text_content()
+    assert '--op matmul' in page.locator('#hardware').text_content()
+    assert 'tl.dot(' in page.locator('#gpu_labs_triton_ops_py').text_content()
     assert page.locator('.chapter-toc').count()==9
     assert page.locator('#studio a[href^="#labs_deep"]').count()==9
     for chapter in range(9):

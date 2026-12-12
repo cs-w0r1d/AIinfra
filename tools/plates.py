@@ -11,7 +11,7 @@ white = "#ffffff"
 
 
 def read(name):
-    return json.loads((ROOT / "results" / (name+".json")).read_text())
+    return json.loads((ROOT / "results" / (name+".json")).read_text(encoding="utf-8"))
 
 
 class Plate:
@@ -54,7 +54,7 @@ class Plate:
         self.box(40,648,7,66,teal,3)
         self.text(68,690,takeaway,23,ink,700)
         self.text(1214,689,source,19,teal,700,"end")
-        (OUT / (self.name+".svg")).write_text("\n".join(self.parts)+"\n</g></svg>\n")
+        (OUT / (self.name+".svg")).write_text("\n".join(self.parts)+"\n</g></svg>\n", encoding="utf-8")
 
 
 def attention():

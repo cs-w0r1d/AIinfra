@@ -66,8 +66,9 @@ class KinetoTest(unittest.TestCase):
         script = Path(__file__).resolve().parents[1] / "gpu_labs" / "kineto.py"
         with tempfile.TemporaryDirectory() as directory:
             trace, svg = Path(directory) / "a.json", Path(directory) / "a.svg"
-            trace.write_text(json.dumps({"traceEvents": [event("eval", 10, 1539)]}))
-            command = [sys.executable, "-S", str(script), "render", str(trace), str(svg), "--scope", "eval"]
+            trace.write_text(json.dumps({"traceEvents": [event("前向", 10, 1539)]}, ensure_ascii=False),
+                             encoding="utf-8")
+            command = [sys.executable, "-S", str(script), "render", str(trace), str(svg), "--scope", "前向"]
             result = subprocess.run(command, check=True, capture_output=True, text=True)
             self.assertIn("step=1.539", result.stdout)
             ET.parse(svg)

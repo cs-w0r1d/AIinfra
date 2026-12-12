@@ -1,4 +1,4 @@
-# 第 1、5 周进阶｜从 Ampere 到 Blackwell，亲手写两个 Triton 算子
+# 第 1、5 周进阶｜从 Ampere 到 Blackwell，亲手写三个 Triton 算子
 
 > **30 秒直觉卡**　餐厅换了自动传菜带，厨师仍要等食材到齐，也不能提前收走还在用的盘子。
 >
@@ -66,7 +66,7 @@ $$
 
 ## [数学推导 / 源码机制] 3. 先写出尾块里应该放什么
 
-打开 [triton_ops.py](../gpu_labs/triton_ops.py) 的 `kernels()`，先遮住两个函数体。输入是行主序连续矩阵，每行有 N 列。一个 Triton program 负责一行，行号取自 `tl.program_id(0)`。`tl.arange` 生成一组逻辑列号，编译器把它们分给多个线程。一列不一定对应一个线程。下面两例做归约与逐元素变换，不使用矩阵乘指令，也没有手工实现 TMA。
+打开 [triton_ops.py](../gpu_labs/triton_ops.py) 的 `kernels()`，先遮住前两个函数体。输入是行主序连续矩阵，每行有 N 列。前两例中一个 Triton program 负责一行，行号取自 `tl.program_id(0)`。`tl.arange` 生成一组逻辑列号，编译器把它们分给多个线程。一列不一定对应一个线程。前两例做归约与逐元素变换，第 4 节的第三例会改用二维网格做矩阵乘。
 
 ### [数学推导 / 源码机制] Fused RMSNorm，一次读入要保留什么
 
@@ -111,7 +111,8 @@ python3 -m venv "$cpu"
 "$cpu/bin/python" -m pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
 "$cpu/bin/python" -m pip install numpy==2.3.5 triton==3.5.0
 "$cpu/bin/python" gpu_labs/triton_ops.py --interpret
-AIINFRA_TEST_TRITON=1 "$cpu/bin/python" -B -m unittest discover -s tests -p test_hardware.py -v
+cache=$(mktemp -d)
+TRITON_CACHE_DIR="$cache" AIINFRA_TEST_TRITON=1 "$cpu/bin/python" -B -m unittest discover -s tests -p test_hardware.py -v
 ```
 
 **本地复核。** 在 PyTorch 2.9.0+cpu、Triton 3.5.0、NumPy 2.3.5 下，默认解释器使用种子 17、5 × 513 的 FP16 矩阵、softmax 块宽 256。下表为 Triton 结果升回 FP32 后，与 FP32 参考逐元素比较所得的最大绝对差。边界样本另含零行、全 −100 行和末列才刷新最大值的行。
@@ -157,6 +158,46 @@ B_{\mathrm{softmax}}=2RNb,\quad B_{\mathrm{RMSNorm}}=(2RN+N)b,\quad
 $$
 
 例，4096 × 4097、FP16 的 softmax 逻辑流量为 67,125,248 B。这个实现两遍读输入，按源码还应多算一遍输入，实际去 DRAM 的字节数又会受缓存、事务和编译优化影响。有效带宽超过显存标称带宽时，先检查单位、缓存热度及实际硬件计数。对照[第 1 周 Roofline](01.md)时，两边必须用同一层存储的字节数。
+
+### [数学推导 / 源码机制] 二维分块矩阵乘，复用发生在哪里
+
+读 `_matmul` 时，先画输出。A 为 M × K，B 为 K × N。两个 `program_id` 分别选中输出 C 的一段行、一段列，交叉处的方块由一个 program 独占。它沿 K 每轮读 32 列 A 和 32 行 B，以 `tl.dot` 把部分积累加进 FP32 的 `acc`，最后按输入类型写回。M、N 越界处禁止读写，K 尾块两侧都补零。对照 [Triton v3.5.0 官方矩阵乘教程](https://github.com/triton-lang/triton/blob/v3.5.0/python/tutorials/03-matrix-multiplication.py)，本例直接用二维网格，没有对 program 的顺序做分组优化。
+
+**手算一轮。** 输出块宽高各 64 时，每个 A 元素和 64 个 B 元素相乘。FP16 的两个输入块共 8192 B，做 262,144 FLOP，单看这轮输入得到 32 FLOP/B。块边长换成 32，复用减半。回到整次调用，若 A、B 各读一次、C 写一次，每项 b 字节，脚本按下式计算有效工作量和理想算术强度。
+
+$$
+F=2MNK,\qquad D=b(MK+KN+MN),\qquad I=F/D.
+$$
+
+先用第 4 节建好的 CPU 环境复算。显式选择 `--op matmul`，默认 `both` 仍只跑前两种算子。
+
+```bash
+"$cpu/bin/python" gpu_labs/triton_ops.py --op matmul --interpret --m 65 --n 67 --k 35
+```
+
+这组输入启动 2 × 2 个 program。右下角只有 1 × 3 个有效输出，最后一轮 K 也只剩 3 项。种子 17 的 FP16 解释执行中，Triton 相对 FP32 参考的最大绝对差为 0.00097632。用 304,850 FLOP 除以 17,950 B，得到 16.983 FLOP/B。脚本把 B 除以 K 的平方根以稳定输出量级，矩阵乘的绝对容差取 0.00005。可选测试新增 8 组 FP16、FP32 数值检查和 9 组 SM80、SM90、SM100 离线编译，均通过。这些检查无法测量 GPU 速度。
+
+**怎样知道 `tl.dot` 编译成了什么？** 运行上面的可选测试后，用下面的循环同时读编译目标、输入类型与第一条乘加指令。编译缓存中的 `.ttir` 是 Triton 中间表示，`.ptx` 是交给 NVIDIA 汇编器的虚拟指令。
+
+```bash
+for file in "$cache"/*/_matmul.ptx; do
+  grep -m1 -oE '!tt.ptr<[^>]+>' "${file%.ptx}.ttir" | head -1
+  grep -m1 '^\.target' "$file"
+  grep -m1 -oE 'mma\.sync|wgmma\.mma_async|tcgen05\.mma|fma\.rn\.f32(x2)?' "$file"
+done
+```
+
+本例在 Triton 3.5.0 下固定输出块 64 × 64、4 个 warp。FP16 和 BF16 两组在 `sm_80`、`sm_90a`、`sm_100a` 上分别看到 `mma.sync`、`wgmma.mma_async` 和 `tcgen05.mma`。把输入换成 FP32，脚本指定 `input_precision="ieee"`，三份 PTX 分别出现 `fma.rn.f32`、`fma.rn.f32` 和 `fma.rn.f32x2`。因此，看到 `tl.dot` 还不能断言用了 Tensor Core。形状和编译选项改变后要重新检查，实际设备利用率仍需用 profiler 测量。
+
+**单卡复现[第 1 周第 2 节](01.md)。** 在支持 BF16 的卡上固定 K、N，只改行数 M。另一次固定 M，把 `--block` 由 64 改成 32 或 128，预测哪些指标应该不变。
+
+```bash
+for m in 1 161 162 256; do
+  "$py" gpu_labs/triton_ops.py --op matmul --dtype bf16 --m "$m" --n 4096 --k 4096 --block 64
+done
+```
+
+先查 `verified`，再并排读 Triton 与 `torch.matmul` 的 `median_ms` 和 `TFLOP_s`。把毫秒换成秒后，用有效 FLOP 除以耗时再除以万亿。固定形状时，换块大小不会改变 `FLOP_per_byte`，却能改变实测吞吐。M 为 1 时，一个 64 行的块只有首行有效。性能差异要结合尾块浪费、缓存命中与并发度解释。下节的 NVTX 采集循环也可把 `op` 换成 `matmul`，同步把形状参数改成这里的 M、N、K。
 
 ## [工程反例 / 排障深水区] 5. 怎样拍两张能复核的 Nsight 图
 

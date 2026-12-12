@@ -46,15 +46,35 @@ def kernels():
             x = tl.load(X + base + col, mask=col < N, other=-float("inf")).to(tl.float32)
             tl.store(Y + base + col, tl.exp(x - maximum) / total, mask=col < N)
 
-    return {"rmsnorm": _rmsnorm, "softmax": _online_softmax}
+    @triton.jit
+    def _matmul(A, B, C, M: tl.constexpr, N: tl.constexpr, K: tl.constexpr,
+                BLOCK: tl.constexpr, BK: tl.constexpr):
+        # 二维网格的一个 program 独占输出的一块，沿 K 扫过所有部分积。
+        row = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+        col = tl.program_id(1) * BLOCK + tl.arange(0, BLOCK)
+        acc = tl.zeros((BLOCK, BLOCK), dtype=tl.float32)
+        for start in range(0, K, BK):
+            k = start + tl.arange(0, BK)
+            a = tl.load(A + row[:, None] * K + k[None, :],
+                        mask=(row[:, None] < M) & (k[None, :] < K), other=0.0)
+            b = tl.load(B + k[:, None] * N + col[None, :],
+                        mask=(k[:, None] < K) & (col[None, :] < N), other=0.0)
+            acc = tl.dot(a, b, acc, input_precision="ieee")
+        tl.store(C + row[:, None] * N + col[None, :], acc,
+                 mask=(row[:, None] < M) & (col[None, :] < N))
+
+    return {"rmsnorm": _rmsnorm, "softmax": _online_softmax, "matmul": _matmul}
 
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    parser.add_argument("--op", choices=["rmsnorm", "softmax", "both"], default="both", help="前向算子")
+    parser.add_argument("--op", choices=["rmsnorm", "softmax", "both", "matmul"], default="both",
+                        help="both 只运行 RMSNorm 和 softmax。矩阵乘单独选 matmul")
     parser.add_argument("--interpret", action="store_true", help="CPU 解释执行，不计时")
-    parser.add_argument("--rows", type=int, help="行数（GPU 4096，解释器 5）")
-    parser.add_argument("--cols", type=int, help="列数（GPU 4097，解释器 513）")
+    parser.add_argument("--rows", "--m", type=int, help="输出行数（matmul 默认 GPU 2048，解释器 65）")
+    parser.add_argument("--cols", "--n", type=int, help="输出列数（matmul 默认 GPU 2048，解释器 67）")
+    parser.add_argument("--k", type=int, help="矩阵乘公共维（GPU 2048，解释器 35）")
+    parser.add_argument("--block", type=int, choices=[32, 64, 128], help="矩阵乘输出方块边长（默认 64）")
     parser.add_argument("--dtype", choices=TOLERANCE, default="fp16", help="输入与输出类型")
     parser.add_argument("--tile", type=int, default=256, help="softmax 列块宽度，32 到 4096 的 2 的幂")
     parser.add_argument("--warps", type=int, default=4, choices=[1, 2, 4, 8], help="每 program 的 warp 数")
@@ -63,18 +83,29 @@ def parse_args(argv=None):
     parser.add_argument("--iters", type=int, default=25, help="每批重复次数")
     parser.add_argument("--seed", type=int, default=17, help="随机种子")
     args = parser.parse_args(argv)
+    m, n = (5, 513) if args.interpret else (4096, 4097)
+    if args.op == "matmul":
+        m, n = (65, 67) if args.interpret else (2048, 2048)
+        if args.k is None:
+            args.k = 35 if args.interpret else 2048
+        if args.block is None:
+            args.block = 64
+    elif args.k is not None or args.block is not None:
+        parser.error("--k 与 --block 仅用于 --op matmul")
     if args.rows is None:
-        args.rows = 5 if args.interpret else 4096
+        args.rows = m
     if args.cols is None:
-        args.cols = 513 if args.interpret else 4097
+        args.cols = n
     if min(args.rows, args.cols, args.warmup, args.batches, args.iters) < 1:
         parser.error("矩阵各维、预热与计时次数必须为正")
     if not 32 <= args.tile <= 4096 or args.tile & (args.tile - 1):
         parser.error("--tile 必须是 32 到 4096 的 2 的幂")
-    if args.op != "softmax" and args.cols > 16384:
+    if args.op in ("rmsnorm", "both") and args.cols > 16384:
         parser.error("此 RMSNorm 示例只处理列数不超过 16384 的行，可单独选 --op softmax")
     if args.cols > 65536 or args.rows * args.cols > 2**27:
         parser.error("教学样本上限为 65536 列、总计 2^27 个元素")
+    if args.op == "matmul" and (not 1 <= args.k <= 65536 or args.k * max(args.rows, args.cols) > 2**27):
+        parser.error("矩阵乘要求 1 ≤ K ≤ 65536 且每个矩阵至多 2^27 个元素")
     if args.interpret and args.dtype == "bf16":
         parser.error("Triton 3.5 解释器对 BF16 支持有限，请选 fp16 或 fp32")
     if not args.interpret and os.environ.get("TRITON_INTERPRET", "0") != "0":
@@ -87,7 +118,12 @@ def logical_bytes(op, rows, cols, itemsize):
     return (2 * rows * cols + (cols if op == "rmsnorm" else 0)) * itemsize
 
 
-def measure(torch, args, op, calls, nbytes):
+def matmul_work(m, n, k, itemsize):
+    """按有效乘加和 A、B 各读一次、C 写一次计算，不计填充。"""
+    return 2 * m * n * k, (m * k + k * n + m * n) * itemsize
+
+
+def measure(torch, args, op, calls, nbytes, flops=None):
     for call in calls.values():
         for _ in range(args.warmup):
             call()
@@ -115,8 +151,45 @@ def measure(torch, args, op, calls, nbytes):
         ms = statistics.median(samples)
         if ms <= 0:
             raise RuntimeError("计时分辨率不足，请增大 --iters 或矩阵形状")
-        print(json.dumps(dict(kind="timing", op=op, impl=name, samples_ms=samples,
-                              median_ms=ms, logical_bytes=nbytes, effective_GB_s=nbytes / (ms * 1e6))))
+        record = dict(kind="timing", op=op, impl=name, samples_ms=samples,
+                      median_ms=ms, logical_bytes=nbytes, effective_GB_s=nbytes / (ms * 1e6))
+        if flops is not None:
+            record.update(TFLOP_s=flops / (ms * 1e9), FLOP_per_byte=flops / nbytes)
+        print(json.dumps(record))
+
+
+def run_matmul(torch, triton, args, kernel, device, dtype):
+    m, n, k, block = args.rows, args.cols, args.k, args.block
+    grid = (triton.cdiv(m, block), triton.cdiv(n, block))
+    a = torch.randn((m, k), device=device, dtype=dtype)
+    # 控制输出的典型量级，便于不同 K 沿用同一套误差阈值。
+    b = torch.randn((k, n), device=device, dtype=dtype) / (k ** 0.5)
+    if not args.interpret:
+        torch.set_float32_matmul_precision("highest")
+        torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
+        torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction = False
+
+    def custom(check=False):
+        out = a.new_empty((m, n))
+        if check:
+            out.fill_(float("nan"))
+        kernel[grid](a, b, out, m, n, k, block, 32, num_warps=args.warps)
+        return out
+
+    def native():
+        return torch.matmul(a, b)
+
+    ref = torch.matmul(a.float(), b.float())
+    errors = {}
+    for name, value in (("triton", custom(check=True)), ("torch", native())):
+        torch.testing.assert_close(value.float(), ref, rtol=TOLERANCE[args.dtype][0], atol=5e-5)
+        errors[name] = (value.float() - ref).abs().amax().item()
+    flops, nbytes = matmul_work(m, n, k, a.element_size())
+    print(json.dumps(dict(kind="verified", op="matmul", grid=grid, tile=[block, block, 32],
+                          random_max_abs=errors, flops=flops, logical_bytes=nbytes,
+                          FLOP_per_byte=flops / nbytes)))
+    if not args.interpret:
+        measure(torch, args, "matmul", {"torch": native, "triton": custom}, nbytes, flops)
 
 
 def run(torch, triton, args, op, kernel, x, weight):
@@ -189,11 +262,14 @@ def main(argv=None):
                           cc=None if args.interpret else torch.cuda.get_device_capability())))
     torch.manual_seed(args.seed)
     dtype = {"fp16": torch.float16, "bf16": torch.bfloat16, "fp32": torch.float32}[args.dtype]
+    ops = kernels()
+    if args.op == "matmul":
+        return run_matmul(torch, triton, args, ops["matmul"], device, dtype)
     x = torch.randn((args.rows, args.cols), device=device, dtype=dtype)
     weight = torch.randn(args.cols, device=device, dtype=dtype)
-    for op, kernel in kernels().items():
+    for op in ("rmsnorm", "softmax"):
         if args.op in (op, "both"):
-            run(torch, triton, args, op, kernel, x, weight)
+            run(torch, triton, args, op, ops[op], x, weight)
 
 
 if __name__ == "__main__":

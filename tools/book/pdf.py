@@ -60,7 +60,7 @@ with sync_playwright() as t:
  b=t.chromium.launch(executable_path=shutil.which('chromium'))
  page=b.new_page()
  page.emulate_media(media='print')
- page.set_content(Path('course.html').read_text())
+ page.set_content(Path('course.html').read_text(encoding="utf-8"))
  page.evaluate(r"""()=>{
     const pictures = document.querySelectorAll('#pictures > section.pic');
     if (pictures.length !== 12) throw new Error('Rebuild course.html with all 12 picture lessons first.');
