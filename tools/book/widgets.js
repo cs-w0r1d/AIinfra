@@ -192,3 +192,66 @@ function initPictures(){
  if(location.hash.startsWith('#pictures:')) window.addEventListener('load',route,{once:true});
 }
 initPictures();
+
+function echoLoss(){
+ const r=Number(by('letterShare').value)/100,p=Number(by('letterGuess').value)/100;
+ const loss=x=>-(r*Math.log(x)+(1-r)*Math.log(1-x))/2;
+ by('shareOut').textContent=r.toFixed(2);
+ by('guessOut').textContent=p.toFixed(2);
+ by('letterBar').firstElementChild.style.width=(100*p)+'%';
+ by('echoValue').textContent='预测 A '+Math.round(100*p)+'%　·　预测 B '+Math.round(100*(1-p))+
+  '%　｜　平均损失 '+loss(p).toFixed(6)+'　·　理论下界 '+loss(r).toFixed(6);
+}
+by('letterShare').oninput=by('letterGuess').oninput=echoLoss;
+by('echoBest').onclick=()=>{by('letterGuess').value=by('letterShare').value;echoLoss()};
+echoLoss();
+
+function timeline(){
+ const w=Number(by('windowMs').value),nic=Number(by('nicRate').value),n=Number(by('tpCalls').value);
+ const rows=[['TP 同机',n*.01+96/200,.08+320/nic],['DP 同机',n*.08+192/nic,.01+160/200]];
+ const values=rows.map(([label,tp,dp])=>[label,tp,Math.max(0,dp-w)]);
+ const total=values.map(([,tp,tail])=>30+tp+tail);
+ by('windowOut').textContent=w.toFixed(2)+' ms';
+ by('timelines').replaceChildren();
+ values.forEach(([label,tp,tail],i)=>{
+  const text=document.createElement('div'),bar=document.createElement('div');
+  text.textContent=label+'　30 + '+tp.toFixed(2)+' + '+tail.toFixed(2)+' = '+total[i].toFixed(2)+' ms';
+  bar.className='timeline';bar.setAttribute('aria-hidden','true');
+  for (const segment of [30,tp,tail]){
+   const cell=document.createElement('span');
+   cell.style.width=(100*segment/60)+'%';
+   bar.append(cell);
+  }
+  by('timelines').append(text,bar);
+ });
+ const diff=total[0]-total[1];
+ by('favored').textContent=Math.abs(diff)<1e-7?'两种布局打平。':
+  rows[Number(diff>0)][0]+'每步快 '+Math.abs(diff).toFixed(2)+' ms。';
+}
+for(const id of ['windowMs','nicRate','tpCalls']) by(id).oninput=timeline;
+by('atTie').onclick=()=>{by('windowMs').value='4.84';by('nicRate').value='25';by('tpCalls').value='12';timeline()};
+timeline();
+
+function lifetime(){
+ const q=Number(by('demand').value);
+ by('demandOut').textContent=q+'　·　'+(q*6)+' 亿个位置';
+ const models=by('models');
+ models.replaceChildren();
+ let best,low=Infinity;
+ for(const n of [2,4,8,16]){
+  const d=64/n-q, label='n = '+n, el=document.createElement('div');
+  el.className='model';
+  if(d>0){
+   const loss=2+.6/Math.sqrt(n)+.6/Math.sqrt(d);
+   el.textContent=label+'　训练 '+n*d+'　服务 '+n*q+'　损失 '+loss.toFixed(6);
+   if(loss<low){best=[n,el];low=loss}
+  }else el.textContent=label+'　没有足够的训练预算';
+  models.append(el);
+ }
+ if(best)best[1].classList.add('optimal');
+ by('winner').textContent=best?'候选中最优的是 '+best[0]*1000+' 万参数的模型。':'没有可行候选。试着降低服务需求。';
+}
+by('demand').oninput=lifetime;
+by('trainOnly').onclick=()=>{by('demand').value=0;lifetime()};
+by('bothCosts').onclick=()=>{by('demand').value=4;lifetime()};
+lifetime();

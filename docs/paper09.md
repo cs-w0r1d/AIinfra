@@ -51,6 +51,46 @@ python3 labs/paper09.py --tau 0.10
 
 再把阈值调到 99%。三头都选择完整缓存，误差消失，也没有节省。调到 10%，广域头在长度 48 刚好能过线，长度 128 时只能保留 3.91%。即使头的偏好没有变化，光是序列变长也会让原有保证失效。
 
+### 137 个逻辑槽位到底可以释放多少页？
+
+想把这个结果写进简历，先画出显存里的真实布局。上面的求和默认每个头可以独立删掉任意位置。改用分组查询注意力 GQA 时，两个查询头可能读取同一份键值。一个头还要读第 8 个位置，另一个头就不能单方面释放它。若分配器只能成页回收，还要检查这一页的其他位置是否都已不用。
+
+**手工构造两种需求分布。** 取六个查询头，局部型 L、首位型 S、广域型 B 各两个，每两个查询头共享一个 KV 头。沿用长度 128、阈值 0.95 的校准结果。假设每个 KV 头能独立分配整页，页长 16，页内数据保持原位置，不额外搬运压紧。完整缓存有 `3×128/16=24` 页。以下仅计算布局成本，固定各头的需求集合。不能在训练完成后随意改动查询头和 KV 头的对应关系，那会改变注意力输出。
+
+1. **组内需求相同。** 分组为 LL、SS、BB。三个 KV 头各需 4、5、128 个位置。LL 只占末页。SS 要首位置和末四个位置，虽然合计才五个，仍占首页与末页。BB 占八页。实际占用 `1+2+8=11` 页，节省约 54.17%。
+2. **组内需求不同。** 分组换成 LB、SB、LS，六个查询头各自的保留量都没变。前两组各要整段，最后一组要五个位置。实际占用 `8+8+2=18` 页，只节省 25%。
+3. **所有 KV 头共用页号并一起回收。** 同一逻辑页任意一个头仍要读，就得保留这一页中所有头的空间。由于 B 覆盖整段，两种分组都要留八个大页，折合前面的 24 个单头页，节省为零。
+
+**把逻辑选择、物理占用和实际读取分开测。** 从实验取出已校准的集合。先对同组位置取并集，再按原下标整除页长去重。试着把页长改为 1，观察舍入损耗消失后，第二种分组仍有多少位置无法释放。
+
+```bash
+python3 -B - <<'PY'
+from fractions import Fraction
+from labs.paper09 import HEADS, calibrate, indices, attention
+n, size = 128, 16
+rules = calibrate(Fraction(95, 100))
+keep = {k: set(indices(n, rules[h])) for k, h in zip("LSB", HEADS)}
+def pages(ids):
+    return {i // size for i in ids}
+for pairs in (("LL", "SS", "BB"), ("LB", "SB", "LS")):
+    groups = [keep[a] | keep[b] for a, b in pairs]
+    print(pairs, sum(map(len, groups)), sum(len(pages(g)) for g in groups))
+
+p = attention(n, "sink", shift=True)
+def read(ids):
+    return sum(p[i] * (-1 if i in (0, 8) else 1) for i in ids) / sum(p[i] for i in ids)
+mask = keep["S"]
+blocks = pages(mask)
+full_pages = [i for i in range(n) if i // size in blocks]
+for ids in (range(n), mask, full_pages):
+    print(len(ids), round(float(read(ids)), 6))
+PY
+```
+
+**怎样验收？** 页长 1 时两组分别占 137、261 页。恢复到 16 后，上面三次读取依次返回 −0.960625、0.600000、−0.990482。第二次只允许读取五个逻辑位置。第三次允许读取两张整页的 32 个位置，恰好重新纳入了迁移到下标 8 的注意力峰值。绝对误差从 1.560625 降至约 0.029857。这里单看长度 128，故与表中跨长度最大误差略有不同。
+
+最后这个反例要求页内所有位置的 KV 仍然有效。若实现只留了物理空间却已覆盖旧数据，就不能放宽掩码去读取它们。即使数据完好，放宽掩码也会改变归一化分母。验收时应同时记录已分配页数、内核真正读取的位置和相同查询上的输出误差。三项各自回答能否多接请求、能否少搬数据、质量是否可接受。
+
 ## 5. 读代码并设计一次真实迁移
 
 先看 NVIDIA KVPress 的 [StreamingLLM 实现](https://github.com/NVIDIA/kvpress/blob/0c911702741198df6f5120efe9b4302b6969d849/kvpress/presses/streaming_llm_press.py#L28-L53)，默认保留 4 个开头位置。再看 [DuoAttention 实现](https://github.com/NVIDIA/kvpress/blob/0c911702741198df6f5120efe9b4302b6969d849/kvpress/presses/duo_attention_press.py)，区分完整检索头与流式头。最后读 [TOVA 实现](https://github.com/NVIDIA/kvpress/blob/0c911702741198df6f5120efe9b4302b6969d849/kvpress/presses/tova_press.py#L34-L60)怎样对最后查询的注意力跨头求平均，并额外保护最后一个位置。三者获取重要性信号的时间和代价不同。

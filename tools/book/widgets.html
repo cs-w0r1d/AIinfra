@@ -41,3 +41,32 @@
 <div id="distBars"></div>
 <strong id="tv" aria-live="polite"></strong><p id="massNote"></p>
 </section>
+
+<section class="tool trial" id="echo">
+<b>如果模型看不到箭头左边，最佳猜法是什么？</b>
+<p>两种输入共用同一份字母概率。这里假定第一步总能猜中箭头，末步只在 A 和 B 之间选。</p>
+<label>样本中 A 的占比 <output id="shareOut"></output><input id="letterShare" type="range" min="5" max="95" step="5" value="50"></label>
+<label>模型给 A 的概率 <output id="guessOut"></output><input id="letterGuess" type="range" min="1" max="99" value="75"></label>
+<div id="letterBar" class="split" aria-hidden="true"><span></span></div>
+<div id="echoValue" role="status"></div>
+<button id="echoBest">试一下最优概率</button>
+</section>
+<section class="tool trial" id="placement">
+<b>哪个并行组更值得留在同一台机器上？</b>
+<p>每步纯计算 30 ms。拖动重叠窗口，看看两种布局何时打平。绿色为纯计算，橙色为 TP，蓝色为仍需等待的 DP。</p>
+<label>计算可以覆盖的 DP 通信时间 <output id="windowOut"></output><input id="windowMs" type="range" min="0" max="13" step="0.01" value="6"></label>
+<label>节点出口带宽 <select id="nicRate"><option>12.5</option><option selected>25</option><option>50</option></select> GB/s</label>
+<label>每步 TP 调用次数 <select id="tpCalls"><option>1</option><option selected>12</option><option>24</option></select></label>
+<div id="timelines"></div>
+<strong id="favored" role="status"></strong>
+<button id="atTie">查看默认条件下的交点</button>
+</section>
+<section class="tool trial" id="lifetime">
+<b>同一笔算力，多留多少给线上服务？</b>
+<p>固定总预算 64。每 1 单位 q 对应 6 亿个推理位置。结果只对本节假设的损失函数和四档候选有效。</p>
+<label>服务期需求 q <output id="demandOut"></output><input type="range" min="0" max="32" value="4" id="demand"></label>
+<div id="models"></div>
+<strong id="winner" role="status"></strong>
+<button id="trainOnly">只算训练</button>
+<button id="bothCosts">计入 24 亿个位置</button>
+</section>

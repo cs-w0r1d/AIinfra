@@ -29,6 +29,7 @@ python tools/book/pack.py
 
 - `plates.py` 与三个 `paper_figs` 脚本读取 `results/` 的记录与教学算例，生成 22 张 SVG。
 - `learn.py` 调用基础实验生成 9 张入门 SVG。另有 3 张入门场景插画和 2 张原有概念插画，均为独立 PNG 源文件。图解正文在 `docs/pictures.md`，题目、答案和逐项解释在 `pictures.json`，按图号排序。
+- `docs/studio.md` 的四道跨章题采用三级标题加一段解析。主课 h2 与 h3 自动生成节内目录。预备课、第 3 周和第 8 周的交互演示分别对照 `deep00.py`、`deep03.py` 和 `deep08.py`，在 `widgets.js` 中实现。
 - `build.py` 根据目录清单整合讲义、源代码和数据。可用环境变量 `MERMAID_JS` 指向已有的 `mermaid.min.js`。新增章节时请同步检查目录和 `check.py` 中的章节计数。
 - `pdf.py` 生成带书签的 A4 讲义和每题一页的 `AIinfra-pictures.pdf`。源码、原始记录和交互控件保留在 HTML 中。字体和浏览器版本可能影响分页。
 - `check.py` 在回环地址启动临时服务，检查链接、进度、图表、手机布局和交互结果，输出截图目录。

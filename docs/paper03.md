@@ -74,6 +74,57 @@ cmp results/paper03.json /tmp/paper03-check.json
 
 ![十一轮异构 GPU 排班与最小相对进度](../assets/plate-13.svg)
 
+### 4.1 同一组配额，换一种顺序就可能输给基线
+
+上面的枚举把第 1 轮用哪张卡、第 2 轮换不换人都省略了。现在只改变这个假设。以下是课堂成本模型，沿用第 1 节的示例速度，轮长和切换代价由我们设定。每轮固定 60 秒，首轮启动成本忽略。此后每张卡只要换作业，就占用该卡新一轮的前 6 秒恢复状态。两张卡的开销可并行，不改变轮长。同一作业跨卡也要恢复。比较分母仍固定为第 1 节无切换开销的理想均分速度。
+
+把一轮排班写成一对编号，左边是 V100，右边是 K80。记 A 为 (0,2)、B 为 (1,2)、C 为 (2,1)。只考虑 5 次 A、5 次 B 和 1 次 C 的不同排列。看作业 1，排班 `AAAAABBBBBC` 让它在 V100 上连续跑五轮，到最后一轮换去 K80。有效进度是 `(300−6)×12+(60−6)×4=3744`。均分基线在 660 秒里能完成 `660×16/3=3520`，它仍领先 6.36%。
+
+若换成 `ABABABABABC`，五次 B 都要重新占用 V100，作业 1 的有效进度变成 `5×54×12+54×4=3456`，反而落后 1.82%。两种排班的份额分毫不差。连续排班也有代价，作业 0 在前五轮跑完后，剩下六整轮都没得到服务。
+
+**增加一个用户能感知的约束。** 规定任一作业连续未获得设备的完整轮数不能超过两轮，开头和末尾也算。某轮分到了卡但用掉 6 秒恢复，这一轮算获得服务。我们的目标是在约束内最大化最小相对进度。固定 C 的位置有 11 种选择，余下十个位置选五个放 A，共有 `11×C(10,5)=2772` 个顺序。从仓库根目录运行，直接读回原实验的配对和速度矩阵。
+
+```bash
+python3 -B - <<'PY'
+from itertools import combinations
+import json
+from pathlib import Path
+
+data = json.loads(Path("results/paper03.json").read_text())
+rates = data["example_T"]
+plan = data["rounds"][10]["schedule_V_K"]
+A, B, C = plan[0], plan[5], plan[10]
+
+def assess(seq, penalty):
+    prev = seq[0]
+    work, idle = [0]*3, [0]*3
+    longest = 0
+    for pair in seq:
+        for card, job in enumerate(pair):
+            seconds = 60 - penalty * (job != prev[card])
+            work[job] += seconds * rates[job][card]
+        idle = [0 if j in pair else idle[j]+1 for j in range(3)]
+        longest = max(longest, *idle)
+        prev = pair
+    return min(3*w/(660*sum(t)) for w, t in zip(work, rates)), longest
+
+orders = []
+for c in range(11):
+    for a in combinations([i for i in range(11) if i != c], 5):
+        orders.append([C if i == c else A if i in a else B for i in range(11)])
+assert len(orders) == 2772 and all(assess(s, 0)[0] == 12/11 for s in orders)
+scores = [assess(s, 6) for s in orders]
+for limit in (1, 2, 6):
+    print(limit, max(value for value, gap in scores if gap <= limit))
+PY
+```
+
+把等待上限从一轮放宽到两轮、再到六轮，最好的最小进度比分别为 0.98182、1.02545 和 1.06909。两轮限制下可以用 `BBABBAABAAC` 验算，三个作业各完成 11280、3672、35400 个进度单位，瓶颈是作业 0。验收时先把开销清零，所有顺序必须回到 12/11。再恢复开销，放宽约束只会增加可行集合，最优值不应降低。
+
+这个结论只对固定配额的排列成立。允许改变三种配对次数、改用其他配对或让作业中途结束，最优解都可能改变。若最看重的是用户首次获得算力的时间，还应把那 6 秒恢复期算进首次可用延迟。当前的连续空缺轮数并不度量这个指标。
+
+**再检查一次边界。** 让同一排班连续跑两个周期，第二个周期的首轮不应免费。把两个序列拼接后统一调用计分函数，分母中的 660 同步改为 `60×len(seq)`。若分开算再取均值，就会漏掉第十一轮到第十二轮之间的切换，还会把跨周期的连续空缺拆成两段。
+
 ## 5. 读 POP，故意构造分区失败的情况
 
 第二篇是 Narayanan 等发表于 **SOSP 2021** 的 [POP 论文原文](https://raw.githubusercontent.com/deepakn94/deepakn94.github.io/ea2b3367a687a0f6a84d0da4cdc507d8d9343e24/assets/papers/pop-sosp21.pdf)。两篇均为正式会议论文，此处不附加奖项判断。POP 将资源和作业拆成较小的子问题，并行求解再合并。它依赖作业相对集群足够小、资源大体可替换，随机拆分后各组才有机会保留原来的选择空间。

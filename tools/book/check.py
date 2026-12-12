@@ -20,11 +20,40 @@ with sync_playwright() as pw:
     assert page.locator('article:visible').count()==1
     print('diagrams',page.evaluate('''Array.from(document.querySelectorAll("figure img")).map(el=>[el.naturalWidth,el.naturalHeight])'''))
     assert page.evaluate('''Array.from(document.querySelectorAll("figure img")).every(el=>el.naturalHeight>0)''')
-    assert page.locator('article').count()==109
+    assert page.locator('article').count()==128
     assert page.locator('figure img').count()==47
     assert page.locator('#ddp h1').inner_text().startswith('第 2 周选修')
     assert page.locator('#labs_ddp_py h1').inner_text()=='labs/ddp.py'
     assert page.evaluate("""Array.from(document.querySelectorAll('a[href^="#"]')).every(el=>document.getElementById(el.hash.slice(1).split(':')[0]))""")
+    assert page.locator('.chapter-toc').count()==9
+    assert page.locator('#studio a[href^="#labs_deep"]').count()==9
+    page.click('nav a[href="#studio"]')
+    assert page.locator('#studio details').count()==4
+    page.locator('#studio summary').last.click()
+    assert '87.07%' in page.inner_text('#studio details[open]')
+    page.click('nav a[href="#00"]')
+    page.locator('article:visible .chapter-toc summary').click()
+    page.locator('article:visible .chapter-toc a').filter(has_text='5.5 用一个').click()
+    page.wait_for_function("location.hash.startsWith('#00:s') && !document.querySelector('article:not([hidden]) .chapter-toc').open")
+    page.click('#echoBest')
+    assert '平均损失 0.346574' in page.inner_text('#echoValue')
+    page.locator('#letterShare').fill('75')
+    page.click('#echoBest')
+    assert '平均损失 0.281168' in page.inner_text('#echoValue')
+    page.click('nav a[href="#03"]')
+    assert '37.48 ms' in page.inner_text('#timelines')
+    page.locator('#windowMs').fill('0')
+    assert 'DP 同机每步快 4.03' in page.inner_text('#favored')
+    page.click('#atTie')
+    assert '打平' in page.inner_text('#favored')
+    page.locator('#placement').screenshot(path=shots/'placement.png')
+    page.click('nav a[href="#08"]')
+    assert '4000 万' in page.inner_text('#winner')
+    page.click('#trainOnly')
+    assert '8000 万' in page.inner_text('#winner')
+    page.locator('#demand').fill('32')
+    assert '没有可行' in page.inner_text('#winner')
+    page.click('nav a[href="#README"]')
     page.click('#go')
     page.wait_for_timeout(220)
     page.locator('[data-day="1"]').check()
@@ -131,6 +160,10 @@ with sync_playwright() as pw:
     for slug in page.locator('article').evaluate_all('(els)=>els.map(el=>el.id)'):
         page.evaluate('(id)=>location.hash=id',slug)
         page.wait_for_function('(id)=>!document.getElementById(id).hidden',arg=slug)
+        if slug == '08':
+            page.click('#bothCosts')
+            page.locator('#lifetime').screenshot(path=shots/'budget-mobile.png')
+            assert '4000 万' in page.inner_text('#winner')
         if slug == 'pictures':
             page.screenshot(path=shots/'picture-mobile.png')
             page.locator('.pic-index a[href="#pictures:pic-12"]').click()

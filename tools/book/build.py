@@ -32,7 +32,7 @@ def asset(path):
 
 md=MarkdownIt('commonmark',{'html':False}).enable('table').enable('strikethrough')
 groups=[
-('学习路线',[('README','课程导览'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('00','预备课 · Transformer')]),
+('学习路线',[('README','课程导览'),('studio','从零实作 · CS336 对照'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('00','预备课 · Transformer')]),
 ('八周主课',list(zip([f'{i:02}' for i in range(1,9)],['GPU 与注意力','分布式训练','GPU 虚拟化与调度','推理引擎','压缩与低精度','训推一致性','ML 系统与发布','结课 · 容量决策']))),
 ('论文与实验',[('research','论文路线与评审分数')]+[(f'paper{i:02}',f'{i:02} '+s) for i,s in enumerate(['FA4 的周期预算', '专家并行与热点', '异构 GPU 公平排班', '投机解码与拒绝修正', '低精度与异常通道', 'DAPO 的采样成本', '训练错例与分组风险', '远端 KV 的盈亏平衡点', '长上下文与按头压缩', 'Engram 条件记忆', 'DuQuant 真机记录审计', 'QLoRA 与低秩适配'],1)]+[('viva','24 道闭卷迁移题')]),
 ('进阶工程实验',[('reproduce','实验复跑指南'),('attention','01 分块与算子计时'),('restart','02 断点恢复验证'),('cluster','03 多卡作业与预约'),('routing','04 多副本前缀路由'),('ptq','05 量化与逐样本审计'),('parity','06 Transformer 对账'),('canary','07 延迟标签与回滚'),('gateway','08 HTTP 准入控制'),('challenge','编程挑战与自动评分'),('defense','作品答辩任务书')]),
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
             path=Path('README.md' if k=='README' else f'docs/{k}.md')
             txt=path.read_text()
             if k=='README':
-                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 看图入门'):]
+                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 从零实作'):]
             soup=BeautifulSoup(md.render(txt),'html.parser')
             if k=='README':
                 for img in soup.select('img')[1:]:
@@ -151,19 +151,23 @@ with sync_playwright() as pw:
                     label.insert(0,soup.new_tag('input',attrs={'type':'checkbox','data-day':j}))
                     li.append(label)
                 assert j==56
-            if k in ('cards','viva'):
+            if k in ('cards','viva','studio'):
                 for h in soup.select('h3'):
                     answer=h.find_next_sibling('p')
                     detail=soup.new_tag('details')
                     h.name='summary'
                     h.wrap(detail)
                     detail.append(answer.extract())
+            if k in ('00','03','08'):
+                heading, wid = {'00': ('5.5 ', 'echo'), '03': ('4.4 ', 'placement'),
+                                '08': ('5.5 ', 'lifetime')}[k]
+                next(h for h in soup.select('h3') if h.get_text().startswith(heading)).insert_before(widgets.find(id=wid))
             if k=='04':
                 soup.h1.insert_after(BeautifulSoup((tmp/'calc').read_text(),'html.parser'))
             if k=='README':soup.h1.string='AI Infra 求职实战课'
             if k=='trace':soup.h1.insert_after(BeautifulSoup((tmp/'trace').read_text(),'html.parser'))
         seq=list(toc)
-        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 4 版'
+        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 5 版'
         prev=f'<a href="#{seq[i-1]}">← {toc[seq[i-1]]}</a>' if i else '<span></span>'
         nxt=f'<a href="#{seq[i+1]}">{toc[seq[i+1]]} →</a>' if i<len(toc)-1 else '<a href="#README">回到导览 ↑</a>'
         extra=f'<a class="lablink" href="#labs_w{k}_py">查看配套实验 w{k}.py ↗</a>' if k.isdigit() and int(k) else ''

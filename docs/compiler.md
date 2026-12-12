@@ -102,6 +102,54 @@ for value in (1., -1.):
 
 这里两边都是便宜且始终合法的表达式。`torch.where` 的两个候选张量都会计算，若未选择的一侧涉及除零、昂贵计算或副作用，应重新设计计算或评估受约束的 `torch.cond`。不能机械地替换所有分支。
 
+### 反例，前向完全相同，为什么只有反向出现 NaN
+
+给 `fixed` 换一个有实际约束的任务。张量中只有标为有效的元素需要取倒数，其余是填充，按接口约定直接输出 0。掩码由调用者给出且保持固定。令 `x=[2,0,−4]`，有效位为第一、三项，损失是输出之和。中间的填充值不管怎么改都不该影响损失，因此正确输出为 `[0.5,0,−0.25]`，梯度为 `[−0.25,0,−0.0625]`。
+
+先试最直接的写法，先算所有倒数，再用 `where` 选出有效项。前向确实能把中间的无穷大盖住。反向时，`where` 给倒数分支传回的梯度为 `[1,0,1]`。倒数算子的局部导数为 `−(1/x)²`。把两者逐项相乘，中间位置出现 `0 × (−∞)`，在浮点运算中结果为 NaN。即使这个输入只占一个填充位，后续一次求和也可能把错误传播给整组共享参数。
+
+把下面的代码接到第 2 节实验末尾。保留原有的全图捕获要求，额外比较原生调用、只捕获 FX 图、再加上 AOTAutograd 三条路径。固定输入形状，把无效位置依次改成 0、极小非零值和 1。先写下你预计哪几次会失败。
+
+```python
+import torch
+
+def unsafe(x, valid):
+    return torch.where(valid, x.reciprocal(), torch.zeros_like(x))
+
+def safe(x, valid):
+    divisor = torch.where(valid, x, torch.ones_like(x))
+    return torch.where(valid, divisor.reciprocal(), torch.zeros_like(x))
+
+valid = torch.tensor([True, False, True])
+for fn in (unsafe, safe):
+    for backend in (None, "eager", "aot_eager"):
+        call = fn if backend is None else torch.compile(fn, backend=backend, fullgraph=True)
+        for pad in (0., 1e-30, 1.):
+            x = torch.tensor([2., pad, -4.], requires_grad=True)
+            y = call(x, valid)
+            g, = torch.autograd.grad(y.sum(), x)
+            print(fn.__name__, backend, pad, y.tolist(), g.tolist())
+            torch.testing.assert_close(y, torch.tensor([.5, 0., -.25]))
+            if fn is safe:
+                torch.testing.assert_close(g, torch.tensor([-.25, 0., -.0625]))
+```
+
+下面是本课在 PyTorch 2.8.0+cpu 默认 FP32 下的实测结果。三条路径的输出与手算完全一致，梯度的差异集中在中间项。`backend=None` 这一行在代码里直接调用原函数，没有传给 `torch.compile`。
+
+| 无效位置的填充值 | unsafe 中间梯度，三条路径一致 | safe 中间梯度，三条路径一致 |
+|---|---|---|
+| 0 | NaN | 0 |
+| 1e-30 | NaN | 0 |
+| 1 | 0 | 0 |
+
+第二行最值得检查。`1e30` 仍落在 FP32 的范围内，平方得到的 `1e60` 却超出约 `3.4e38` 的上限。仅检查前向中间量是否有限也可能漏检。若换后端后只在这一行出现差异，先核对反向中的乘法顺序和精度，再判断是否存在错误优化。
+
+`safe` 在取倒数**之前**把无效分母换成 1，保证局部导数有限，之后再清零无效结果。替换值只作用于无效位，若有效位本身为零，应由输入契约决定是报错还是另行定义结果。给所有元素统一加一个小量会改变有效位的函数和梯度。
+
+**验收方法**　要求填充值变化时，有效位输出和梯度保持一致，无效位输出和梯度都严格为零。若原生执行已不满足，优先修复算式。只有原生通过、某一编译层开始失败，才有证据把排查范围缩小到那一层。全图捕获成功只说明这段计算能被记录。
+
+若在训练的末尾才调用 `nan_to_num`，中间的 NaN 可能已经进入参数梯度。试着让三个位置共用一个可学习的偏置 b，输入改成 `x+b`。在 b 等于零时，正确的偏置梯度是三项相加得到的 −0.3125。若中间出现 NaN，整个和也会变成 NaN，这时把和替换成零还会丢掉两个有效位置的贡献。
+
 ### 进阶排错，逐层替换后端
 
 若训练脚本只在编译后出现梯度偏差，先固定输入、初始权重与随机性，缩小到一个训练步。把同一份代码依次放在原生 eager、`backend="eager"`、`backend="aot_eager"`、`backend="inductor"` 下运行。每轮恢复模型、优化器与随机数状态，比较输出、损失和逐层梯度。若前两者一致，从第三个开始偏离，优先排查原地更新、视图别名和反向分图。若只有第四个异常，检查混合精度、融合后归约顺序与生成的内核。首次出现偏差的层级只是缩小范围的线索，还需构造最小复现，排除随机数消耗顺序与正常舍入误差。

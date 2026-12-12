@@ -84,6 +84,42 @@ python3 labs/paper12.py --json my-paper12.json
 
 最后一行只换目标。此时适配器要拟合 `Δ + (W − Ŵ)`。额外的量化残差可能横跨更多方向。该次运行仍有误差，尚不能证明达到全局最优，需比较该残差的奇异值尾部和多次初始化。前三行则说明，梯度被堵住、秩不足和训练步数不够需要不同诊断。这是一组可精确分析的拟合任务，未测语言模型泛化。
 
+### 4.1 适配器合并后，为什么没训练过的权重也会变？
+
+上线时有人建议直接把 BA 加进权重，省掉一条小矩阵乘路径。先明确服务到底复现哪一个模型。令 Q 代表完整的分块量化再解码，`Ŵ = Q(W)`，适配器更新为 D，已经包含缩放。忽略 dropout，按实数精度做以下比较。
+
+| 方式 | 推理时的等效矩阵 | 与训练结束时模型的差 |
+| --- | --- | --- |
+| 保留适配器分支 | Ŵ + D | 0 |
+| 合入解码基座后存高精度 | Ŵ + D | 0，实际写回时还会有浮点舍入 |
+| 合入原始浮点基座 | W + D | W − Ŵ |
+| 合入解码基座后重新压缩 | Q(Ŵ + D) | Q(Ŵ + D) − Ŵ − D |
+
+第三行常被视为精度升级，但训练时适配器可能已经在抵消基座量化误差。若原始权重为 1.07，冻结后为 1，适配器恰好学到 +0.07，则训练模型给单位输入的结果为 1.07。把同一更新加回原始权重，结果变成 1.14。保留更精确的底座仍会偏离训练时的函数。
+
+**手算重新量化的连带影响。** 构造一个 64 元素 NF4 块，第一个值为 1，其余 63 个均为码表中的 0.44070983，初始尺度为 1。只把首项加到 2，新尺度变为 2。其余位置归一化后为 0.220354915，离格点 0.24611230 更近，解码后成为 0.49222460。每个未被适配器触碰的位置都多出约 0.051515。把这块当作一个权重行，给它输入首项为 0、余项均为 `1/√63` 的单位向量。适配器本应不改变输出，合并再压缩却会使输出多出 `√63 × 0.05151477 ≈ 0.409`。只检查有显式更新的位置会漏掉这种退化。
+
+**本课附加对照。** 复用 `paper12.py` 的 16×16 高斯基座，逐行展平后每 64 项为一块。将 D 设成只在左上角非零的秩一更新，分别试 0.01 与 0.5。下面在仓库根目录用标准库运行。为排除无更新时重复编码自身的漂移，比较 `Q(Ŵ+D) − Q(Ŵ)`，另外记录 `Q(Ŵ) − Ŵ` 的最大绝对值。
+
+```python
+import random
+from labs.paper12 import nf4
+
+rng = random.Random(12)
+raw = [rng.gauss(0, .1) for _ in range(256)]
+for mode, frozen in enumerate(nf4(raw)):
+    base = nf4(frozen)[mode]
+    print("drift", max(abs(x-y) for x, y in zip(base, frozen)))
+    for change in (.01, .5):
+        merged = nf4([frozen[0]+change, *frozen[1:]])[mode]
+        delta = [x-y for x, y in zip(merged, base)]
+        print(mode, change, delta[0], sum(abs(x) > 1e-10 for x in delta[64:]))
+```
+
+0 表示普通 NF4，1 表示嵌套定标。更新 0.01 时，两种方案的首项实际变化都为 0，小更新被格点吞掉。更新 0.5 时，普通 NF4 的首项变化为 0.5，首块外没有变化。嵌套方案的首项变化约 0.49986，首块外有 173 个值发生变化。原因是各块共用尺度均值和第二级定标，首块峰值变动会影响其他块的尺度重建。这里是课堂模拟器的结果，不是作者的模型测量。
+
+**验收。** 固定同一批输入，以未合并模型为参照，分别测试高精度合并、重新压缩、零更新重复编码三条路径。先查首个偏离层，再比较输出得分、分类翻转和任务指标。实验中的差分用于诊断更新传播范围，最终上线仍要直接比较 `Q(Ŵ+D)` 与 `Ŵ+D`，不可把零更新造成的漂移扣掉后冒充真实质量。
+
 ## 5. 复核公开评分，先看谁排在前面
 
 [作者评测说明](https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/EVAL_README.md)提供 Vicuna 的 80 个问题和 GPT-4 评分。比较 Guanaco 65B 与 GPT-3.5，读取[前者在前](https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/65b-guanaco-vicuna-generations-topp0.9-temp0.7-vs-gpt-3.5-gpt4-reviewer.jsonl)和[后者在前](https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/gpt-3.5-vs-65b-guanaco-vicuna-generations-topp0.9-temp0.7-gpt4-reviewer.jsonl)两份记录。复验命令会校验两份文件的 SHA-256、每十题小计、问题编号和交换后的答案编号，不会调用付费评测接口。

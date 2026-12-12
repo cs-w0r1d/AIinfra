@@ -4,9 +4,22 @@
 
 为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第四版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第五版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
 解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、做闭卷题、调整实验参数和查看源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
+
+## 从零实作 · 第五版
+
+[打开 CS336 对照路线与九个实验](docs/studio.md)。这一版把预备课和每周主课里的关键推导接到可运行的代码上。读完可以试着解释，为什么一个模型只看当前符号时，训练再久也猜不对前文的字母。
+
+```bash
+python3 labs/deep00.py
+python3 labs/deep00.py --local
+```
+
+先比较两次运行的最后两行，再到[预备课第 5 节](docs/00.md)从字节合并、因果注意力一路跟到反向求导和 AdamW。若已经熟悉模型结构，可以从[分块反向](docs/01.md)、[分片训练峰值](docs/02.md)或[训练与服务预算](docs/08.md)切入。
+
+课程参考 Stanford CS336 2026 春季公开讲稿和五份作业说明。这里提供原创小实验与独立测试，使用 Python 3.11+ 标准库即可完成。大模型训练、GPU 性能和线上流量需要另行验证。
 
 ## 看图入门
 
@@ -59,7 +72,7 @@ python3 -B tools/papers.py
 
 ## 今天就开始
 
-1. 用 10 分钟做[预备课](docs/00.md)末尾诊断题。张量形状或损失求导不熟，先跟算前面的两行数字。
+1. 用 10 分钟做[预备课](docs/00.md)第 4 节的诊断题。张量形状或损失求导不熟，先跟算前面的两行数字。
 2. 用 25 分钟读[第 1 周](docs/01.md)前两节。先猜同一矩阵乘法的行数从 1 到 256，瓶颈会怎样变。
 3. 打开终端运行下面两条命令。找到算术强度、瓶颈和最大误差，写下为什么估算吞吐不能当硬件实测。
 4. 余下时间画出线程、线程块与一行数据的对应关系。不看笔记讲给同伴听。
