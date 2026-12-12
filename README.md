@@ -4,11 +4,21 @@
 
 为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第三版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第四版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
 解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、做闭卷题、调整实验参数和查看源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
 
-## 论文实验 · 第三版
+## 看图入门
+
+[打开 12 张图解](docs/pictures.md)，从熟悉的场景开始。每张图都有一个可以自己改的条件。离线手册还配了 12 道自测题，选错时会解释哪里容易想岔。
+
+**试一道**　厨师每分钟能做 10 份菜，桥每分钟只能送来 6 份食材。把仓库扩大一倍，能让出餐更快吗？看图后，再想想有没有办法让食材少过几次桥。
+
+![把 GPU 看作厨房，区分显存容量、带宽与算力](assets/learn-kitchen.png)
+
+[01 练习和演奏](docs/pictures.md#01-练习和演奏)　·　[03 厨房里的 GPU](docs/pictures.md#03-厨房里的-gpu)　·　[07 图书馆里的 KV 缓存](docs/pictures.md#07-图书馆里的-kv-缓存)
+
+## 论文实验
 
 选一个问题，先手算，再读作者给出的表或公开记录，最后运行缩小实验并尝试推翻原来的判断。从[十二节论文课与高分论文筛选依据](docs/research.md)进入，或直接做[24 道闭卷迁移题](docs/viva.md)。每课附一张技术图、实验脚本与参考结果。
 
@@ -85,7 +95,7 @@ python3 labs/w01.py --m 256 --causal --tile 7
 
 ## 运行和验证
 
-基础实验用 Python 3.11+ 标准库，在 Linux Python 3.12.14 验证。无需安装依赖、模型或密钥。Windows 可把 `python3` 换成 `py -3`。请保留断言，不要加 `-O`。每份主实验支持 `--help`。回归测试的具体边界见 [test_course.py](tests/test_course.py)。
+基础实验用 Python 3.11+ 标准库，在 Linux Python 3.12.14 验证。无需安装依赖、模型或密钥。Windows 可把 `python3` 换成 `py -3`。请保留断言，不要加 `-O`。每份主实验支持 `--help`。基础实验测试见 [test_course.py](tests/test_course.py)，图中算例见 [test_pictures.py](tests/test_pictures.py)。
 
 ```bash
 python3 -B -m unittest discover -s tests -v
@@ -96,6 +106,6 @@ python3 labs/mooncake.py
 
 第二条串行复跑三个离线工程实验。第三条只在本机启动短暂模拟服务，第四条无参只测合成输入。公开轨迹的下载和校验见选修。PyTorch 选修需要单独环境。CUDA、真实推理引擎与 Kubernetes 集群部分提供实验或阅读路径，未在本机跑 GPU、集群或生产压测。CPU 估算、模拟器时间、真实进程与公开轨迹各有不同证据范围。
 
-封面与集群插画为概念示意。技术图见 `assets/`，依据参考结果和教学算例绘制。重建讲义和配图的方法见 `tools/book/README.md`。
+封面、集群与三张生活场景插画均为概念示意。技术图见 `assets/`，依据参考结果和教学算例绘制。重建讲义和配图的方法见 `tools/book/README.md`。
 
 **版本说明**　资料截点 2026-12-12。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。

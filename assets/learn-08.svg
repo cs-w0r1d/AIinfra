@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">第一位更快了，另一位呢？</title><desc id="d">同时到达。A 输入 128 个 token，B 输入 256 个，各输出两个。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 12   ·   分块预填充</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 8 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">第一位更快了，另一位呢？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">同时到达。A 输入 128 个 token，B 输入 256 个，各输出两个。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<circle cx="82" cy="264" r="13" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="109" y="275" font-size="31" fill="#0c514d" font-weight="500" text-anchor="start">首个输出</text>
+<circle cx="340" cy="264" r="13" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="369" y="275" font-size="31" fill="#a9491b" font-weight="500" text-anchor="start">第二个输出</text>
+<text x="1005" y="275" font-size="30" fill="#4e6468" font-weight="500" text-anchor="end">模拟时间 · 毫秒</text>
+<rect x="64" y="334" width="190" height="121" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="159.0" y="406.75" font-size="35" fill="#a9491b" font-weight="700" text-anchor="middle">不限</text>
+<text x="304" y="385" font-size="34" fill="#13343d" font-weight="600" text-anchor="middle">A</text>
+<path d="M346 374H1000" fill="none" stroke="#d2dfdc" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 374H679.6800000000001" fill="none" stroke="#007568" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="679.6800000000001" cy="374" r="14" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="679.6800000000001" y="350" font-size="29" fill="#007568" font-weight="600" text-anchor="middle">7.76</text>
+<circle cx="784.5999999999999" cy="374" r="14" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="784.5999999999999" y="350" font-size="29" fill="#a9491b" font-weight="600" text-anchor="middle">10.20</text>
+<text x="304" y="463" font-size="34" fill="#13343d" font-weight="600" text-anchor="middle">B</text>
+<path d="M346 452H1000" fill="none" stroke="#d2dfdc" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 452H679.6800000000001" fill="none" stroke="#007568" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="679.6800000000001" cy="452" r="14" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="679.6800000000001" y="428" font-size="29" fill="#007568" font-weight="600" text-anchor="middle">7.76</text>
+<circle cx="784.5999999999999" cy="452" r="14" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="784.5999999999999" y="428" font-size="29" fill="#a9491b" font-weight="600" text-anchor="middle">10.20</text>
+<rect x="64" y="516" width="190" height="121" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="159.0" y="588.75" font-size="35" fill="#0c514d" font-weight="700" text-anchor="middle">限 128</text>
+<text x="304" y="567" font-size="34" fill="#13343d" font-weight="600" text-anchor="middle">A</text>
+<path d="M346 556H1000" fill="none" stroke="#d2dfdc" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 556H514.56" fill="none" stroke="#007568" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="514.56" cy="556" r="14" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="514.56" y="532" font-size="29" fill="#007568" font-weight="600" text-anchor="middle">3.92</text>
+<circle cx="692.5799999999999" cy="556" r="14" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="692.5799999999999" y="532" font-size="29" fill="#a9491b" font-weight="600" text-anchor="middle">8.06</text>
+<text x="304" y="645" font-size="34" fill="#13343d" font-weight="600" text-anchor="middle">B</text>
+<path d="M346 634H1000" fill="none" stroke="#d2dfdc" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 634H861.14" fill="none" stroke="#007568" stroke-width="7" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="861.14" cy="634" r="14" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="861.14" y="610" font-size="29" fill="#007568" font-weight="600" text-anchor="middle">11.98</text>
+<circle cx="956.6" cy="634" r="14" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="956.6" y="610" font-size="29" fill="#a9491b" font-weight="600" text-anchor="middle">14.20</text>
+<path d="M64 493H1004" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">每轮共用 128 个输入名额。A 先拿到，B 得等。</text>
+</g></svg>

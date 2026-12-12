@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">同一把短尺子，刻度越细越好吗？</title><desc id="d">只画正数一侧。每把尺子都从 0 到第 7 格，格距决定量程。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 09   ·   4 位量化</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 5 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">同一把短尺子，刻度越细越好吗？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">只画正数一侧。每把尺子都从 0 到第 7 格，格距决定量程。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="68" y="238" width="246" height="58" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="191.0" y="278.2" font-size="32" fill="#a9491b" font-weight="700" text-anchor="middle">格距 1</text>
+<text x="343" y="279" font-size="35" fill="#13343d" font-weight="700" text-anchor="start">0.31 → 0</text>
+<text x="695" y="279" font-size="35" fill="#13343d" font-weight="700" text-anchor="start">7 → 7</text>
+<rect x="86" y="351" width="906" height="57" rx="9" fill="#ffead6" stroke="none" stroke-width="2"/>
+<path d="M110 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="110" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0</text>
+<path d="M232 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="232" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">1</text>
+<path d="M354 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="354" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">2</text>
+<path d="M476 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="476" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">3</text>
+<path d="M598 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="598" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">4</text>
+<path d="M720 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="720" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">5</text>
+<path d="M842 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="842" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">6</text>
+<path d="M964 352v28" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="964" y="451" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">7</text>
+<path d="M147.82 313V335L110 352" fill="none" stroke="#13343d" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="147.82" cy="313" r="7" fill="#13343d" stroke="none" stroke-width="2"/>
+<circle cx="110" cy="352" r="10" fill="#ffffff" stroke="#13343d" stroke-width="4"/>
+<text x="164.82" y="328" font-size="29" fill="#13343d" font-weight="700" text-anchor="start">0.31</text>
+<circle cx="964" cy="352" r="10" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="982" y="328" font-size="29" fill="#a9491b" font-weight="700" text-anchor="end">7 在这里</text>
+<rect x="68" y="478" width="246" height="58" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="191.0" y="518.2" font-size="32" fill="#0c514d" font-weight="700" text-anchor="middle">格距 0.125</text>
+<text x="343" y="519" font-size="35" fill="#13343d" font-weight="700" text-anchor="start">0.31 → 0.25</text>
+<text x="695" y="519" font-size="35" fill="#13343d" font-weight="700" text-anchor="start">7 → 0.875</text>
+<rect x="86" y="591" width="906" height="57" rx="9" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<path d="M110 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="110" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0</text>
+<path d="M232 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="232" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.125</text>
+<path d="M354 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="354" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.25</text>
+<path d="M476 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="476" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.375</text>
+<path d="M598 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="598" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.5</text>
+<path d="M720 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="720" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.625</text>
+<path d="M842 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="842" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.75</text>
+<path d="M964 592v28" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="964" y="691" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">0.875</text>
+<path d="M412.56 553V575L354 592" fill="none" stroke="#13343d" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="412.56" cy="553" r="7" fill="#13343d" stroke="none" stroke-width="2"/>
+<circle cx="354" cy="592" r="10" fill="#ffffff" stroke="#13343d" stroke-width="4"/>
+<text x="429.56" y="568" font-size="29" fill="#13343d" font-weight="700" text-anchor="start">0.31</text>
+<circle cx="964" cy="592" r="10" fill="#ffffff" stroke="#a9491b" stroke-width="5"/>
+<text x="982" y="568" font-size="29" fill="#a9491b" font-weight="700" text-anchor="end">7 超出范围</text>
+<path d="M72 471H1007" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">刻度变细，小数记得更准，大数却可能被截断。</text>
+</g></svg>

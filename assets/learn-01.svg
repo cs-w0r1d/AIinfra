@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">搬数据和做计算，谁拖慢了谁？</title><desc id="d">同一块假想 GPU，输入从 1 行换成 256 行。条越长，用时越久。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 04   ·   算力与带宽</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 1 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">搬数据和做计算，谁拖慢了谁？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">同一块假想 GPU，输入从 1 行换成 256 行。条越长，用时越久。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="68" y="234" width="164" height="54" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="150.0" y="272.2" font-size="32" fill="#a9491b" font-weight="700" text-anchor="middle">搬运</text>
+<rect x="244" y="234" width="164" height="54" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="326.0" y="272.2" font-size="32" fill="#0c514d" font-weight="700" text-anchor="middle">计算</text>
+<text x="1005" y="273" font-size="31" fill="#4e6468" font-weight="500" text-anchor="end">理想耗时下界 · 微秒</text>
+<text x="70" y="353" font-size="36" fill="#13343d" font-weight="700" text-anchor="start">1 行</text>
+<text x="70" y="403" font-size="31" fill="#a9491b" font-weight="700" text-anchor="start">等数据</text>
+<rect x="246" y="320" width="610" height="44" rx="7" fill="#f1f4f2" stroke="none" stroke-width="2"/>
+<rect x="246" y="320" width="341.30329600000005" height="44" rx="7" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="1007" y="355" font-size="35" fill="#13343d" font-weight="700" text-anchor="end">16.785</text>
+<rect x="246" y="387" width="610" height="44" rx="7" fill="#f1f4f2" stroke="none" stroke-width="2"/>
+<rect x="246" y="387" width="2.274244835555556" height="44" rx="1.0066329600000001" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="1007" y="422" font-size="35" fill="#4e6468" font-weight="700" text-anchor="end">0.112</text>
+<text x="246" y="479" font-size="30" fill="#4e6468" font-weight="500" text-anchor="start">至少需要 16.785 微秒</text>
+<text x="70" y="551" font-size="36" fill="#13343d" font-weight="700" text-anchor="start">256 行</text>
+<text x="70" y="601" font-size="31" fill="#007568" font-weight="700" text-anchor="start">等计算</text>
+<rect x="246" y="518" width="610" height="44" rx="7" fill="#f1f4f2" stroke="none" stroke-width="2"/>
+<rect x="246" y="518" width="383.778816" height="44" rx="7" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="1007" y="553" font-size="35" fill="#4e6468" font-weight="700" text-anchor="end">18.874</text>
+<rect x="246" y="585" width="610" height="44" rx="7" fill="#f1f4f2" stroke="none" stroke-width="2"/>
+<rect x="246" y="585" width="582.2066779022223" height="44" rx="7" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="1007" y="620" font-size="35" fill="#13343d" font-weight="700" text-anchor="end">28.633</text>
+<text x="246" y="677" font-size="30" fill="#4e6468" font-weight="500" text-anchor="start">至少需要 28.633 微秒</text>
+<path d="M70 498H1005" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">两项工作能充分重叠时，较长的那条决定下界。</text>
+</g></svg>

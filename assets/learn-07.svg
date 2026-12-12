@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">数据已经发生，当时就能用吗？</title><desc id="d">第 98 秒产生一条新读数，模型在第 100 秒做决定。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 11   ·   特征时间</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 7 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">数据已经发生，当时就能用吗？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">第 98 秒产生一条新读数，模型在第 100 秒做决定。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="597" y="292" width="427" height="362" rx="12" fill="#fff5e7" stroke="none" stroke-width="2"/>
+<rect x="468" y="236" width="258" height="58" rx="16" fill="#0c514d" stroke="none" stroke-width="2"/>
+<text x="597.0" y="276.2" font-size="32" fill="#ffffff" font-weight="700" text-anchor="middle">决策时刻</text>
+<path d="M597 352V654" fill="none" stroke="#0c514d" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10"/>
+<text x="235" y="339" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">98 秒</text>
+<text x="416" y="339" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">99 秒</text>
+<text x="597" y="339" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">100 秒</text>
+<text x="778" y="339" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">101 秒</text>
+<text x="959" y="339" font-size="29" fill="#4e6468" font-weight="600" text-anchor="middle">102 秒</text>
+<text x="69" y="418" font-size="32" fill="#13343d" font-weight="700" text-anchor="start">晚 2 秒</text>
+<path d="M235 407H959" fill="none" stroke="#d2dfdc" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M235 407H597" fill="none" stroke="#007568" stroke-width="15" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="235" cy="407" r="14" fill="#ffffff" stroke="#0c514d" stroke-width="6"/>
+<circle cx="597" cy="407" r="17" fill="#007568" stroke="#ffffff" stroke-width="4"/>
+<text x="235" y="467" font-size="31" fill="#4e6468" font-weight="600" text-anchor="middle">产生</text>
+<rect x="536" y="430" width="122" height="59" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="597.0" y="469.65" font-size="29" fill="#0c514d" font-weight="700" text-anchor="middle">可读</text>
+<text x="1006" y="383" font-size="31" fill="#007568" font-weight="700" text-anchor="end">能用新值</text>
+<text x="69" y="564" font-size="32" fill="#13343d" font-weight="700" text-anchor="start">晚 3 秒</text>
+<path d="M235 553H959" fill="none" stroke="#d2dfdc" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M235 553H778" fill="none" stroke="#ec843d" stroke-width="15" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="235" cy="553" r="14" fill="#ffffff" stroke="#0c514d" stroke-width="6"/>
+<circle cx="778" cy="553" r="17" fill="#a9491b" stroke="#ffffff" stroke-width="4"/>
+<text x="235" y="613" font-size="31" fill="#4e6468" font-weight="600" text-anchor="middle">产生</text>
+<rect x="717" y="576" width="122" height="59" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="778.0" y="615.65" font-size="29" fill="#a9491b" font-weight="700" text-anchor="middle">可读</text>
+<text x="1006" y="529" font-size="31" fill="#a9491b" font-weight="700" text-anchor="end">只能用旧值</text>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">训练回放要查，做决定的那一刻能读到什么？</text>
+</g></svg>

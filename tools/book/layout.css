@@ -15,3 +15,26 @@
 #pulled{background:#dde6ea}.preset button{cursor:pointer}
 @media print{.selfgrade{display:none}}
 #distBars p{margin:14px 0 5px;font-variant-numeric:tabular-nums}#sampler .preset{flex-wrap:wrap}
+
+.pic-index{display:grid;grid-template-columns:1fr auto;align-items:center;padding:16px 20px;background:#eff7f4;border-radius:10px;color:#155653}
+.pic-index button{font-size:14px;grid-column:2;grid-row:1;text-decoration:underline;text-underline-offset:4px}
+.pic-links{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 12px;margin-top:12px}
+.pic-links a{font-size:14px;text-decoration:none;border-radius:6px;padding:6px 8px;background:white}
+.pic-links a:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.pic-links a[data-result=yes]::after{content:' ✓';font-weight:bold}
+.pic-links a[data-result=no]::after{content:' ↻';color:#9b3d16}
+.pic figure{margin-bottom:8px;background:none;padding:5px 5px 7px}
+.pic figure img{display:block;margin:auto;width:100%;border-radius:8px}
+.pic figcaption{margin:7px 8px 0}
+.pic-tools{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.quiz{background:#f4f8f7;padding:18px 20px 20px;border-radius:12px;line-height:1.68;margin:1.5em 0}
+.quiz>p{margin:0 0 10px;font-weight:650}
+.quiz button{display:block;text-align:left;background:white;border:1px solid #c9deda;padding:9px 12px;border-radius:7px;margin-top:7px;width:100%}
+.quiz button:hover{border-color:var(--teal)}
+.quiz button[aria-pressed=true]{color:#06554b;background:#dff4ea;border-color:var(--teal)}
+.explanation:not(:empty){color:#115f52;margin-top:12px}
+.pic[data-result=no] .quiz button[aria-pressed=true]{background:#fff1e5;border-color:#ac4b16}
+.pic[data-result=no] .quiz button[aria-pressed=true],.pic[data-result=no] .explanation{color:#913e13}
+.print-quiz{display:none}
+@media(max-width:550px){.pic-index,.quiz{padding:14px}.pic-links{grid-template-columns:1fr 1fr;gap:5px}.pic-links a{font-size:13px;line-height:1.5}.pic figure{padding:0 0 6px}}
+@media print{.pic-index,.pic-tools,.quiz{display:none}.print-quiz{display:block;border-left:3px solid #007469;padding-left:12px;break-inside:avoid}.pic{break-before:page}.pic figure img{max-height:119mm;object-fit:contain}}

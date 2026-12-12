@@ -20,8 +20,8 @@ with sync_playwright() as pw:
     assert page.locator('article:visible').count()==1
     print('diagrams',page.evaluate('''Array.from(document.querySelectorAll("figure img")).map(el=>[el.naturalWidth,el.naturalHeight])'''))
     assert page.evaluate('''Array.from(document.querySelectorAll("figure img")).every(el=>el.naturalHeight>0)''')
-    assert page.locator('article').count()==107
-    assert page.locator('figure img').count()==35
+    assert page.locator('article').count()==109
+    assert page.locator('figure img').count()==47
     assert page.locator('#ddp h1').inner_text().startswith('第 2 周选修')
     assert page.locator('#labs_ddp_py h1').inner_text()=='labs/ddp.py'
     assert page.evaluate("""Array.from(document.querySelectorAll('a[href^="#"]')).every(el=>document.getElementById(el.hash.slice(1).split(':')[0]))""")
@@ -41,6 +41,38 @@ with sync_playwright() as pw:
     page.wait_for_timeout(250)
     page.screenshot(path=shots/'course-figure.png')
     page.click('dialog button')
+    page.locator('article:visible a[href="#pictures:pic-08"]').click()
+    page.wait_for_selector('#pic-08:visible')
+    page.wait_for_function("Math.abs(document.getElementById('pic-08').getBoundingClientRect().y - 88) < 3")
+    assert page.locator('#pictures .pic').count()==12
+    assert page.locator('#pictures a[download]').count()==12
+    with page.expect_download() as download:
+        page.click('#pic-08 a[download]')
+    assert download.value.path().read_bytes()==Path('assets/learn-04.svg').read_bytes()
+    assert page.evaluate("""() => Array.from(document.querySelectorAll('#pictures .pic')).every(
+        el => el.querySelector('a[download]').href===el.querySelector('img').src)""")
+    # Check every option against the source and finish each question on its correct answer.
+    assert page.evaluate("""() => records.quizzes.every((q,i)=>{
+        const card = document.querySelectorAll('#pictures .pic')[i];
+        const choices = card.querySelectorAll('.quiz button');
+        const passed = q.why.every((why,j)=>{
+            choices[j].click();
+            return card.dataset.result===(j===q.answer?'yes':'no') &&
+                   card.querySelector('.explanation').textContent.endsWith(why);
+        });
+        choices[q.answer].click();
+        return passed;
+    })""")
+    page.reload()
+    assert page.inner_text('.pic-score')=='已答对 12 / 12'
+    page.click('#pic-08 .pic-tools a[href="#pictures"]')
+    page.locator('.pic-index button').click()
+    assert page.inner_text('.pic-score')=='已答对 0 / 12'
+    assert page.inner_text('#count')=='1 / 56'
+    page.locator('.pic-index a[href="#pictures:pic-03"]').click()
+    page.locator('#pic-03 .quiz button').first.click()
+    assert '货源' in page.inner_text('#pic-03 .explanation')
+    page.locator('#pic-03 .quiz').screenshot(path=shots/'picture-quiz.png')
     page.click('nav [href="#trace"]')
     page.locator('#pages').fill('4')
     assert '57.02%' in page.inner_text('#chart')
@@ -99,6 +131,11 @@ with sync_playwright() as pw:
     for slug in page.locator('article').evaluate_all('(els)=>els.map(el=>el.id)'):
         page.evaluate('(id)=>location.hash=id',slug)
         page.wait_for_function('(id)=>!document.getElementById(id).hidden',arg=slug)
+        if slug == 'pictures':
+            page.screenshot(path=shots/'picture-mobile.png')
+            page.locator('.pic-index a[href="#pictures:pic-12"]').click()
+            page.locator('#pic-12 .quiz button').nth(1).click()
+            assert '答对了' in page.inner_text('#pic-12 .explanation')
         w=page.evaluate('document.documentElement.scrollWidth')
         assert w<=390, (slug,w)
     print('errors',errs)

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">空着 96 GiB，为什么还排队？</title><desc id="d">每卡 40 GiB。训练要同一台机器上的两张卡，每张至少空 32 GiB。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 06   ·   显存碎片</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 3 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">空着 96 GiB，为什么还排队？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">每卡 40 GiB。训练要同一台机器上的两张卡，每张至少空 32 GiB。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="67" y="238" width="258" height="54" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="196.0" y="275.5" font-size="30" fill="#0c514d" font-weight="700" text-anchor="middle">空闲量 · GiB</text>
+<rect x="364" y="244" width="50" height="43" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="430" y="278" font-size="31" fill="#a9491b" font-weight="500" text-anchor="start">小任务已占用</text>
+<text x="1006" y="278" font-size="29" fill="#4e6468" font-weight="500" text-anchor="end">每个小任务用 16 GiB</text>
+<text x="69" y="351" font-size="37" fill="#13343d" font-weight="700" text-anchor="start">分散放</text>
+<rect x="280" y="309" width="241" height="54" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="400.5" y="346.85" font-size="31" fill="#a9491b" font-weight="700" text-anchor="middle">放不下</text>
+<text x="69" y="422" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">A0</text>
+<rect x="137" y="384" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="137" y="384" width="152.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="403.0" y="422" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">24</text>
+<text x="69" y="495" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">A1</text>
+<rect x="137" y="457" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="137" y="457" width="152.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="403.0" y="495" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">24</text>
+<text x="69" y="568" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">B0</text>
+<rect x="137" y="530" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="137" y="530" width="152.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="403.0" y="568" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">24</text>
+<text x="69" y="641" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">B1</text>
+<rect x="137" y="603" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="137" y="603" width="152.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="403.0" y="641" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">24</text>
+<path d="M69 520h450" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 8"/>
+<text x="552" y="351" font-size="37" fill="#13343d" font-weight="700" text-anchor="start">集中放</text>
+<rect x="763" y="309" width="241" height="54" rx="16" fill="#0c514d" stroke="none" stroke-width="2"/>
+<text x="883.5" y="346.85" font-size="31" fill="#ffffff" font-weight="700" text-anchor="middle">可以开工</text>
+<text x="552" y="422" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">A0</text>
+<rect x="620" y="384" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="620" y="384" width="304.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="962.0" y="422" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">8</text>
+<text x="552" y="495" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">A1</text>
+<rect x="620" y="457" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="620" y="457" width="304.0" height="52" rx="6" fill="url(#hatch)" stroke="none" stroke-width="2"/>
+<text x="962.0" y="495" font-size="33" fill="#0c514d" font-weight="700" text-anchor="middle">8</text>
+<text x="552" y="568" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">B0</text>
+<rect x="620" y="530" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="620" y="530" width="380" height="52" rx="8" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="810.0" y="568" font-size="33" fill="#ffffff" font-weight="700" text-anchor="middle">40</text>
+<text x="552" y="641" font-size="32" fill="#4e6468" font-weight="700" text-anchor="start">B1</text>
+<rect x="620" y="603" width="380" height="52" rx="8" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="620" y="603" width="380" height="52" rx="8" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="810.0" y="641" font-size="33" fill="#ffffff" font-weight="700" text-anchor="middle">40</text>
+<path d="M552 520h450" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 8"/>
+<path d="M540 317V670" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">先看每张卡够不够，再看够用的卡能否配成一组。</text>
+</g></svg>

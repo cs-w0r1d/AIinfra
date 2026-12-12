@@ -118,3 +118,77 @@ by('draftA').oninput=showDistribution;
 by('sameDraft').onclick=()=>{by('draftA').value=50;showDistribution()};
 by('omitC').onclick=()=>{by('draftA').value=70;showDistribution()};
 showDistribution();
+
+function initPictures(){
+ const cards=all('#pictures .pic');
+ const index=document.createElement('div');
+ index.className='pic-index';
+ cards[0].before(index);
+ function add(parent,tag,text,cls=''){
+  const item=document.createElement(tag);
+  item.textContent=text;
+  if(cls)item.className=cls;
+  parent.append(item);
+  return item;
+ }
+ const score=add(index,'strong','','pic-score');
+ const links=add(index,'div','','pic-links');
+ const reset=add(index,'button','重新答题');
+ const actions=[];
+ const count=()=>{
+  const correct=cards.filter(section=>section.dataset.result==='yes').length;
+  score.textContent='已答对 '+correct+' / '+cards.length;
+ };
+ cards.forEach((card,i)=>{
+  const row=records.quizzes[i], key='aiinfra-pic-4-'+row.id;
+  const link=add(links,'a',card.querySelector('h2').textContent);
+  link.href='#pictures:'+card.id;
+  const img=card.querySelector('img');
+  const tools=add(card,'div','','pic-tools');
+  card.querySelector('figure').after(tools);
+  const file=img.src.startsWith('data:image/png')?'png':'svg';
+  const save=add(tools,'a','保存原图 · '+file.toUpperCase());
+  save.href=img.src;
+  save.download='AIinfra-'+card.id+'.'+file;
+  add(tools,'a','返回图解目录 ↑').href='#pictures';
+
+  const quiz=add(card,'div','','quiz');
+  const question=add(quiz,'p','看图自测　'+row.question);
+  question.id='q-'+card.id;
+  quiz.setAttribute('role','group');
+  quiz.setAttribute('aria-labelledby',question.id);
+  const choices=row.options.map((opt,j)=>'ABC'[j]+'　'+opt);
+  const buttons=choices.map(text=>add(quiz,'button',text));
+  const note=add(quiz,'div','','explanation');
+  note.setAttribute('role','status');
+  function mark(j){
+   const selected=Number.isInteger(j)&&j>=0&&j<buttons.length;
+   const correct=j===row.answer;
+   card.dataset.result=selected?(correct?'yes':'no'):'';
+   link.dataset.result=card.dataset.result;
+   buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(j===k)));
+   note.textContent=selected?((correct?'答对了。':'再想一想。')+row.why[j]):'';
+  }
+  buttons.forEach((btn,j)=>btn.onclick=()=>{
+   mark(j);
+   count();
+   try{localStorage.setItem(key,String(j))}catch{}
+  });
+  actions.push(()=>{
+   mark(null);
+   try{localStorage.removeItem(key)}catch{}
+  });
+  let value=null;
+  try{value=localStorage.getItem(key)}catch{}
+  mark(value===null?null:Number(value));
+
+  const printed=add(card,'div','','print-quiz');
+  add(printed,'p',question.textContent);
+  add(printed,'p',choices.join('　　 '));
+  add(printed,'p','答案 '+ 'ABC'[row.answer]+'　'+row.why[row.answer]);
+ });
+ count();
+ reset.onclick=()=>{actions.forEach(clear=>clear());count()};
+ if(location.hash.startsWith('#pictures:')) window.addEventListener('load',route,{once:true});
+}
+initPictures();

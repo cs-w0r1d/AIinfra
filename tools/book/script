@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), by=id=>document.getElementById(id);
 const lesson=all('article'),links=all('nav a'),days=all('[data-day]');
-$('#README figure').insertAdjacentHTML('afterend','<div id="hero"><div><b>8 周 · 从算子到上线</b>12 节论文课　·　8 项工程实验　·　48 张复习卡<a style="display:table" id="go" href="#plan">开始第 1 天 →</a></div><svg viewBox="0 0 220 113" aria-hidden="true"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#81b2ae" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g fill="#113e42" stroke="#88dbbe" stroke-width="1.6"><path d="M28 72 110 37 192 72 110 107Z"/><path d="M28 56 110 21 192 56 110 91Z"/><path d="M28 40 110 5 192 40 110 75Z" fill="#215d57" stroke="#cefa97"/><path d="m48.5 31.25 82 35m-61.5-43.75 82 35m-61.5-43.75 82 35m0-17.5-82 35m61.5-43.75-82 35m61.5-43.75-82 35" stroke="#cefa97" opacity=".65"/><path fill="#cefa97" d="M69 40 89.5 31.25 110 40 89.5 48.75Z"/></g></svg></div>');
+$('#README figure').insertAdjacentHTML('afterend','<div id="hero"><div><b>8 周 · 从算子到上线</b>12 张入门图解　·　12 节论文课　·　8 项工程实验<a style="display:table" id="go" href="#plan">开始第 1 天 →</a></div><svg viewBox="0 0 220 113" aria-hidden="true"><defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#81b2ae" opacity=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/><g fill="#113e42" stroke="#88dbbe" stroke-width="1.6"><path d="M28 72 110 37 192 72 110 107Z"/><path d="M28 56 110 21 192 56 110 91Z"/><path d="M28 40 110 5 192 40 110 75Z" fill="#215d57" stroke="#cefa97"/><path d="m48.5 31.25 82 35m-61.5-43.75 82 35m-61.5-43.75 82 35m0-17.5-82 35m61.5-43.75-82 35m61.5-43.75-82 35" stroke="#cefa97" opacity=".65"/><path fill="#cefa97" d="M69 40 89.5 31.25 110 40 89.5 48.75Z"/></g></svg></div>');
 function menu(open){document.body.classList.toggle('open',open)}
 $('#menu').onclick=()=>menu(true);$('#shade').onclick=$('#close').onclick=()=>menu(false);
 $('#print').onclick=()=>window.print();
@@ -9,6 +9,7 @@ function route(){
  lesson.forEach(el=>el.hidden=el!==a);links.forEach(l=>l.classList.toggle('on',l.hash==='#'+a.id));
  let curr=$('nav a.on');$('#loc').textContent=curr.textContent;document.title=curr.textContent+' · AI Infra';
  menu(false);window.scrollTo(0,0);all('.line.sel').forEach(el=>el.classList.remove('sel'));
+ if(id==='pictures' && /^pic-[0-9]{2}$/.test(lines)) by(lines)?.scrollIntoView();
  if(lines && /^L[0-9]+(-L[0-9]+)?$/.test(lines) && a.querySelector('pre code')){
    let [lo,hi]=lines.match(/\d+/g).map(Number),code=a.querySelector('pre code');
    if(!code.querySelector('.line')){
@@ -46,7 +47,7 @@ all('.copy').forEach(btn=>btn.onclick=async()=>{let code=btn.parentNode.nextElem
  try{await navigator.clipboard.writeText(value);btn.textContent='已复制'}catch{let range=new Range();range.selectNodeContents(code);let s=getSelection();s.removeAllRanges();s.addRange(range);btn.textContent='已选中，请复制'}
  setTimeout(()=>btn.textContent='复制',1600)
 });
-all('figure').forEach(fig=>{fig.tabIndex=0;fig.onclick=()=>{$('dialog img').src=fig.querySelector('img').src;$('dialog img').width=Math.round(Math.max(600,fig.querySelector('img').width*1.6));$('dialog').showModal()};fig.onkeydown=e=>{if(e.key==='Enter')fig.click()}});
+all('figure').forEach(fig=>{fig.tabIndex=0;fig.onclick=()=>{$('dialog img').alt=fig.querySelector('img').alt;$('dialog img').src=fig.querySelector('img').src;$('dialog img').width=Math.round(Math.max(600,fig.querySelector('img').width*1.6));$('dialog').showModal()};fig.onkeydown=e=>{if(e.key==='Enter')fig.click()}});
 $('dialog button').onclick=()=>$('dialog').close();
 function memory(){
  let b=+by('batch').value,t=+by('length').value,h=+by('heads').value;

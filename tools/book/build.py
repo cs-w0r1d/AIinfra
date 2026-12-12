@@ -1,4 +1,5 @@
 from pathlib import Path
+from urllib.parse import unquote
 import ast, html, re, base64, json, os, shutil
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
@@ -15,6 +16,11 @@ extras = {p.as_posix().replace('/', '_').replace('.', '_'):p
 ids={p:key for key,p in extras.items()}
 widgets=BeautifulSoup((tmp/'widgets.html').read_text(),'html.parser')
 records={name:json.loads(Path(f'results/{name}.json').read_text()) for name in ['gateway','parity']}
+records['quizzes']=json.loads((tmp/'pictures.json').read_text())
+picture_slugs = {
+    title.lower().replace(' ', '-'): 'pic-' + title[:2]
+    for title in re.findall(r'^## (.+)$', Path('docs/pictures.md').read_text(), re.M)
+}
 # Data-only extraction keeps the build independent of modules installed in the lab environment.
 counter_node = next(n for n in ast.parse(Path('labs/paper08.py').read_text()).body
                     if isinstance(n, ast.Assign) and n.targets[0].id == 'SNAPSHOT')
@@ -26,7 +32,7 @@ def asset(path):
 
 md=MarkdownIt('commonmark',{'html':False}).enable('table').enable('strikethrough')
 groups=[
-('学习路线',[('README','课程导览'),('plan','56 天日历'),('00','预备课 · Transformer')]),
+('学习路线',[('README','课程导览'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('00','预备课 · Transformer')]),
 ('八周主课',list(zip([f'{i:02}' for i in range(1,9)],['GPU 与注意力','分布式训练','GPU 虚拟化与调度','推理引擎','压缩与低精度','训推一致性','ML 系统与发布','结课 · 容量决策']))),
 ('论文与实验',[('research','论文路线与评审分数')]+[(f'paper{i:02}',f'{i:02} '+s) for i,s in enumerate(['FA4 的周期预算', '专家并行与热点', '异构 GPU 公平排班', '投机解码与拒绝修正', '低精度与异常通道', 'DAPO 的采样成本', '训练错例与分组风险', '远端 KV 的盈亏平衡点', '长上下文与按头压缩', 'Engram 条件记忆', 'DuQuant 真机记录审计', 'QLoRA 与低秩适配'],1)]+[('viva','24 道闭卷迁移题')]),
 ('进阶工程实验',[('reproduce','实验复跑指南'),('attention','01 分块与算子计时'),('restart','02 断点恢复验证'),('cluster','03 多卡作业与预约'),('routing','04 多副本前缀路由'),('ptq','05 量化与逐样本审计'),('parity','06 Transformer 对账'),('canary','07 延迟标签与回滚'),('gateway','08 HTTP 准入控制'),('challenge','编程挑战与自动评分'),('defense','作品答辩任务书')]),
@@ -71,10 +77,22 @@ with sync_playwright() as pw:
             path=Path('README.md' if k=='README' else f'docs/{k}.md')
             txt=path.read_text()
             if k=='README':
-                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 论文实验'):]
+                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 看图入门'):]
             soup=BeautifulSoup(md.render(txt),'html.parser')
             if k=='README':
-                soup.select('img')[1].parent.decompose()
+                for img in soup.select('img')[1:]:
+                    img.parent.decompose()
+            if k=='pictures':
+                headings = soup.select('h2')
+                assert len(headings) == len(records['quizzes']) == len(picture_slugs) == 12
+                for n, (h, quiz) in enumerate(zip(headings, records['quizzes']), 1):
+                    assert h.get_text().startswith(f'{n:02} ')
+                    card = soup.new_tag('section', attrs={'class':'pic', 'id':f'pic-{n:02}'})
+                    h.insert_before(card)
+                    card.append(h.extract())
+                    while (node := card.find_next_sibling()) and node.name != 'h2':
+                        card.append(node.extract())
+                    assert Path(card.img['src']).stem == 'learn-' + quiz['id']
             for img in soup.select('img'):
                 src=path.parent/img['src']
                 img['src']=asset(src)
@@ -99,7 +117,10 @@ with sync_playwright() as pw:
                     src=(path.parent/name).resolve().relative_to(Path.cwd())
                     slug=ids.get(src,src.stem)
                     assert slug in toc
-                    a['href']='#'+slug+(':'+dest.split('#')[1] if '#' in dest else '')
+                    fragment = dest.partition('#')[2]
+                    if slug == 'pictures' and fragment:
+                        fragment = picture_slugs[unquote(fragment)]
+                    a['href']='#'+slug+(':'+fragment if fragment else '')
             for pre in soup.select('pre'):
                 lang=pre.code.get('class',[''])[0].removeprefix('language-')
                 code=pre.get_text()
@@ -142,7 +163,7 @@ with sync_playwright() as pw:
             if k=='README':soup.h1.string='AI Infra 求职实战课'
             if k=='trace':soup.h1.insert_after(BeautifulSoup((tmp/'trace').read_text(),'html.parser'))
         seq=list(toc)
-        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 3 版'
+        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 4 版'
         prev=f'<a href="#{seq[i-1]}">← {toc[seq[i-1]]}</a>' if i else '<span></span>'
         nxt=f'<a href="#{seq[i+1]}">{toc[seq[i+1]]} →</a>' if i<len(toc)-1 else '<a href="#README">回到导览 ↑</a>'
         extra=f'<a class="lablink" href="#labs_w{k}_py">查看配套实验 w{k}.py ↗</a>' if k.isdigit() and int(k) else ''

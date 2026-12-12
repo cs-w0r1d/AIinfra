@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">模型没变，为什么选词概率变了？</title><desc id="d">只在词 0 和词 1 中选一个。先把分数除以温度，再换成概率。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 10   ·   采样温度</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 6 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">模型没变，为什么选词概率变了？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">只在词 0 和词 1 中选一个。先把分数除以温度，再换成概率。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="240" y="236" width="600" height="66" rx="16" fill="#0c514d" stroke="none" stroke-width="2"/>
+<text x="540.0" y="280.9" font-size="34" fill="#ffffff" font-weight="700" text-anchor="middle">同一组分数     0    和    ln 4</text>
+<path d="M540 303V330H305V353 M540 330H775V353" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="305" y="390" font-size="37" fill="#13343d" font-weight="700" text-anchor="middle">温度 1</text>
+<text x="305" y="437" font-size="30" fill="#4e6468" font-weight="600" text-anchor="middle">取指数后    1  比  4</text>
+<circle cx="173" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="173" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="239" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="239" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="305" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="305" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="371" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="371" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="437" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="437" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="173" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="173" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="239" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="239" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="305" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="305" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="371" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="371" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="437" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="437" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="173" cy="587" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="173" y="597" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="239" cy="587" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="239" y="597" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="305" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="305" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="371" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="371" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="437" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="437" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<text x="305" y="665" font-size="34" fill="#007568" font-weight="700" text-anchor="middle">选 1 的概率   12/15</text>
+<text x="775" y="390" font-size="37" fill="#13343d" font-weight="700" text-anchor="middle">温度 2</text>
+<text x="775" y="437" font-size="30" fill="#4e6468" font-weight="600" text-anchor="middle">取指数后    1  比  2</text>
+<circle cx="643" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="643" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="709" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="709" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="775" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="775" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="841" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="841" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="907" cy="485" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="907" y="495" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="643" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="643" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="709" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="709" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="775" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="775" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="841" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="841" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="907" cy="536" r="23" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="907" y="546" font-size="26" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="643" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="643" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="709" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="709" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="775" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="775" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="841" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="841" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<circle cx="907" cy="587" r="23" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="907" y="597" font-size="26" fill="#a9491b" font-weight="700" text-anchor="middle">0</text>
+<text x="775" y="665" font-size="34" fill="#007568" font-weight="700" text-anchor="middle">选 1 的概率   10/15</text>
+<path d="M540 363V663" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">温度升高，两个词的概率更接近，排名仍相同。</text>
+</g></svg>

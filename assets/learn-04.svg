@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="t d">
+<title id="t">前 10 个 token 相同，为什么只省 8 格？</title><desc id="d">每个小格放 1 个 token，4 格组成一页。这里仅复用完整的公共页。</desc>
+<defs>
+<pattern id="hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+<rect width="13" height="13" fill="#ffeddd"/><path d="M3 0V13" stroke="#f8b680" stroke-width="4"/></pattern>
+</defs>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" fill="#13343d" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="840" rx="0" fill="#fffbf1" stroke="none" stroke-width="2"/>
+<rect x="42" y="32" width="12" height="27" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="68" y="55" font-size="28" fill="#007568" font-weight="700" text-anchor="start">AI INFRA   /   图解 08   ·   KV 分页</text>
+<text x="1038" y="55" font-size="28" fill="#4e6468" font-weight="600" text-anchor="end">第 4 周</text>
+<text x="40" y="126" font-size="55" fill="#13343d" font-weight="800" text-anchor="start">前 10 个 token 相同，为什么只省 8 格？</text>
+<text x="43" y="180" font-size="31" fill="#4e6468" font-weight="500" text-anchor="start">每个小格放 1 个 token，4 格组成一页。这里仅复用完整的公共页。</text>
+<rect x="35" y="210" width="1010" height="494" rx="24" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<text x="66" y="366" font-size="32" fill="#13343d" font-weight="700" text-anchor="start">请求 A</text>
+<rect x="200" y="313" width="190" height="103" rx="14" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="213" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="231" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">1</text>
+<rect x="255" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="273" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
+<rect x="297" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="315" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">3</text>
+<rect x="339" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="357" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">4</text>
+<text x="295" y="401" font-size="30" fill="#0c514d" font-weight="600" text-anchor="middle">页 0</text>
+<rect x="405" y="313" width="190" height="103" rx="14" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="418" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="436" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">5</text>
+<rect x="460" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="478" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">6</text>
+<rect x="502" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="520" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">7</text>
+<rect x="544" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="562" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">8</text>
+<text x="500" y="401" font-size="30" fill="#0c514d" font-weight="600" text-anchor="middle">页 1</text>
+<rect x="610" y="313" width="190" height="103" rx="14" fill="#ffead6" stroke="none" stroke-width="2"/>
+<rect x="623" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="641" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">9</text>
+<rect x="665" y="325" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="683" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">10</text>
+<rect x="707" y="325" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="725" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="749" y="325" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="767" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<text x="705" y="401" font-size="30" fill="#a9491b" font-weight="600" text-anchor="middle">页 2</text>
+<rect x="815" y="313" width="190" height="103" rx="14" fill="#ffead6" stroke="none" stroke-width="2"/>
+<rect x="828" y="325" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="846" y="353" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">A</text>
+<rect x="870" y="325" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="912" y="325" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="954" y="325" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="910" y="401" font-size="30" fill="#a9491b" font-weight="600" text-anchor="middle">页 3</text>
+<text x="66" y="503" font-size="32" fill="#13343d" font-weight="700" text-anchor="start">请求 B</text>
+<rect x="200" y="450" width="190" height="103" rx="14" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="213" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="231" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">1</text>
+<rect x="255" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="273" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
+<rect x="297" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="315" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">3</text>
+<rect x="339" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="357" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">4</text>
+<text x="295" y="538" font-size="30" fill="#0c514d" font-weight="600" text-anchor="middle">页 0</text>
+<rect x="405" y="450" width="190" height="103" rx="14" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<rect x="418" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="436" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">5</text>
+<rect x="460" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="478" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">6</text>
+<rect x="502" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="520" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">7</text>
+<rect x="544" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="562" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">8</text>
+<text x="500" y="538" font-size="30" fill="#0c514d" font-weight="600" text-anchor="middle">页 1</text>
+<rect x="610" y="450" width="190" height="103" rx="14" fill="#ffead6" stroke="none" stroke-width="2"/>
+<rect x="623" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="641" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">9</text>
+<rect x="665" y="462" width="36" height="38" rx="6" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="683" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">10</text>
+<rect x="707" y="462" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="725" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">B</text>
+<rect x="749" y="462" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="767" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">B</text>
+<text x="705" y="538" font-size="30" fill="#a9491b" font-weight="600" text-anchor="middle">页 4</text>
+<rect x="815" y="450" width="190" height="103" rx="14" fill="#ffead6" stroke="none" stroke-width="2"/>
+<rect x="828" y="462" width="36" height="38" rx="6" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="846" y="490" font-size="23" fill="#ffffff" font-weight="600" text-anchor="middle">B</text>
+<rect x="870" y="462" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="912" y="462" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<rect x="954" y="462" width="36" height="38" rx="6" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="910" y="538" font-size="30" fill="#a9491b" font-weight="600" text-anchor="middle">页 5</text>
+<text x="398" y="272" font-size="32" fill="#007568" font-weight="600" text-anchor="middle">整页都相同</text>
+<text x="808" y="272" font-size="31" fill="#a9491b" font-weight="600" text-anchor="middle">从第 11 格开始不同</text>
+<path d="M203 301v-10h390v10 M614 301v-10h389v10" fill="none" stroke="#d2dfdc" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M284 413v38M306 413v38" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M489 413v38M511 413v38" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="68" y="595" width="936" height="77" rx="16" fill="#0c514d" stroke="none" stroke-width="2"/>
+<text x="536.0" y="645.75" font-size="35" fill="#ffffff" font-weight="700" text-anchor="middle">各要 4 页，共用 2 页，实际分配 6 页。</text>
+<rect x="35" y="730" width="1010" height="80" rx="20" fill="#0c514d" stroke="none" stroke-width="2"/>
+<circle cx="86" cy="770" r="23" fill="#ffca78" stroke="none" stroke-width="2"/>
+<path d="M76 770l7 7 14-16" fill="none" stroke="#0c514d" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="129" y="782" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">第 9、10 格虽相同，但同页的后两格已经分叉。</text>
+</g></svg>
