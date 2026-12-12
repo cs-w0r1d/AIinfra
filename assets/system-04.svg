@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="ti de">
+<title id="ti">两个页表怎样指向同一份 KV？</title><desc id="de">每页 4 个位置。两个请求的前 10 个 token 相同，只共享完整的前两页。</desc>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="640" rx="0" fill="#f7faf7" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="10" height="40" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="65" y="69" font-size="40" fill="#13343d" font-weight="700" text-anchor="start">两个页表怎样指向同一份 KV？</text>
+<text x="1158" y="64" font-size="23" fill="#007568" font-weight="700" text-anchor="end">AI INFRA    /    04</text>
+<text x="40" y="121" font-size="27" fill="#4e6468" font-weight="500" text-anchor="start">每页 4 个位置。两个请求的前 10 个 token 相同，只共享完整的前两页。</text>
+<rect x="35" y="149" width="1130" height="404" rx="18" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<text x="70" y="198" font-size="26" fill="#13343d" font-weight="700" text-anchor="start">请求 A   /   逻辑页</text>
+<rect x="70" y="219" width="96" height="55" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="118.0" y="255.25" font-size="25" fill="#0c514d" font-weight="700" text-anchor="middle">页 0</text>
+<path d="M118 275C118 344 161 337 161 411" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="182" y="219" width="96" height="55" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="230.0" y="255.25" font-size="25" fill="#0c514d" font-weight="700" text-anchor="middle">页 1</text>
+<path d="M230 275C230 344 335 337 335 411" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="294" y="219" width="96" height="55" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="342.0" y="255.25" font-size="25" fill="#a9491b" font-weight="700" text-anchor="middle">页 2</text>
+<path d="M342 275C342 344 509 337 509 411" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="406" y="219" width="96" height="55" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="454.0" y="255.25" font-size="25" fill="#a9491b" font-weight="700" text-anchor="middle">页 3</text>
+<path d="M454 275C454 344 683 337 683 411" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="664" y="198" font-size="26" fill="#13343d" font-weight="700" text-anchor="start">请求 B   /   逻辑页</text>
+<rect x="664" y="219" width="96" height="55" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="712.0" y="255.25" font-size="25" fill="#0c514d" font-weight="700" text-anchor="middle">页 0</text>
+<path d="M712 275C712 344 161 337 161 411" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="776" y="219" width="96" height="55" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="824.0" y="255.25" font-size="25" fill="#0c514d" font-weight="700" text-anchor="middle">页 1</text>
+<path d="M824 275C824 344 335 337 335 411" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="888" y="219" width="96" height="55" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="936.0" y="255.25" font-size="25" fill="#a9491b" font-weight="700" text-anchor="middle">页 2</text>
+<path d="M936 275C936 344 857 337 857 411" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="1000" y="219" width="96" height="55" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="1048.0" y="255.25" font-size="25" fill="#a9491b" font-weight="700" text-anchor="middle">页 3</text>
+<path d="M1048 275C1048 344 1031 337 1031 411" fill="none" stroke="#a9491b" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="86" y="411" width="150" height="55" rx="16" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="161.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 0</text>
+<text x="161" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 2</text>
+<rect x="260" y="411" width="150" height="55" rx="16" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="335.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 1</text>
+<text x="335" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 2</text>
+<rect x="434" y="411" width="150" height="55" rx="16" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="509.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 2</text>
+<text x="509" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 1</text>
+<rect x="608" y="411" width="150" height="55" rx="16" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="683.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 3</text>
+<text x="683" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 1</text>
+<rect x="782" y="411" width="150" height="55" rx="16" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="857.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 4</text>
+<text x="857" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 1</text>
+<rect x="956" y="411" width="150" height="55" rx="16" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="1031.0" y="447.25" font-size="25" fill="#ffffff" font-weight="700" text-anchor="middle">物理 5</text>
+<text x="1031" y="512" font-size="26" fill="#4e6468" font-weight="600" text-anchor="middle">引用 × 1</text>
+<text x="42" y="609" font-size="29" fill="#0c514d" font-weight="700" text-anchor="start">A 退出后，页 0、1 仍被 B 引用。此时能归还的是物理页 2、3。</text>
+</g></svg>

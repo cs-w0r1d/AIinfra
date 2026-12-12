@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="ti de">
+<title id="ti">同一次补偿，换一批输入为什么会变差？</title><desc id="de">固定第一项误差 −0.49，改变第二项误差 t。两列输入均值为 0、均方为 1，不加阻尼。</desc>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="640" rx="0" fill="#f7faf7" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="10" height="40" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="65" y="69" font-size="40" fill="#13343d" font-weight="700" text-anchor="start">同一次补偿，换一批输入为什么会变差？</text>
+<text x="1158" y="64" font-size="23" fill="#007568" font-weight="700" text-anchor="end">AI INFRA    /    05</text>
+<text x="40" y="121" font-size="27" fill="#4e6468" font-weight="500" text-anchor="start">固定第一项误差 −0.49，改变第二项误差 t。两列输入均值为 0、均方为 1，不加阻尼。</text>
+<rect x="35" y="149" width="1130" height="404" rx="18" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<path d="M134 477.0h625" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="116" y="485.0" font-size="22" fill="#4e6468" font-weight="500" text-anchor="end">0</text>
+<path d="M134 410.25h625" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="116" y="418.25" font-size="22" fill="#4e6468" font-weight="500" text-anchor="end">0.25</text>
+<path d="M134 343.5h625" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="116" y="351.5" font-size="22" fill="#4e6468" font-weight="500" text-anchor="end">0.5</text>
+<path d="M134 276.75h625" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="116" y="284.75" font-size="22" fill="#4e6468" font-weight="500" text-anchor="end">0.75</text>
+<path d="M134 210.0h625" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="116" y="218.0" font-size="22" fill="#4e6468" font-weight="500" text-anchor="end">1</text>
+<path d="M134 210V477h625" fill="none" stroke="#13343d" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="134" y="189" font-size="24" fill="#13343d" font-weight="500" text-anchor="start">输出均方误差</text>
+<text x="196.5" y="514" font-size="23" fill="#4e6468" font-weight="600" text-anchor="middle">-0.4</text>
+<text x="321.5" y="514" font-size="23" fill="#4e6468" font-weight="600" text-anchor="middle">-0.2</text>
+<text x="446.5" y="514" font-size="23" fill="#4e6468" font-weight="600" text-anchor="middle">0.0</text>
+<text x="571.5" y="514" font-size="23" fill="#4e6468" font-weight="600" text-anchor="middle">0.2</text>
+<text x="696.5" y="514" font-size="23" fill="#4e6468" font-weight="600" text-anchor="middle">0.4</text>
+<text x="751" y="514" font-size="26" fill="#13343d" font-weight="500" text-anchor="start">t</text>
+<path d="M134.00 241.48 L140.25 246.22 L146.50 250.90 L152.75 255.53 L159.00 260.11 L165.25 264.63 L171.50 269.10 L177.75 273.51 L184.00 277.88 L190.25 282.19 L196.50 286.44 L202.75 290.64 L209.00 294.79 L215.25 298.89 L221.50 302.93 L227.75 306.92 L234.00 310.86 L240.25 314.74 L246.50 318.57 L252.75 322.34 L259.00 326.06 L265.25 329.73 L271.50 333.35 L277.75 336.91 L284.00 340.42 L290.25 343.87 L296.50 347.28 L302.75 350.62 L309.00 353.92 L315.25 357.16 L321.50 360.35 L327.75 363.48 L334.00 366.56 L340.25 369.59 L346.50 372.57 L352.75 375.49 L359.00 378.35 L365.25 381.17 L371.50 383.93 L377.75 386.64 L384.00 389.29 L390.25 391.89 L396.50 394.44 L402.75 396.93 L409.00 399.37 L415.25 401.76 L421.50 404.09 L427.75 406.37 L434.00 408.60 L440.25 410.77 L446.50 412.89 L452.75 414.96 L459.00 416.97 L465.25 418.93 L471.50 420.84 L477.75 422.69 L484.00 424.49 L490.25 426.24 L496.50 427.93 L502.75 429.57 L509.00 431.16 L515.25 432.69 L521.50 434.17 L527.75 435.59 L534.00 436.97 L540.25 438.28 L546.50 439.55 L552.75 440.76 L559.00 441.92 L565.25 443.03 L571.50 444.08 L577.75 445.08 L584.00 446.02 L590.25 446.91 L596.50 447.75 L602.75 448.54 L609.00 449.27 L615.25 449.95 L621.50 450.57 L627.75 451.14 L634.00 451.66 L640.25 452.13 L646.50 452.54 L652.75 452.90 L659.00 453.20 L665.25 453.45 L671.50 453.65 L677.75 453.79 L684.00 453.88 L690.25 453.92 L696.50 453.90 L702.75 453.84 L709.00 453.71 L715.25 453.54 L721.50 453.31 L727.75 453.02 L734.00 452.69 L740.25 452.30 L746.50 451.85 L752.75 451.36 L759.00 450.81" fill="none" stroke="#007568" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="691.5" cy="453.921588" r="9" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="800" y="250" font-size="27" fill="#007568" font-weight="700" text-anchor="start">相关系数  +0.8</text>
+<text x="800" y="299" font-size="25" fill="#13343d" font-weight="500" text-anchor="start">最优 t = +0.392</text>
+<path d="M134.00 450.81 L140.25 451.36 L146.50 451.85 L152.75 452.30 L159.00 452.69 L165.25 453.02 L171.50 453.31 L177.75 453.54 L184.00 453.71 L190.25 453.84 L196.50 453.90 L202.75 453.92 L209.00 453.88 L215.25 453.79 L221.50 453.65 L227.75 453.45 L234.00 453.20 L240.25 452.90 L246.50 452.54 L252.75 452.13 L259.00 451.66 L265.25 451.14 L271.50 450.57 L277.75 449.95 L284.00 449.27 L290.25 448.54 L296.50 447.75 L302.75 446.91 L309.00 446.02 L315.25 445.08 L321.50 444.08 L327.75 443.03 L334.00 441.92 L340.25 440.76 L346.50 439.55 L352.75 438.28 L359.00 436.97 L365.25 435.59 L371.50 434.17 L377.75 432.69 L384.00 431.16 L390.25 429.57 L396.50 427.93 L402.75 426.24 L409.00 424.49 L415.25 422.69 L421.50 420.84 L427.75 418.93 L434.00 416.97 L440.25 414.96 L446.50 412.89 L452.75 410.77 L459.00 408.60 L465.25 406.37 L471.50 404.09 L477.75 401.76 L484.00 399.37 L490.25 396.93 L496.50 394.44 L502.75 391.89 L509.00 389.29 L515.25 386.64 L521.50 383.93 L527.75 381.17 L534.00 378.35 L540.25 375.49 L546.50 372.57 L552.75 369.59 L559.00 366.56 L565.25 363.48 L571.50 360.35 L577.75 357.16 L584.00 353.92 L590.25 350.62 L596.50 347.28 L602.75 343.87 L609.00 340.42 L615.25 336.91 L621.50 333.35 L627.75 329.73 L634.00 326.06 L640.25 322.34 L646.50 318.57 L652.75 314.74 L659.00 310.86 L665.25 306.92 L671.50 302.93 L677.75 298.89 L684.00 294.79 L690.25 290.64 L696.50 286.44 L702.75 282.19 L709.00 277.88 L715.25 273.51 L721.50 269.10 L727.75 264.63 L734.00 260.11 L740.25 255.53 L746.50 250.90 L752.75 246.22 L759.00 241.48" fill="none" stroke="#a9491b" stroke-width="5" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="201.5" cy="453.921588" r="9" fill="#a9491b" stroke="none" stroke-width="2"/>
+<text x="800" y="377" font-size="27" fill="#a9491b" font-weight="700" text-anchor="start">相关系数  -0.8</text>
+<text x="800" y="426" font-size="25" fill="#13343d" font-weight="500" text-anchor="start">最优 t = -0.392</text>
+<text x="42" y="609" font-size="29" fill="#0c514d" font-weight="700" text-anchor="start">误差项会相互抵消，也会叠加。校准时向右移，负相关的测试集可能更差。</text>
+</g></svg>

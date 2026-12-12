@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="ti de">
+<title id="ti">Roofline 的转折点怎样读？</title><desc id="de">横轴是每搬一个字节能做的浮点操作，纵轴是吞吐上界。带宽 2 TB/s，峰值 300 TFLOP/s。</desc>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="640" rx="0" fill="#f7faf7" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="10" height="40" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="65" y="69" font-size="40" fill="#13343d" font-weight="700" text-anchor="start">Roofline 的转折点怎样读？</text>
+<text x="1158" y="64" font-size="23" fill="#007568" font-weight="700" text-anchor="end">AI INFRA    /    01b</text>
+<text x="40" y="121" font-size="27" fill="#4e6468" font-weight="500" text-anchor="start">横轴是每搬一个字节能做的浮点操作，纵轴是吞吐上界。带宽 2 TB/s，峰值 300 TFLOP/s。</text>
+<rect x="35" y="149" width="1130" height="404" rx="18" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<path d="M145 471.0H1100" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="124" y="480.0" font-size="24" fill="#4e6468" font-weight="500" text-anchor="end">0</text>
+<path d="M145 385.0H1100" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="124" y="394.0" font-size="24" fill="#4e6468" font-weight="500" text-anchor="end">100</text>
+<path d="M145 299.0H1100" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="124" y="308.0" font-size="24" fill="#4e6468" font-weight="500" text-anchor="end">200</text>
+<path d="M145 213.0H1100" fill="none" stroke="#d2dfdc" stroke-width="2" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="124" y="222.0" font-size="24" fill="#4e6468" font-weight="500" text-anchor="end">300</text>
+<text x="145.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">0</text>
+<text x="300.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">50</text>
+<text x="455.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">100</text>
+<text x="610.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">150</text>
+<text x="765.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">200</text>
+<text x="920.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">250</text>
+<text x="1075.0" y="509" font-size="24" fill="#4e6468" font-weight="600" text-anchor="middle">300</text>
+<path d="M145 182V471H1100" fill="none" stroke="#13343d" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="159" y="185" font-size="22" fill="#4e6468" font-weight="500" text-anchor="start">TFLOP/s</text>
+<text x="1094" y="539" font-size="23" fill="#4e6468" font-weight="500" text-anchor="end">FLOP/B</text>
+<path d="M145 471L610 213" fill="none" stroke="#007568" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M610 213H1075" fill="none" stroke="#235a8a" stroke-width="8" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M610 218V471" fill="none" stroke="#a9491b" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"/>
+<circle cx="610" cy="213" r="10" fill="#ec843d" stroke="none" stroke-width="2"/>
+<rect x="183" y="246" width="254" height="57" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="310.0" y="284.65" font-size="29" fill="#007568" font-weight="700" text-anchor="middle">带宽限制</text>
+<rect x="743" y="245" width="272" height="57" rx="16" fill="#dfedfa" stroke="none" stroke-width="2"/>
+<text x="879.0" y="283.65" font-size="29" fill="#235a8a" font-weight="700" text-anchor="middle">算力限制</text>
+<text x="640" y="428" font-size="29" fill="#a9491b" font-weight="700" text-anchor="start">交点  150 FLOP/B</text>
+<text x="42" y="609" font-size="29" fill="#0c514d" font-weight="700" text-anchor="start">M 从 161 增到 162，强度从 149.266 升至 150.125。越过交点仍需实测。</text>
+</g></svg>

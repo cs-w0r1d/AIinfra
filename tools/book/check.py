@@ -20,13 +20,43 @@ with sync_playwright() as pw:
     assert page.locator('article:visible').count()==1
     print('diagrams',page.evaluate('''Array.from(document.querySelectorAll("figure img")).map(el=>[el.naturalWidth,el.naturalHeight])'''))
     assert page.evaluate('''Array.from(document.querySelectorAll("figure img")).every(el=>el.naturalHeight>0)''')
-    assert page.locator('article').count()==128
-    assert page.locator('figure img').count()==47
+    docs = list(Path("docs").glob("*.md"))
+    assert page.locator('article').count()==171
+    assert page.locator('.intuition').count()==len(docs)
+    expected = sum(p.read_text().splitlines().count('$$') for p in docs) // 2
+    assert expected >= 83 and page.locator('.formula .katex math').count()==expected
+    assert page.evaluate("""async () => {
+        await document.fonts.load("16px KaTeX_Main");
+        await document.fonts.ready;
+        return document.fonts.check('16px KaTeX_Main') &&
+            [...document.fonts].every(f=>f.status!=='error')
+    }""")
+    assert page.locator('article[id^=starters_][id$=_starter_py]').count()==11
+    assert page.locator('article[id^=gpu_labs_]').count()==8
+    assert page.locator('figure img').count()==61
     assert page.locator('#ddp h1').inner_text().startswith('第 2 周选修')
     assert page.locator('#labs_ddp_py h1').inner_text()=='labs/ddp.py'
     assert page.evaluate("""Array.from(document.querySelectorAll('a[href^="#"]')).every(el=>document.getElementById(el.hash.slice(1).split(':')[0]))""")
     assert page.locator('.chapter-toc').count()==9
     assert page.locator('#studio a[href^="#labs_deep"]').count()==9
+    for chapter in range(9):
+        page.click(f'nav a[href="#{chapter:02d}"]')
+        article=page.locator(f'article[id="{chapter:02d}"]')
+        for mode in (1,2,3):
+            article.locator(f'button[data-mode="{mode}"]').click()
+            visible=article.locator(':scope > [data-band]:visible').evaluate_all(
+                "(nodes)=>Array.from(new Set(nodes.map(n=>+n.dataset.band))).sort()")
+            assert visible==list(range(1,mode+1)),(chapter,mode,visible)
+    page.click('nav a[href="#00"]')
+    page.click('article[id="00"] [data-mode="1"]')
+    page.reload()
+    assert page.locator('body').get_attribute('data-reading')=='1'
+    page.click('article:visible .chapter-toc summary')
+    page.locator('article:visible .chapter-toc a').filter(has_text='5.5 用一个').click()
+    page.wait_for_selector('article:visible h3[data-band="3"]:visible')
+    assert page.locator('body').get_attribute('data-reading')=='3'
+    page.locator('article:visible .intuition').screenshot(path=shots/'intuition.png')
+    page.locator('article:visible .formula').last.screenshot(path=shots/'math.png')
     page.click('nav a[href="#studio"]')
     assert page.locator('#studio details').count()==4
     page.locator('#studio summary').last.click()

@@ -1,37 +1,50 @@
 # 论文课 12｜QLoRA 的微调究竟省在哪里？
 
+> **30 秒直觉卡**　在装订好的书旁贴一小叠便签，修改只写在便签上，但仍要读原书。
+>
+> **核心问题**　冻结量化权重之后，反向传播经过哪里，又要存什么？
+>
+> **先修清单**　□ 链式法则　□ 低秩矩阵
+>
+> [动手训练](finetune.md) · [LLM · 低秩更新](https://github.com/cs-w0r1d/LLM/blob/main/docs/03-02-lora.md)
+
 把 650 亿个参数压成 4 位，算下来只要 32.5 GB。手里有一张 48 GB 的卡，能否承诺一定能微调？如果训练损失不降，是量化太狠、适配器太小，还是梯度根本没有流动？这节课沿着一层线性变换做预算、写反向、跑对照，最后核查作者公开的评测记录。
 
 **建议用时 80 分钟。** 先复习 [第 5 周的权重量化](05.md) 和 [第 2 周的模型状态](02.md)。本课使用 [标准库训练实验](../labs/paper12.py) 与 [参考记录](../results/paper12.json)。
 
 **阅读范围。** Dettmers、Pagnoni 等的 [QLoRA 论文入口](https://arxiv.org/abs/2305.14314)，NeurIPS 2023 口头报告，见[共同第一作者的发表记录](https://raw.githubusercontent.com/artidoro/artidoro.github.io/master/files/Artidoro_Pagnoni.pdf#page=1)。本次访问 arXiv 返回 403，未核读论文 PDF。下文核对了作者的[项目说明](https://github.com/artidoro/qlora/tree/7f4e95a68dc076bea9b3a413d2b512eca6d004e5)、训练脚本、量化库源码和原始评分。作者报告在一张 48 GB GPU 上微调了 65B 模型。本地只复算数据和验证机制。
 
-## 1. 从推理到微调，多了哪几笔账
+## [核心直觉] 1. 从推理到微调，多了哪几笔账
 
 想象一个 4096 输入、4096 输出的无偏置投影。全量训练要更新 16,777,216 个权重。采用一套示例预算，每个可训练参数占 16 字节，包括 BF16 权重 2、BF16 梯度 2、FP32 主副本 4、Adam 两个 FP32 状态共 8。全层常驻状态约 256 MiB，激活和临时缓冲另算。主副本和梯度精度取决于实现。
 
 冻结矩阵 W，在旁边接两层无激活的小投影。第一层 A 把 4096 维压至 r 维，第二层 B 把 r 维升回 4096 维。基础公式是
 
-```text
-y = Ŵx + s B(Ax)         s = α / r
-Ŵ = 解码后的冻结权重      ΔW = s BA
-可训练参数量 = r × (输入维 + 输出维)
-```
+记解码后的冻结权重为 Ŵ，下面只统计两个低秩矩阵中的可训练参数。
+
+$$
+\begin{aligned}
+y&=\hat W x+s B(Ax),\qquad s=\frac{\alpha}{r},\qquad \Delta W=sBA\\
+N_{\rm train}&=r(d_{\rm in}+d_{\rm out})
+\end{aligned}
+$$
 
 取 r=64，只有 524,288 个参数需要更新，沿用相同口径只占 8 MiB。若保留 BF16 基座，这一层的预算约为 32 + 8 = 40 MiB。若进一步压缩基座到每权重约 4.127 位，则约为 8.25 + 8 = 16.25 MiB。先冻结减少梯度和优化器状态，再压缩冻结权重。这两个动作解决不同问题。
 
 读[作者的 65B 训练脚本第 21–43 行](https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/scripts/finetune_guanaco_65b.sh#L21-L43)。脚本给出 r=64、α=16、dropout 0.05、NF4、双重量化、BF16、激活检查点、OASST1 数据、每设备微批 1、梯度累积 16、优化器步数 1875。单卡且每步攒满时，名义上处理 30,000 个样本位置，不能据此推导独立样本数或有效 token 数。微批决定一次前向的激活规模，累积步数控制更新频率。
 
-## 2. NF4 省权重，双重量化再省尺度
+## [核心直觉] 2. NF4 省权重，双重量化再省尺度
 
 看 bitsandbytes 0.43.3 的 [get_4bit_type](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/0.43.3/bitsandbytes/functional.py#L1020-L1052)。NF4 每个码索引一个固定的非均匀值，分布参考标准正态分位点，在零附近安排更多格点。以 64 个权重为一块，记录块内绝对值最大值 g，把每个权重除以 g，在 16 个格点里找最近值。若 g=2，权重 0.31 归一化为 0.155，最近格点约 0.16093，还原约 0.32186。全零块要单独防止除零。
 
 两个码合成一字节，另外每块存一个 FP32 尺度，平均开销是 `4 + 32/64 = 4.5` 位。继续读 [quantize_4bit 第 1243–1259 行](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/0.43.3/bitsandbytes/functional.py#L1243-L1259)。先从所有 g 中减去其均值，再用 8 位动态码量化这些偏差，每 256 个偏差另存一个 FP32 尺度。大张量平均成本为
 
-```text
-4 + 8/64 + 32/(64×256) = 4.126953125 位
-每个权重节约约 0.373 位，650 亿个权重合计节约约 3.03 GB
-```
+$$
+\begin{aligned}
+b&=4+\frac{8}{64}+\frac{32}{64\cdot256}=4.126953125\ \mathrm{bit}\\
+\Delta M&=(4.5-b)\cdot65\cdot10^9/8\ \mathrm B\approx3.03\ \mathrm{GB}
+\end{aligned}
+$$
 
 有限长度必须向上取整。令 N 为单个张量的元素数，P 为向上取整的 N/64，Q 为向上取整的 P/256。两种方案的权重码都占向上取整的 N/2 字节。普通方案加 4P 字节，嵌套方案加 P + 4Q + 4 字节，末项是均值。按此口径复算如下。
 
@@ -44,21 +57,22 @@ Ŵ = 解码后的冻结权重      ΔW = s BA
 
 这是参数载荷估计，假设码表可共享，不计序列化头、对齐、分配器及高精度保留层。真实模型按张量分别取整。普通推理节约的权重空间，还得分给适配器、激活、临时反量化缓冲和算子工作区。分页优化器利用统一内存应对显存峰值，页面迁移可能阻塞训练。检查点则用重算减少需保存的激活。二者也不能保证任意上下文都放得下。
 
-## 3. 冻结后梯度怎么通过去
+## [数学推导 / 源码机制] 3. 冻结后梯度怎么通过去
 
 看 [qlora.py 的加载路径](https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/qlora.py#L309-L329)。4 位加载、计算精度和双重量化是独立选项。再看[适配器注入](https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/qlora.py#L376-L395)，训练准备后按线性层名称添加 LoRA。此版本的 `find_all_linear_names` 会移除 lm_head。检查可训练参数清单，避免词嵌入或输出头意外解冻。
 
 忽略 dropout，记上游传来的列向量梯度为 h。按链式法则有
 
-```text
-∂L/∂B = s h (Ax)ᵀ
-∂L/∂A = s Bᵀh xᵀ
-∂L/∂x = Ŵᵀh + s AᵀBᵀh
-```
+$$
+\begin{aligned}
+\frac{\partial L}{\partial B}&=s h(Ax)^\top,\qquad\frac{\partial L}{\partial A}=s B^\top h x^\top\\
+\frac{\partial L}{\partial x}&=\hat W^\top h+s A^\top B^\top h
+\end{aligned}
+$$
 
 尽管无需计算或保存基座参数的梯度，前一层的适配器仍需要第三式。若把整个基座分支移出计算图，就可能漏掉第一项。另一个常见错误是把 A、B 同时初始化为零。这样初始输出完美复现基座，前两式却同时为零。通常随机初始化 A、将 B 置零，第一步先更新 B，随后 A 才能收到梯度。
 
-## 4. 训练 160 步，区分优化失败与表达能力不足
+## [数学推导 / 源码机制] 4. 训练 160 步，区分优化失败与表达能力不足
 
 在仓库根目录运行，使用 Python 3.11+，第二条命令要求目标文件尚不存在。默认不联网。
 
@@ -84,7 +98,7 @@ python3 labs/paper12.py --json my-paper12.json
 
 最后一行只换目标。此时适配器要拟合 `Δ + (W − Ŵ)`。额外的量化残差可能横跨更多方向。该次运行仍有误差，尚不能证明达到全局最优，需比较该残差的奇异值尾部和多次初始化。前三行则说明，梯度被堵住、秩不足和训练步数不够需要不同诊断。这是一组可精确分析的拟合任务，未测语言模型泛化。
 
-### 4.1 适配器合并后，为什么没训练过的权重也会变？
+### [数学推导 / 源码机制] 4.1 适配器合并后，为什么没训练过的权重也会变？
 
 上线时有人建议直接把 BA 加进权重，省掉一条小矩阵乘路径。先明确服务到底复现哪一个模型。令 Q 代表完整的分块量化再解码，`Ŵ = Q(W)`，适配器更新为 D，已经包含缩放。忽略 dropout，按实数精度做以下比较。
 
@@ -120,7 +134,7 @@ for mode, frozen in enumerate(nf4(raw)):
 
 **验收。** 固定同一批输入，以未合并模型为参照，分别测试高精度合并、重新压缩、零更新重复编码三条路径。先查首个偏离层，再比较输出得分、分类翻转和任务指标。实验中的差分用于诊断更新传播范围，最终上线仍要直接比较 `Q(Ŵ+D)` 与 `Ŵ+D`，不可把零更新造成的漂移扣掉后冒充真实质量。
 
-## 5. 复核公开评分，先看谁排在前面
+## [工程反例 / 排障深水区] 5. 复核公开评分，先看谁排在前面
 
 [作者评测说明](https://github.com/artidoro/qlora/blob/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/EVAL_README.md)提供 Vicuna 的 80 个问题和 GPT-4 评分。比较 Guanaco 65B 与 GPT-3.5，读取[前者在前](https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/65b-guanaco-vicuna-generations-topp0.9-temp0.7-vs-gpt-3.5-gpt4-reviewer.jsonl)和[后者在前](https://raw.githubusercontent.com/artidoro/qlora/7f4e95a68dc076bea9b3a413d2b512eca6d004e5/eval/ratings-gpt4/vicuna/relative-gpt-3.5/gpt-3.5-vs-65b-guanaco-vicuna-generations-topp0.9-temp0.7-gpt4-reviewer.jsonl)两份记录。复验命令会校验两份文件的 SHA-256、每十题小计、问题编号和交换后的答案编号，不会调用付费评测接口。
 
@@ -135,7 +149,7 @@ python3 labs/paper12.py --verify-ratings
 
 本课把两种顺序的分数分别加总，得到 `1355/1345 ≈ 100.74%`。这是自定义的总分比，不能用它替代项目说明中作者报告的 99.3%，也不能解释为胜率。两份文件重复评价同样的 80 对答案，不能当成 160 道独立问题。顺序变化伴随结论反转，若要检验位置偏差，还应固定评委版本和采样设置并重复打分。
 
-## 6. 真机复现和面试追问
+## [工程反例 / 排障深水区] 6. 真机复现和面试追问
 
 - 固定模型修订、分词器、数据切分、模板和损失掩码。分别跑 BF16 基座加 LoRA、NF4 加 LoRA、NF4 双重量化加 LoRA。保持可训练模块、秩、有效批量与训练 token 一致。
 - 分开记录权重加载后、前向结束、反向结束、第一次优化器更新的已分配与预留显存。同步后测稳定步时和峰值，记录最长样本及页面迁移。保存适配器并验证在同一量化基座重载后的 logits。

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="ti de">
+<title id="ti">为什么箭头后面能写对字母？</title><desc id="de">两个输入的最后一个符号都是箭头。要给出不同答案，信息必须先从字母流过来。</desc>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,PingFang SC,sans-serif" stroke-linejoin="round">
+<rect x="0" y="0" width="1200" height="640" rx="0" fill="#f7faf7" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="10" height="40" rx="3" fill="#ec843d" stroke="none" stroke-width="2"/>
+<text x="65" y="69" font-size="40" fill="#13343d" font-weight="700" text-anchor="start">为什么箭头后面能写对字母？</text>
+<text x="1158" y="64" font-size="23" fill="#007568" font-weight="700" text-anchor="end">AI INFRA    /    00</text>
+<text x="40" y="121" font-size="27" fill="#4e6468" font-weight="500" text-anchor="start">两个输入的最后一个符号都是箭头。要给出不同答案，信息必须先从字母流过来。</text>
+<rect x="35" y="149" width="1130" height="404" rx="18" fill="#ffffff" stroke="#d2dfdc" stroke-width="2"/>
+<rect x="85" y="188" width="132" height="67" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="151.0" y="232.7" font-size="32" fill="#007568" font-weight="700" text-anchor="middle">A</text>
+<rect x="362" y="188" width="132" height="67" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="428.0" y="232.7" font-size="32" fill="#a9491b" font-weight="700" text-anchor="middle">→</text>
+<path d="M151 255v40h277" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M428 255 L428 334" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M421 324l7 10 7-10" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="85" y="334" width="409" height="65" rx="16" fill="#007568" stroke="none" stroke-width="2"/>
+<text x="289.5" y="376.65" font-size="29" fill="#ffffff" font-weight="700" text-anchor="middle">注意力汇合两处信息</text>
+<path d="M290 399 L290 439" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M283 429l7 10 7-10" fill="none" stroke="#007568" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="85" y="439" width="409" height="67" rx="16" fill="#d7efe5" stroke="none" stroke-width="2"/>
+<text x="289.5" y="483.35" font-size="31" fill="#007568" font-weight="700" text-anchor="middle">预测 A     99.73%</text>
+<rect x="640" y="188" width="132" height="67" rx="16" fill="#dfedfa" stroke="none" stroke-width="2"/>
+<text x="706.0" y="232.7" font-size="32" fill="#235a8a" font-weight="700" text-anchor="middle">B</text>
+<rect x="917" y="188" width="132" height="67" rx="16" fill="#ffead6" stroke="none" stroke-width="2"/>
+<text x="983.0" y="232.7" font-size="32" fill="#a9491b" font-weight="700" text-anchor="middle">→</text>
+<path d="M706 255v40h277" fill="none" stroke="#235a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M983 255 L983 334" fill="none" stroke="#235a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M976 324l7 10 7-10" fill="none" stroke="#235a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="640" y="334" width="409" height="65" rx="16" fill="#235a8a" stroke="none" stroke-width="2"/>
+<text x="844.5" y="376.65" font-size="29" fill="#ffffff" font-weight="700" text-anchor="middle">注意力汇合两处信息</text>
+<path d="M845 399 L845 439" fill="none" stroke="#235a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M838 429l7 10 7-10" fill="none" stroke="#235a8a" stroke-width="4" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="640" y="439" width="409" height="67" rx="16" fill="#dfedfa" stroke="none" stroke-width="2"/>
+<text x="844.5" y="483.35" font-size="31" fill="#235a8a" font-weight="700" text-anchor="middle">预测 B     99.84%</text>
+<path d="M600 180V522" fill="none" stroke="#d2dfdc" stroke-width="3" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="42" y="609" font-size="29" fill="#0c514d" font-weight="700" text-anchor="start">第 50 步  ·  只看当前位置时，两例都给 A 约 49.35%，给 B 约 50.63%。</text>
+</g></svg>

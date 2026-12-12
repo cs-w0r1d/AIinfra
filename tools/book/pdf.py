@@ -1,4 +1,4 @@
-"""Export the illustrated fifth edition and a separate 12-page picture booklet."""
+"""Export the illustrated sixth edition and a separate 12-page picture booklet."""
 import os
 from pathlib import Path
 import shutil
@@ -48,7 +48,7 @@ def export(page, filename, title, footer):
         footer_template=f"""
         <div style="font:9px sans-serif;letter-spacing:1px;color:#386661;width:100%;
                     padding:0 16mm;display:flex;justify-content:space-between">
-          <span>AI INFRA　/　{footer}　·　05</span>
+          <span>AI INFRA　/　{footer}　·　06</span>
           <span><span class="pageNumber"></span>　/　<span class="totalPages"></span></span>
         </div>""",
     )
@@ -80,18 +80,19 @@ with sync_playwright() as t:
         if (id === 'tests_test_pictures_py') link.href = github + 'tests/test_pictures.py';
     }
     let chapters=[...document.querySelectorAll('article')];
-    chapters.filter(node=>node.querySelector('h1').textContent.match(/^(labs|tests|tools|results|challenge)\//)).forEach(node=>node.remove());
+    chapters.filter(node=>node.querySelector('h1').textContent.match(/^(labs|tests|tools|results|challenge|starters|gpu_labs)\//)).forEach(node=>node.remove());
     chapters.forEach(node=>node.hidden=false);
     document.querySelectorAll('details').forEach(el=>el.open=true);
-    document.querySelectorAll('aside,#top,.tool,.bar,#hero,footer,header,.chapter-toc,.toc-back').forEach(el=>el.remove());
+    document.querySelectorAll('aside,#top,.tool,.bar,#hero,footer,header,.chapter-toc,.toc-back,.reading').forEach(el=>el.remove());
     document.querySelectorAll('img[src]').forEach(el=>el.loading='eager');
     const hero=document.querySelector('#README figure');
-    document.querySelector('#README').insertAdjacentHTML('afterbegin','<section class="front"><div>AI INFRA　 /　 2026.12　　 05</div><h1>AI 基础设施<br>求职实战课</h1><p>56 天学习手册　·　第五版</p><section id="art"></section><h3>从算子到集群，从训练到上线</h3><p>9 项从零实作　 /　 8 周主课　 /　 12 节论文课<br>12 张图解　 /　 工程实验　 /　 编程挑战与答辩</p></section>');
+    document.querySelector('#README').insertAdjacentHTML('afterbegin','<section class="front"><div>AI INFRA　 /　 2026.12　　 06</div><h1>AI 基础设施<br>求职实战课</h1><p>56 天学习手册　·　第六版</p><section id="art"></section><h3>从算子到集群，从训练到上线</h3><p>9 项从零实作　 /　 8 周主课　 /　 12 节论文课<br>11 道填空　 /　 8 篇系统专题　 /　 5 组真机实验</p></section>');
     document.getElementById('art').append(hero.querySelector('img'));hero.remove()
     document.querySelector('#README h1:not(.front h1)+p+p').innerText='先看从零实作路线，再按 56 天日历安排实验。代码与配套记录见课程包，所有命令从解压后的根目录执行。';
     for (const a of document.querySelectorAll('figure.plate figcaption'))
         a.textContent = a.textContent.replace(/\s*[·・]?\s*点击放大\s*$/, '');
  }""")
+ page.set_viewport_size({'width':673,'height':1000})
  page.add_style_tag(content="""
  @page { size:A4; margin:18mm 16mm 19mm }
  body{font:10.5pt/1.68 "Noto Sans CJK SC",sans-serif;color:#183341;-webkit-print-color-adjust:exact}
@@ -113,6 +114,11 @@ with sync_playwright() as t:
  #plan li{margin:4px 0}#plan h2{margin-top:11px}#plan label{line-height:1.54;padding-block:5px}
  #paper04,#paper06,#attention,#studio{font-size:10.3pt;line-height:1.59}
  #paper04 p,#paper06 p,#attention p,#trace p,#studio p{margin:.86em 0}
+ article:is([id="02"],[id="04"]){line-height:1.63}
+ article:is([id="02"],[id="04"]) p{margin:.91em 0}
+ #practice,#cluster,#ddp,article[id="01"]{line-height:1.59}
+ :is(#practice,#cluster,#ddp,article[id="01"]) p{margin:.85em 0}
+ #cards details{margin:6px 0;padding:10px 12px}
  #trace h2,#trace h3{margin-top:1.2em;padding-top:.4em}
  #trace pre,#trace pre code{line-height:1.38}
  #trace .snippet{margin:10px 0}#trace table td{padding:4px 7px}
@@ -158,6 +164,12 @@ with sync_playwright() as t:
  # Allow for font substitution or extra lines in a caption without clipping text.
  page.evaluate("""async () => {
     await document.fonts.ready;
+    for (const block of document.querySelectorAll('.formula')) {
+        const math = block.querySelector('.katex-html');
+        const width = math.getBoundingClientRect().width;
+        if (width > block.clientWidth)
+            block.style.fontSize = (block.clientWidth - 4) / width + 'em';
+    }
     const pxPerMM = 96 / 25.4;
     for (const card of document.querySelectorAll('#pictures > section.pic')) {
         const overflow = card.getBoundingClientRect().height / pxPerMM - 254;
@@ -166,10 +178,10 @@ with sync_playwright() as t:
             throw new Error('Picture lesson cannot fit on A4: ' + card.id);
     }
  }""")
- export(page, 'AIinfra-56days.pdf', 'AI 基础设施求职实战课 · 56 天学习手册 · 第五版', '56 DAYS')
+ export(page, 'AIinfra-56days.pdf', 'AI 基础设施求职实战课 · 56 天学习手册 · 第六版', '56 DAYS')
  page.evaluate("""() => {
     document.body.replaceChildren(document.getElementById('pictures'));
     for (const a of document.querySelectorAll('a[data-chapter]')) a.href = a.dataset.chapter;
  }""")
- export(page, 'AIinfra-pictures.pdf', 'AI 基础设施求职实战课 · 12 张入门图解 · 第五版', 'PICTURES')
+ export(page, 'AIinfra-pictures.pdf', 'AI 基础设施求职实战课 · 12 张入门图解 · 第六版', 'PICTURES')
  b.close()

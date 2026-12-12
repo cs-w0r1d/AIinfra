@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="751" viewBox="0 0 1280 751" role="img" aria-labelledby="title desc">
+<title id="title">Kineto · CPU 火焰时间图</title>
+<desc id="desc">每步从零开始，横向按经过的时间对齐，向下展开同一线程的调用。仅展示前五层。</desc>
+<g font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="0.00" y="0" width="1280.00" height="751" fill="#f8fbfa" rx="0"/>
+<rect x="0.00" y="0" width="1280.00" height="118" fill="#0c373f" rx="0"/>
+<text x="44" y="48" font-size="34" fill="#ffffff" font-weight="700" text-anchor="start">Kineto   /   CPU 火焰时间图</text>
+<text x="44" y="91" font-size="23" fill="#b6eede" font-weight="500" text-anchor="start">横轴是每步开始后经过的时间，向下展开同一线程的调用。父层时间已经包含子层。</text>
+<text x="1232" y="49" font-size="24" fill="#b6eede" font-weight="700" text-anchor="end">PyTorch Profiler</text>
+<rect x="144.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="144" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">0.00</text>
+<rect x="360.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="360" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">1.91</text>
+<rect x="576.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="576" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">3.82</text>
+<rect x="792.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="792" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">5.73</text>
+<rect x="1008.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="1008" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">7.64</text>
+<rect x="1224.00" y="176" width="1.00" height="491" fill="#cee2e2" rx="0"/>
+<text x="1224" y="159" font-size="20" fill="#42616f" font-weight="500" text-anchor="middle">9.55</text>
+<text x="44" y="159" font-size="20" fill="#153543" font-weight="500" text-anchor="start">毫秒</text>
+<text x="44" y="216" font-size="23" fill="#153543" font-weight="700" text-anchor="start">第 1 步</text>
+<text x="75" y="253" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L1</text>
+<text x="75" y="291" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L2</text>
+<text x="75" y="329" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L3</text>
+<text x="75" y="367" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L4</text>
+<g><title>step · 4207.647 µs</title>
+<rect x="144.00" y="189" width="474.90" height="34" fill="#295571" rx="4"/>
+<text x="152.0" y="213" font-size="18" fill="#ffffff" font-weight="600" text-anchor="start">step  4.21 ms</text>
+</g>
+<g><title>data · 73.719 µs</title>
+<rect x="145.26" y="227" width="7.50" height="34" fill="#ffcc93" rx="2"/>
+</g>
+<g><title>aten::clone · 47.460 µs</title>
+<rect x="146.35" y="265" width="4.83" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>op · 12.378 µs</title>
+<rect x="147.10" y="303" width="1.26" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>aten::copy_ · 23.415 µs</title>
+<rect x="149.02" y="303" width="2.38" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>forward · 1744.292 µs</title>
+<rect x="154.22" y="227" width="196.29" height="34" fill="#9ee2cc" rx="4"/>
+<text x="162.22" y="251" font-size="18" fill="#153543" font-weight="600" text-anchor="start">forward  1.74 ms</text>
+</g>
+<g><title>aten::linear · 1499.198 µs</title>
+<rect x="164.26" y="265" width="168.57" height="34" fill="#8cc1c1" rx="4"/>
+<text x="172.26" y="289" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::linear</text>
+</g>
+<g><title>op · 18.428 µs</title>
+<rect x="165.78" y="303" width="1.88" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>op · 11.417 µs</title>
+<rect x="166.35" y="341" width="1.16" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::addmm · 1465.088 µs</title>
+<rect x="168.00" y="303" width="164.71" height="34" fill="#c8e7e4" rx="4"/>
+<text x="176.0" y="327" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::addmm</text>
+</g>
+<g><title>aten::copy_ · 34.672 µs</title>
+<rect x="169.43" y="341" width="3.53" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::square · 61.631 µs</title>
+<rect x="334.54" y="265" width="6.27" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>aten::pow · 47.861 µs</title>
+<rect x="336.08" y="303" width="4.87" height="34" fill="#c8e7e4" rx="1"/>
+</g>
+<g><title>aten::mean · 47.330 µs</title>
+<rect x="343.52" y="265" width="4.82" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>aten::mean · 40.510 µs</title>
+<rect x="344.18" y="303" width="4.12" height="34" fill="#c8e7e4" rx="1"/>
+</g>
+<g><title>aten::sum · 13.450 µs</title>
+<rect x="344.58" y="341" width="1.37" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>op · 22.553 µs</title>
+<rect x="346.19" y="341" width="2.30" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>backward · 2211.333 µs</title>
+<rect x="352.46" y="227" width="249.11" height="34" fill="#b4cef7" rx="4"/>
+<text x="360.46" y="251" font-size="18" fill="#153543" font-weight="600" text-anchor="start">backward  2.21 ms</text>
+</g>
+<g><title>autograd · 74.831 µs</title>
+<rect x="359.36" y="265" width="7.62" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>autograd · 72.137 µs</title>
+<rect x="359.45" y="303" width="7.34" height="34" fill="#c8e7e4" rx="2"/>
+</g>
+<g><title>op · 65.227 µs</title>
+<rect x="360.14" y="341" width="6.64" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>autograd · 424.629 µs</title>
+<rect x="369.29" y="265" width="47.03" height="34" fill="#8cc1c1" rx="4"/>
+</g>
+<g><title>autograd · 369.076 µs</title>
+<rect x="369.34" y="303" width="40.74" height="34" fill="#c8e7e4" rx="4"/>
+</g>
+<g><title>aten::pow · 85.537 µs</title>
+<rect x="369.51" y="341" width="8.71" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>aten::mul · 104.855 µs</title>
+<rect x="379.27" y="341" width="10.86" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>aten::mul · 173.286 µs</title>
+<rect x="391.20" y="341" width="18.60" height="34" fill="#8cc1c1" rx="4"/>
+</g>
+<g><title>autograd · 1563.293 µs</title>
+<rect x="418.32" y="265" width="175.82" height="34" fill="#8cc1c1" rx="4"/>
+<text x="426.32" y="289" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd</text>
+</g>
+<g><title>autograd · 1529.493 µs</title>
+<rect x="418.41" y="303" width="171.99" height="34" fill="#c8e7e4" rx="4"/>
+<text x="426.41" y="327" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd</text>
+</g>
+<g><title>op · 5.498 µs</title>
+<rect x="418.76" y="341" width="0.56" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::mm · 1511.667 µs</title>
+<rect x="419.49" y="341" width="169.98" height="34" fill="#8cc1c1" rx="4"/>
+<text x="427.49" y="365" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::mm</text>
+</g>
+<g><title>op · 4.497 µs</title>
+<rect x="590.70" y="341" width="0.46" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::sum · 23.384 µs</title>
+<rect x="591.64" y="303" width="2.38" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>autograd · 7.411 µs</title>
+<rect x="596.58" y="265" width="0.75" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>op · 5.909 µs</title>
+<rect x="596.73" y="303" width="0.60" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>optimizer · 138.645 µs</title>
+<rect x="603.58" y="227" width="14.68" height="34" fill="#e4caf7" rx="3"/>
+</g>
+<g><title>optim · 93.208 µs</title>
+<rect x="605.21" y="265" width="9.54" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>aten::add_ · 36.494 µs</title>
+<rect x="609.53" y="303" width="3.71" height="34" fill="#c8e7e4" rx="1"/>
+</g>
+<g><title>optim · 13.059 µs</title>
+<rect x="617.06" y="265" width="1.33" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<rect x="144.00" y="392" width="17.00" height="17" fill="#ffcc93" rx="4"/>
+<text x="172" y="408" font-size="20" fill="#153543" font-weight="600" text-anchor="start">data   0.074 ms</text>
+<rect x="414.00" y="392" width="17.00" height="17" fill="#9ee2cc" rx="4"/>
+<text x="442" y="408" font-size="20" fill="#153543" font-weight="600" text-anchor="start">forward   1.744 ms</text>
+<rect x="684.00" y="392" width="17.00" height="17" fill="#b4cef7" rx="4"/>
+<text x="712" y="408" font-size="20" fill="#153543" font-weight="600" text-anchor="start">backward   2.211 ms</text>
+<rect x="954.00" y="392" width="17.00" height="17" fill="#e4caf7" rx="4"/>
+<text x="982" y="408" font-size="20" fill="#153543" font-weight="600" text-anchor="start">optimizer   0.139 ms</text>
+<text x="44" y="474" font-size="23" fill="#153543" font-weight="700" text-anchor="start">第 2 步</text>
+<text x="75" y="511" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L1</text>
+<text x="75" y="549" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L2</text>
+<text x="75" y="587" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L3</text>
+<text x="75" y="625" font-size="18" fill="#527180" font-weight="500" text-anchor="middle">L4</text>
+<g><title>step · 9548.681 µs</title>
+<rect x="144.00" y="447" width="1079.00" height="34" fill="#295571" rx="4"/>
+<text x="152.0" y="471" font-size="18" fill="#ffffff" font-weight="600" text-anchor="start">step  9.55 ms</text>
+</g>
+<g><title>data · 4170.692 µs</title>
+<rect x="144.76" y="485" width="470.72" height="34" fill="#ffcc93" rx="4"/>
+<text x="152.76" y="509" font-size="18" fill="#153543" font-weight="600" text-anchor="start">data  4.17 ms</text>
+</g>
+<g><title>aten::clone · 38.797 µs</title>
+<rect x="609.19" y="523" width="3.95" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>op · 6.750 µs</title>
+<rect x="609.72" y="561" width="0.69" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>aten::copy_ · 25.488 µs</title>
+<rect x="610.65" y="561" width="2.59" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>forward · 1679.475 µs</title>
+<rect x="617.67" y="485" width="188.96" height="34" fill="#9ee2cc" rx="4"/>
+<text x="625.67" y="509" font-size="18" fill="#153543" font-weight="600" text-anchor="start">forward  1.68 ms</text>
+</g>
+<g><title>aten::linear · 1558.957 µs</title>
+<rect x="619.85" y="523" width="175.33" height="34" fill="#8cc1c1" rx="4"/>
+<text x="627.85" y="547" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::linear</text>
+</g>
+<g><title>op · 11.096 µs</title>
+<rect x="619.98" y="561" width="1.13" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>aten::addmm · 1544.116 µs</title>
+<rect x="621.39" y="561" width="173.65" height="34" fill="#c8e7e4" rx="4"/>
+<text x="629.39" y="585" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::addmm</text>
+</g>
+<g><title>aten::copy_ · 39.799 µs</title>
+<rect x="622.61" y="599" width="4.05" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>aten::square · 30.806 µs</title>
+<rect x="797.09" y="523" width="3.14" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::pow · 29.003 µs</title>
+<rect x="797.28" y="561" width="2.95" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>aten::mean · 36.734 µs</title>
+<rect x="801.02" y="523" width="3.74" height="34" fill="#8cc1c1" rx="1"/>
+</g>
+<g><title>aten::mean · 33.109 µs</title>
+<rect x="801.35" y="561" width="3.37" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>aten::sum · 13.890 µs</title>
+<rect x="801.70" y="599" width="1.41" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>op · 14.702 µs</title>
+<rect x="803.41" y="599" width="1.50" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>backward · 3352.571 µs</title>
+<rect x="808.58" y="485" width="378.19" height="34" fill="#b4cef7" rx="4"/>
+<text x="816.58" y="509" font-size="18" fill="#153543" font-weight="600" text-anchor="start">backward  3.35 ms</text>
+</g>
+<g><title>autograd · 115.200 µs</title>
+<rect x="815.02" y="523" width="12.03" height="34" fill="#8cc1c1" rx="3"/>
+</g>
+<g><title>autograd · 111.665 µs</title>
+<rect x="815.10" y="561" width="11.63" height="34" fill="#c8e7e4" rx="3"/>
+</g>
+<g><title>op · 104.955 µs</title>
+<rect x="815.77" y="599" width="10.87" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>autograd · 1649.901 µs</title>
+<rect x="828.67" y="523" width="185.61" height="34" fill="#8cc1c1" rx="4"/>
+<text x="836.67" y="547" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd  1.65 ms</text>
+</g>
+<g><title>autograd · 1641.359 µs</title>
+<rect x="828.72" y="561" width="184.65" height="34" fill="#c8e7e4" rx="4"/>
+<text x="836.72" y="585" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd</text>
+</g>
+<g><title>aten::pow · 19.999 µs</title>
+<rect x="828.93" y="599" width="2.04" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::mul · 237.201 µs</title>
+<rect x="831.28" y="599" width="25.83" height="34" fill="#8cc1c1" rx="4"/>
+</g>
+<g><title>aten::mul · 1376.998 µs</title>
+<rect x="858.29" y="599" width="154.74" height="34" fill="#8cc1c1" rx="4"/>
+<text x="866.29" y="623" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::mul</text>
+</g>
+<g><title>autograd · 1454.822 µs</title>
+<rect x="1016.30" y="523" width="163.55" height="34" fill="#8cc1c1" rx="4"/>
+<text x="1024.3" y="547" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd</text>
+</g>
+<g><title>autograd · 1425.539 µs</title>
+<rect x="1016.39" y="561" width="160.24" height="34" fill="#c8e7e4" rx="4"/>
+<text x="1024.39" y="585" font-size="18" fill="#153543" font-weight="600" text-anchor="start">autograd</text>
+</g>
+<g><title>op · 5.778 µs</title>
+<rect x="1016.71" y="599" width="0.59" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>aten::mm · 1409.386 µs</title>
+<rect x="1017.51" y="599" width="158.41" height="34" fill="#8cc1c1" rx="4"/>
+<text x="1025.51" y="623" font-size="18" fill="#153543" font-weight="600" text-anchor="start">aten::mm</text>
+</g>
+<g><title>aten::sum · 20.250 µs</title>
+<rect x="1177.82" y="561" width="2.06" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>autograd · 7.180 µs</title>
+<rect x="1181.71" y="523" width="0.73" height="34" fill="#8cc1c1" rx="0"/>
+</g>
+<g><title>op · 5.718 µs</title>
+<rect x="1181.86" y="561" width="0.58" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>optimizer · 305.112 µs</title>
+<rect x="1188.86" y="485" width="33.51" height="34" fill="#e4caf7" rx="4"/>
+</g>
+<g><title>optim · 90.524 µs</title>
+<rect x="1190.57" y="523" width="9.24" height="34" fill="#8cc1c1" rx="2"/>
+</g>
+<g><title>aten::add_ · 35.172 µs</title>
+<rect x="1194.72" y="561" width="3.58" height="34" fill="#c8e7e4" rx="0"/>
+</g>
+<g><title>optim · 179.316 µs</title>
+<rect x="1202.17" y="523" width="19.28" height="34" fill="#8cc1c1" rx="4"/>
+</g>
+<rect x="144.00" y="650" width="17.00" height="17" fill="#ffcc93" rx="4"/>
+<text x="172" y="666" font-size="20" fill="#153543" font-weight="600" text-anchor="start">data   4.171 ms</text>
+<rect x="414.00" y="650" width="17.00" height="17" fill="#9ee2cc" rx="4"/>
+<text x="442" y="666" font-size="20" fill="#153543" font-weight="600" text-anchor="start">forward   1.679 ms</text>
+<rect x="684.00" y="650" width="17.00" height="17" fill="#b4cef7" rx="4"/>
+<text x="712" y="666" font-size="20" fill="#153543" font-weight="600" text-anchor="start">backward   3.353 ms</text>
+<rect x="954.00" y="650" width="17.00" height="17" fill="#e4caf7" rx="4"/>
+<text x="982" y="666" font-size="20" fill="#153543" font-weight="600" text-anchor="start">optimizer   0.305 ms</text>
+<rect x="44.00" y="689" width="1190.00" height="1" fill="#cedfe3" rx="0"/>
+<text x="44" y="729" font-size="21" fill="#42616f" font-weight="500" text-anchor="start">仅画前五层、宽度至少 0.5 像素的事件。空白也可能是等待、未记录或被省略的操作。</text>
+</g></svg>

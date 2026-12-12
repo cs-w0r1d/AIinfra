@@ -11,15 +11,15 @@ from pygments.formatters import HtmlFormatter
 tmp=Path(__file__).resolve().parent
 os.chdir(tmp.parents[1])
 extras = {p.as_posix().replace('/', '_').replace('.', '_'):p
-          for pattern in ['labs/*.py', 'labs/*.cu', 'challenge/*.py','tools/reproduce.py','tools/papers.py','tools/ratings.py','tests/*.py','results/*.json']
+          for pattern in ['labs/*.py', 'labs/*.cu', 'starters/*.py','gpu_labs/*.py', 'challenge/*.py','tools/reproduce.py','tools/papers.py','tools/ratings.py','tests/*.py','results/*.json']
           for p in sorted(Path('.').glob(pattern))}
 ids={p:key for key,p in extras.items()}
 widgets=BeautifulSoup((tmp/'widgets.html').read_text(),'html.parser')
 records={name:json.loads(Path(f'results/{name}.json').read_text()) for name in ['gateway','parity']}
 records['quizzes']=json.loads((tmp/'pictures.json').read_text())
 picture_slugs = {
-    title.lower().replace(' ', '-'): 'pic-' + title[:2]
-    for title in re.findall(r'^## (.+)$', Path('docs/pictures.md').read_text(), re.M)
+    '核心直觉-' + title.lower().replace(' ', '-'): 'pic-' + title[:2]
+    for title in re.findall(r'^## \[核心直觉\] (.+)$', Path('docs/pictures.md').read_text(), re.M)
 }
 # Data-only extraction keeps the build independent of modules installed in the lab environment.
 counter_node = next(n for n in ast.parse(Path('labs/paper08.py').read_text()).body
@@ -32,8 +32,9 @@ def asset(path):
 
 md=MarkdownIt('commonmark',{'html':False}).enable('table').enable('strikethrough')
 groups=[
-('学习路线',[('README','课程导览'),('studio','从零实作 · CS336 对照'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('00','预备课 · Transformer')]),
+('学习路线',[('README','课程导览'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('joint','双库联学 · 12 周'),('glossary','术语、符号与单位'),('practice','11 道填空练习'),('studio','从零实作 · CS336 对照'),('00','预备课 · Transformer')]),
 ('八周主课',list(zip([f'{i:02}' for i in range(1,9)],['GPU 与注意力','分布式训练','GPU 虚拟化与调度','推理引擎','压缩与低精度','训推一致性','ML 系统与发布','结课 · 容量决策']))),
+('系统专题与真机实验',[('gpu','五组实验与验收'),('hardware','GPU 微架构与算子'),('network','互连与集合通信'),('storage','数据供给与快照'),('reliability','集群运维与排障'),('serving','推理服务与结构化输出'),('portable','推理部署与跨平台适配'),('rlinfra','强化学习系统'),('finetune','低秩微调与量化评测')]),
 ('论文与实验',[('research','论文路线与评审分数')]+[(f'paper{i:02}',f'{i:02} '+s) for i,s in enumerate(['FA4 的周期预算', '专家并行与热点', '异构 GPU 公平排班', '投机解码与拒绝修正', '低精度与异常通道', 'DAPO 的采样成本', '训练错例与分组风险', '远端 KV 的盈亏平衡点', '长上下文与按头压缩', 'Engram 条件记忆', 'DuQuant 真机记录审计', 'QLoRA 与低秩适配'],1)]+[('viva','24 道闭卷迁移题')]),
 ('进阶工程实验',[('reproduce','实验复跑指南'),('attention','01 分块与算子计时'),('restart','02 断点恢复验证'),('cluster','03 多卡作业与预约'),('routing','04 多副本前缀路由'),('ptq','05 量化与逐样本审计'),('parity','06 Transformer 对账'),('canary','07 延迟标签与回滚'),('gateway','08 HTTP 准入控制'),('challenge','编程挑战与自动评分'),('defense','作品答辩任务书')]),
 ('专项实验',[('cuda','CUDA 矩阵转置'),('compiler','AI 编译与断图'),('ddp','双进程 DDP'),('trace','Mooncake 轨迹'),('bench','流式服务测量')]),
@@ -63,10 +64,49 @@ def wrap_pre(soup,txt,lang=''):
     tag.append(BeautifulSoup('<pre><code>'+content+'</code></pre>','html.parser'))
     return tag
 
+levels = ('核心直觉', '数学推导 / 源码机制', '工程反例 / 排障深水区')
+badge = re.compile(r'^(#{2,4}) \[(' + '|'.join(map(re.escape, levels)) + r')\] ', re.M)
+display_math = re.compile(r'^\$\$[ \t]*\n(.*?)^\$\$[ \t]*$', re.M | re.S)
+
+
+def annotate(soup, labels, chapter):
+    """Mark sibling blocks after expanding widgets. Keep the heading text usable for anchors."""
+    headings = soup.select('h2, h3, h4')
+    for h, label in zip(headings, labels, strict=True):
+        h['data-tier'] = label
+        h['data-band'] = str(levels.index(label) + 1)
+    band = None
+    for item in soup.find_all(recursive=False):
+        if item.has_attr('data-tier'):
+            band = item['data-band']
+        elif band:
+            item['data-band'] = band
+    if len(set(labels)) > 1 and chapter != 'viva':
+        controls = BeautifulSoup(
+            '<div class="reading" role="group" aria-label="阅读层次">'
+            '<button data-mode="1">只看直觉</button><button data-mode="2">加上推导</button>'
+            '<button data-mode="3">阅读全文</button></div>', 'html.parser')
+        soup.select_one('.intuition').insert_after(controls)
+
+
+def math_css(directory):
+    """Bundle the KaTeX fonts so that local HTML and PDF need no CDN."""
+    def font(match):
+        data = base64.b64encode((directory / match[1]).read_bytes()).decode()
+        return f'url(data:font/woff2;base64,{data}) format("woff2")'
+    css = (directory / 'katex.min.css').read_text()
+    css = re.sub(r'url\((fonts/[^)]+\.woff2)\)[^}]*', font, css)
+    assert 'url(fonts/' not in css
+    return '/*\n' + (directory.parent / 'LICENSE').read_text() + '\n*/\n' + css
+
+
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('chromium'))
     p=b.new_page()
-    p.add_script_tag(path=Path(os.environ.get('MERMAID_JS',tmp/'node_modules/mermaid/dist/mermaid.min.js')))
+    mermaid_path = Path(os.environ.get('MERMAID_JS',tmp/'node_modules/mermaid/dist/mermaid.min.js'))
+    katex = Path(os.environ.get('KATEX_DIST',mermaid_path.parents[2]/'katex/dist'))
+    p.add_script_tag(path=mermaid_path)
+    p.add_script_tag(path=katex/'katex.min.js')
     p.evaluate("""mermaid.initialize({startOnLoad:false,theme:'base',flowchart:{htmlLabels:false,curve:'basis',nodeSpacing:30,rankSpacing:32,padding:12},themeVariables:{fontFamily:'sans-serif',fontSize:'16px',primaryColor:'#def4ef',primaryTextColor:'#143845',primaryBorderColor:'#258978',lineColor:'#417b7a',tertiaryColor:'#fff3d7',edgeLabelBackground:'#fdfbf5'}})""")
     for i,(k,title) in enumerate(toc.items()):
         if k in extras:
@@ -77,8 +117,16 @@ with sync_playwright() as pw:
             path=Path('README.md' if k=='README' else f'docs/{k}.md')
             txt=path.read_text()
             if k=='README':
-                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 从零实作'):]
+                txt=txt[:txt.index('**[下载完整课程')]+'从 [56 天日历](docs/plan.md) 开始。进度保存在当前浏览器，运行代码需解压完整课程包。\n\n'+txt[txt.index('## 怎么用这套课'):]
+            labels = [tag for _,tag in badge.findall(txt)]
+            txt = badge.sub(r'\1 ', txt)
+            txt = display_math.sub(r'```math\n\1```', txt)
+            assert '$$' not in txt, path
             soup=BeautifulSoup(md.render(txt),'html.parser')
+            if k != 'README':
+                assert soup.blockquote.get_text().strip().startswith('30 秒直觉卡'), path
+                soup.blockquote['class'] = 'intuition'
+                assert levels[0] in labels, path
             if k=='README':
                 for img in soup.select('img')[1:]:
                     img.parent.decompose()
@@ -105,7 +153,7 @@ with sync_playwright() as pw:
             if k=='paper04':
                 soup.select('h2')[1].insert_before(widgets.find(id='sampler'))
             if k in ('parity','gateway','paper08','viva'):
-                soup.h1.insert_after(widgets.find(id={'parity':'debugger','gateway':'whatif','paper08':'transport','viva':'marking'}[k]))
+                soup.select_one('.intuition').insert_after(widgets.find(id={'parity':'debugger','gateway':'whatif','paper08':'transport','viva':'marking'}[k]))
             for a in soup.select('a[href]'):
                 dest=a['href']
                 if dest.startswith('http'):
@@ -124,6 +172,11 @@ with sync_playwright() as pw:
             for pre in soup.select('pre'):
                 lang=pre.code.get('class',[''])[0].removeprefix('language-')
                 code=pre.get_text()
+                if lang=='math':
+                    eq = p.evaluate("""s=>katex.renderToString(s,{displayMode:true,throwOnError:true,
+                                    trust:false,output:'htmlAndMathml'})""",code.strip())
+                    pre.replace_with(BeautifulSoup('<div class="formula">'+eq+'</div>','html.parser'))
+                    continue
                 if lang!='mermaid':
                     pre.replace_with(wrap_pre(soup,code,lang))
                     continue
@@ -151,29 +204,32 @@ with sync_playwright() as pw:
                     label.insert(0,soup.new_tag('input',attrs={'type':'checkbox','data-day':j}))
                     li.append(label)
                 assert j==56
+            if k in ('00','03','08'):
+                heading, wid = {'00': ('5.5 ', 'echo'), '03': ('4.4 ', 'placement'),
+                                '08': ('5.5 ', 'lifetime')}[k]
+                next(h for h in soup.select('h3') if h.get_text().startswith(heading)).insert_before(widgets.find(id=wid))
+            if k=='04':
+                soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'calc').read_text(),'html.parser'))
+            if k=='README':soup.h1.string='AI Infra 求职实战课'
+            if k=='trace':soup.select_one('.intuition').insert_after(BeautifulSoup((tmp/'trace').read_text(),'html.parser'))
+            if k != 'README':
+                annotate(soup, labels, k)
             if k in ('cards','viva','studio'):
                 for h in soup.select('h3'):
                     answer=h.find_next_sibling('p')
                     detail=soup.new_tag('details')
                     h.name='summary'
                     h.wrap(detail)
+                    detail['data-band'] = h['data-band']
                     detail.append(answer.extract())
-            if k in ('00','03','08'):
-                heading, wid = {'00': ('5.5 ', 'echo'), '03': ('4.4 ', 'placement'),
-                                '08': ('5.5 ', 'lifetime')}[k]
-                next(h for h in soup.select('h3') if h.get_text().startswith(heading)).insert_before(widgets.find(id=wid))
-            if k=='04':
-                soup.h1.insert_after(BeautifulSoup((tmp/'calc').read_text(),'html.parser'))
-            if k=='README':soup.h1.string='AI Infra 求职实战课'
-            if k=='trace':soup.h1.insert_after(BeautifulSoup((tmp/'trace').read_text(),'html.parser'))
         seq=list(toc)
-        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 5 版'
+        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 6 版'
         prev=f'<a href="#{seq[i-1]}">← {toc[seq[i-1]]}</a>' if i else '<span></span>'
         nxt=f'<a href="#{seq[i+1]}">{toc[seq[i+1]]} →</a>' if i<len(toc)-1 else '<a href="#README">回到导览 ↑</a>'
         extra=f'<a class="lablink" href="#labs_w{k}_py">查看配套实验 w{k}.py ↗</a>' if k.isdigit() and int(k) else ''
         panes.append(f'<article id="{k}" hidden><header>{intro}{extra}</header>{soup}<footer>{prev}{nxt}</footer></article>')
     b.close()
 script=(tmp/'script').read_text()+'\nconst records='+json.dumps(records,ensure_ascii=False).replace('</','<\\/')+';\n'+(tmp/'widgets.js').read_text()
-result=(tmp/'template').read_text().replace("</style>",(tmp/"layout.css").read_text()+"</style>").replace("@@SCRIPT@@",script).replace("@@NAV@@",nav).replace('@@PANES@@',''.join(panes))
+result=(tmp/'template').read_text().replace("</style>",math_css(katex)+(tmp/"layout.css").read_text()+"</style>").replace("@@SCRIPT@@",script).replace("@@NAV@@",nav).replace('@@PANES@@',''.join(panes))
 Path('course.html').write_text(result)
 print(len(toc),'pages',figs,'charts',len(result))

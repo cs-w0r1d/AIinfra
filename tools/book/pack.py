@@ -8,7 +8,7 @@ TARGET = ROOT / "AIinfra-56days.zip"
 PATTERNS = (
     ".gitignore", "README.md", "AIinfra-56days.pdf", "AIinfra-pictures.pdf", "course.html",
     "assets/*.svg", "assets/*.png", "docs/*.md", "results/*.json",
-    "labs/*.py", "labs/*.cu", "tests/*.py", "challenge/*.py", "tools/*.py",
+    "labs/*.py", "starters/*.py", "gpu_labs/*.py", "labs/*.cu", "tests/*.py", "challenge/*.py", "tools/*.py",
     "tools/book/*.py", "tools/book/*.md", "tools/book/*.css", "tools/book/*.html",
     "tools/book/*.js", "tools/book/calc", "tools/book/script", "tools/book/template",
     "tools/book/trace", "tools/book/pictures.json",

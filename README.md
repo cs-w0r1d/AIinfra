@@ -4,13 +4,38 @@
 
 为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第五版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第六版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
 解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、做闭卷题、调整实验参数和查看源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
 
-## 从零实作 · 第五版
+## 怎么用这套课
 
-[打开 CS336 对照路线与九个实验](docs/studio.md)。这一版把预备课和每周主课里的关键推导接到可运行的代码上。读完可以试着解释，为什么一个模型只看当前符号时，训练再久也猜不对前文的字母。
+AIinfra 侧重系统工程。预备课只把模型跑通，架构、预训练和后训练的原理可跟着[双库 12 周路线](docs/joint.md)到 [LLM 原理库](https://github.com/cs-w0r1d/LLM)继续学。遇到同名指标，先查[符号、单位和统计口径](docs/glossary.md)。
+
+1. **先看图**。读[入门图解](docs/pictures.md)和章首的 30 秒直觉卡。第一遍只读「核心直觉」，先回答卡片上的问题。
+2. **再动手**。读「数学推导 / 源码机制」，在 [11 道填空](docs/practice.md)中选本章一题。先写预测，填完 TODO 再跑评分器。空白模板会提示待填写。
+3. **带着故障复读**。打开「工程反例 / 排障深水区」，改一个条件推翻自己的答案。在离线 HTML 里可以直接切换阅读层次，PDF 保留全文。
+
+```bash
+python3 starters/grade.py online_softmax
+python3 starters/grade.py --reference
+```
+
+## 系统专题和可选真机实验
+
+|遇到的问题|跟读与实验|
+|---|---|
+|融合算子为什么没变快？|[三代 GPU、Triton、Nsight 与 FP8 配方](docs/hardware.md)|
+|增加卡数后，谁在等谁？|[NVLink、RDMA、NCCL 和 FSDP2](docs/network.md) · [DataLoader、分层缓存与异步 DCP](docs/storage.md)|
+|任务挂起或静默出错怎么查？|[Kineto 实测图、DCGM、Slurm 与 K8s](docs/reliability.md)|
+|推理服务换模型或设备时怎样验收？|[7B 压测与语法约束](docs/serving.md) · [TensorRT-LLM、端侧与跨芯片适配](docs/portable.md)|
+|采样器和训练器用的是同一版权重吗？|[RL 布局与权重热更新](docs/rlinfra.md) · [QLoRA、GRPO 和 BBH 配对评测](docs/finetune.md)|
+
+**[查看五组实验的设备要求和验收清单](docs/gpu.md)**。八周基础路线只需 Python 标准库。选修实验另建环境，双卡训练也有 CPU 双进程练习。随课记录区分了模拟、CPU 实测和公开资料。真机任务提供脚本与采集步骤，尚无本课实测的 GPU 性能或预训练模型基准成绩。
+
+## 从零实作 · CS336 对照
+
+[打开 CS336 对照路线与九个实验](docs/studio.md)。这条路线把预备课和每周主课里的关键推导接到可运行的代码上。读完可以试着解释，为什么一个模型只看当前符号时，训练再久也猜不对前文的字母。
 
 ```bash
 python3 labs/deep00.py
@@ -29,7 +54,7 @@ python3 labs/deep00.py --local
 
 ![把 GPU 看作厨房，区分显存容量、带宽与算力](assets/learn-kitchen.png)
 
-[01 练习和演奏](docs/pictures.md#01-练习和演奏)　·　[03 厨房里的 GPU](docs/pictures.md#03-厨房里的-gpu)　·　[07 图书馆里的 KV 缓存](docs/pictures.md#07-图书馆里的-kv-缓存)
+[01 练习和演奏](docs/pictures.md#核心直觉-01-练习和演奏)　·　[03 厨房里的 GPU](docs/pictures.md#核心直觉-03-厨房里的-gpu)　·　[07 图书馆里的 KV 缓存](docs/pictures.md#核心直觉-07-图书馆里的-kv-缓存)
 
 ## 论文实验
 
@@ -121,4 +146,4 @@ python3 labs/mooncake.py
 
 封面、集群与三张生活场景插画均为概念示意。技术图见 `assets/`，依据参考结果和教学算例绘制。重建讲义和配图的方法见 `tools/book/README.md`。
 
-**版本说明**　资料截点 2026-12-12。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。
+**版本说明**　第六版，资料截点 2026-12-13。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。

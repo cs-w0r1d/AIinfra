@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 /run*.csv
 /tools/book/node_modules/
+/runs/
+/profiles/
+*.nsys-rep
+*.ncu-rep
