@@ -34,6 +34,7 @@ md=MarkdownIt('commonmark',{'html':False}).enable('table').enable('strikethrough
 groups=[
 ('学习路线',[('README','课程导览'),('pictures','图解入门 · 12 张图'),('plan','56 天日历'),('joint','双库联学 · 12 周'),('glossary','术语、符号与单位'),('practice','11 道填空练习'),('studio','从零实作 · CS336 对照'),('00','预备课 · Transformer')]),
 ('八周主课',list(zip([f'{i:02}' for i in range(1,9)],['GPU 与注意力','分布式训练','GPU 虚拟化与调度','推理引擎','压缩与低精度','训推一致性','ML 系统与发布','结课 · 容量决策']))),
+('六项系统推演',[('sm','GPU · SM 调度与 L2'),('context','训练 · 上下文并行'),('kv','KV Cache · MLA'),('decode','解码 · 稀疏索引复用'),('microscale','低精度 · MXFP4'),('rollout','RL · 异步采样偏差')]),
 ('系统专题与真机实验',[('gpu','五组实验与验收'),('hardware','GPU 微架构与算子'),('network','互连与集合通信'),('storage','数据供给与快照'),('reliability','集群运维与排障'),('serving','推理服务与结构化输出'),('portable','推理部署与跨平台适配'),('rlinfra','强化学习系统'),('finetune','低秩微调与量化评测')]),
 ('论文与实验',[('research','论文路线与评审分数')]+[(f'paper{i:02}',f'{i:02} '+s) for i,s in enumerate(['FA4 的周期预算', '专家并行与热点', '异构 GPU 公平排班', '投机解码与拒绝修正', '低精度与异常通道', 'DAPO 的采样成本', '训练错例与分组风险', '远端 KV 的盈亏平衡点', '长上下文与按头压缩', 'Engram 条件记忆', 'DuQuant 真机记录审计', 'QLoRA 与低秩适配'],1)]+[('viva','24 道闭卷迁移题')]),
 ('进阶工程实验',[('reproduce','实验复跑指南'),('attention','01 分块与算子计时'),('restart','02 断点恢复验证'),('cluster','03 多卡作业与预约'),('routing','04 多副本前缀路由'),('ptq','05 量化与逐样本审计'),('parity','06 Transformer 对账'),('canary','07 延迟标签与回滚'),('gateway','08 HTTP 准入控制'),('challenge','编程挑战与自动评分'),('defense','作品答辩任务书')]),
@@ -152,8 +153,8 @@ with sync_playwright() as pw:
                 fig.append(cap)
             if k=='paper04':
                 soup.select('h2')[1].insert_before(widgets.find(id='sampler'))
-            if k in ('parity','gateway','paper08','viva'):
-                soup.select_one('.intuition').insert_after(widgets.find(id={'parity':'debugger','gateway':'whatif','paper08':'transport','viva':'marking'}[k]))
+            if k in ('parity','gateway','paper08','viva','context'):
+                soup.select_one('.intuition').insert_after(widgets.find(id={'context':'cpDemo','parity':'debugger','gateway':'whatif','paper08':'transport','viva':'marking'}[k]))
             for a in soup.select('a[href]'):
                 dest=a['href']
                 if dest.startswith('http'):
@@ -223,7 +224,7 @@ with sync_playwright() as pw:
                     detail['data-band'] = h['data-band']
                     detail.append(answer.extract())
         seq=list(toc)
-        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 6 版'
+        intro=f'{i+1:02}   /   {len(toc)}' if i else '2026.12    /    第 7 版'
         prev=f'<a href="#{seq[i-1]}">← {toc[seq[i-1]]}</a>' if i else '<span></span>'
         nxt=f'<a href="#{seq[i+1]}">{toc[seq[i+1]]} →</a>' if i<len(toc)-1 else '<a href="#README">回到导览 ↑</a>'
         extra=f'<a class="lablink" href="#labs_w{k}_py">查看配套实验 w{k}.py ↗</a>' if k.isdigit() and int(k) else ''

@@ -255,3 +255,40 @@ by('demand').oninput=lifetime;
 by('trainOnly').onclick=()=>{by('demand').value=0;lifetime()};
 by('bothCosts').onclick=()=>{by('demand').value=4;lifetime()};
 lifetime();
+
+// Enumerate the 16 × 16 mask directly. check.py compares every case with context.py.
+function drawContext(){
+ const split=Number(by('cpLengths').value), layout=by('cpLayout').value;
+ const owner=Array.from({length:16},(_,i)=>{
+  if(layout==='contiguous')return Number(i>=8);
+  const perDoc=layout==='document';
+  const offset=perDoc && i>=split ? split : 0;
+  const n=perDoc ? (i<split ? split : 16-split) : 16;
+  return Number(i-offset>=n/4 && i-offset<3*n/4);
+ });
+ const grid=by('cpGrid'), counts=[[0,0],[0,0]];
+ grid.replaceChildren();
+ for(let q=0;q<16;q++){
+  for(let k=0;k<16;k++){
+   const active=k<=q && (q<split)===(k<split);
+   const peer=Number(owner[q]!==owner[k]);
+   if(active)counts[owner[q]][peer]++;
+   const cell=document.createElement('i');
+   cell.className=!active?'cpMask':peer?'cpPeer':'cpLocal';
+   cell.title='Q'+q+' 在卡 '+owner[q]+'，K'+k+' 在卡 '+owner[k]+(active?'':'（屏蔽）');
+   grid.append(cell);
+  }
+ }
+ const result=by('cpCounts');
+ result.replaceChildren();
+ counts.forEach(([local,remote],rank)=>{
+  const row=document.createElement('p');
+  row.textContent='卡 '+rank+'　'+local+' + '+remote+' = '+(local+remote)+' 对';
+  result.append(row);
+ });
+ const total=document.createElement('strong');
+ total.textContent='逐轮同步工作量　'+(Math.max(counts[0][0],counts[1][0])+Math.max(counts[0][1],counts[1][1]));
+ result.append(total);
+}
+['cpLengths','cpLayout'].forEach(id=>by(id).oninput=drawContext);
+drawContext();

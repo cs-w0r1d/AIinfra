@@ -10,6 +10,18 @@
 
 **带着实验读新技术**　从[FA4 的周期上限](paper01.md)追到[专家路由与 UltraEP](paper02.md)。比较两种提前开始的工作，一类是 [DFlash 草稿生成](paper04.md)中提前猜出的 token，另一类是 [Engram](paper10.md) 中已知的查表地址。前者要验证，后者受带宽与可用窗口约束。再用 [DAPO](paper06.md) 验证每次更新的有效样本数，用 [DuQuant](paper11.md) 检查真机后端是否适合你的矩阵形状。
 
+## [核心直觉] 追加核对 · 2026 年 12 月 25 日
+
+这一轮沿固定提交检查实现。下表与后面的发布快照分开使用。研究论文提供问题和方法，配套小实验用独立构造的输入检验机制，未复现论文中的集群吞吐。各讲义内列出了原始材料和代码位置。
+
+|问题|对照材料|回到实验验证|
+|---|---|---|
+|同一因果掩码在哪一级做均衡|FlashAttention-4 §3.3、Megatron Core 的两种切分|[SM 与 L2](sm.md) · [CP 环](context.md)|
+|如何读新近的权重分片报告|GTP（2611.32057）及 Megatron 的逐权重预取|[第 2 周 §4](02.md) 对比两组同为八片的布局|
+|解码少读什么，索引多久重算|DeepSeek-V2、V3.2-Exp、IndexCache（2603.12201）与 vLLM|[MLA](kv.md) · [索引复用](decode.md)|
+|尺度策略与旋转如何影响点积|torchao 的 MX 路径和 DuQuant 后续研究|[MXFP4](microscale.md)|
+|如何处理过期轨迹|AReaL、verl 的 streaming dataloader 和 TRIAGE 实现|[按题型检查覆盖和更新方向](rollout.md)|
+
 ## [核心直觉] 1. 只看一页就开工
 
 |本周|核对的原始材料|带着问题读|

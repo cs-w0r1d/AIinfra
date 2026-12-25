@@ -70,3 +70,14 @@
 <button id="trainOnly">只算训练</button>
 <button id="bothCosts">计入 24 亿个位置</button>
 </section>
+<section class="tool" id="cpDemo">
+<b>两卡切分 · 每个色块代表一个有效的查询与键配对</b>
+<label>文档长度<select id="cpLengths"><option value="16">16</option><option value="12">12 + 4</option><option value="8">8 + 8</option><option value="4">4 + 12</option></select></label>
+<label>分配方式<select id="cpLayout"><option value="contiguous">连续</option><option value="zigzag" selected>全局镜像</option><option value="document">逐篇镜像</option></select></label>
+<div class="cp-view">
+<div><div id="cpGrid" aria-hidden="true"></div><small>纵轴 Q，横轴 K，均按原始位置排列</small></div>
+<div><b>按查询所在卡计数</b>
+<p><i class="cpLocal"></i>本地第 0 轮　<i class="cpPeer"></i>远端第 1 轮</p>
+<div id="cpCounts" aria-live="polite"></div></div>
+</div>
+</section>

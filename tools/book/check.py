@@ -1,7 +1,10 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import os, shutil, tempfile
+import os, shutil, sys, tempfile
 os.chdir(Path(__file__).resolve().parents[2])
+sys.path.insert(0, str(Path('labs').resolve()))
+import context
+
 shots=Path(tempfile.mkdtemp(prefix='aiinfra-book-'))
 print(shots)
 with sync_playwright() as pw:
@@ -21,7 +24,7 @@ with sync_playwright() as pw:
     print('diagrams',page.evaluate('''Array.from(document.querySelectorAll("figure img")).map(el=>[el.naturalWidth,el.naturalHeight])'''))
     assert page.evaluate('''Array.from(document.querySelectorAll("figure img")).every(el=>el.naturalHeight>0)''')
     docs = list(Path("docs").glob("*.md"))
-    assert page.locator('article').count()==171
+    assert page.locator('article').count()==191
     assert page.locator('.intuition').count()==len(docs)
     expected = sum(p.read_text(encoding="utf-8").splitlines().count('$$') for p in docs) // 2
     assert expected >= 83 and page.locator('.formula .katex math').count()==expected
@@ -43,6 +46,24 @@ with sync_playwright() as pw:
     assert '只选一套实验' in route.text_content()
     assert '--op matmul' in page.locator('#hardware').text_content()
     assert 'tl.dot(' in page.locator('#gpu_labs_triton_ops_py').text_content()
+    for name in ('sm','context','kv','decode','microscale','rollout'):
+        chapter=page.locator(f'article[id="{name}"]')
+        assert chapter.locator('.formula').count() >= 1, name
+        assert chapter.locator(f'a[href="#labs_{name}_py"]').count(), name
+        assert chapter.locator(f'a[href="#tests_test_{name}_py"]').count(), name
+    page.click('nav a[href="#context"]')
+    for split in (16, 12, 8, 4):
+        page.select_option('#cpLengths',str(split))
+        lengths=[split] if split==16 else [split,16-split]
+        for layout in context.LAYOUTS:
+            page.select_option('#cpLayout',layout)
+            counts=context.work(lengths,2,layout)
+            for rank,(local,remote) in enumerate(counts):
+                assert f'{local} + {remote} = {local+remote} 对' in page.locator(
+                    '#cpCounts p').nth(rank).inner_text()
+            assert page.locator('#cpGrid .cpPeer').count()==sum(row[1] for row in counts)
+            assert page.locator('#cpGrid .cpLocal').count()==sum(row[0] for row in counts)
+            assert page.inner_text('#cpCounts strong').endswith(str(sum(map(max,zip(*counts)))))
     assert page.locator('.chapter-toc').count()==9
     assert page.locator('#studio a[href^="#labs_deep"]').count()==9
     for chapter in range(9):
@@ -196,6 +217,8 @@ with sync_playwright() as pw:
     for slug in page.locator('article').evaluate_all('(els)=>els.map(el=>el.id)'):
         page.evaluate('(id)=>location.hash=id',slug)
         page.wait_for_function('(id)=>!document.getElementById(id).hidden',arg=slug)
+        if slug == 'context':
+            page.locator('#cpDemo').screenshot(path=shots/'context-mobile.png')
         if slug == '08':
             page.click('#bothCosts')
             page.locator('#lifetime').screenshot(path=shots/'budget-mobile.png')

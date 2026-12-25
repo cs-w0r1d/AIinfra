@@ -4,7 +4,7 @@
 
 为什么重启训练后损失对了，权重却错了？为什么命中更多前缀，首字反而更慢？这套课用 8 周带你从手算推导走到实际测量、故障定位与技术答辩。
 
-**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第六版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
+**[下载完整课程 ZIP](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.zip)** · [下载第七版 PDF](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-56days.pdf) · [下载 12 页图解](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/AIinfra-pictures.pdf) · [查看 56 天日历](docs/plan.md) · [从预备课开始](docs/00.md)
 
 解压后用浏览器打开 [course.html](course.html)，就能按天打卡、搜索讲义、做闭卷题、调整实验参数和查看源代码。只想用手册也可以[单独下载 HTML](https://github.com/cs-w0r1d/AIinfra/raw/refs/heads/main/course.html)。运行实验时，在解压后的 `AIinfra` 目录打开终端。
 
@@ -19,6 +19,27 @@ AIinfra 侧重系统工程。预备课只把模型跑通，架构、预训练和
 ```bash
 python3 starters/grade.py online_softmax
 python3 starters/grade.py --reference
+```
+
+## 第七版 · 六项系统推演
+
+把一次长上下文任务从训练跟到部署。每项先预测表中结果，再运行对应脚本，最后回到讲义对照 CS336、论文和框架实现。六个主实验仅用 Python 标准库，数字来自教学输入。分布式训练另附 CPU 多进程验证。
+
+|从哪一周进入|只改一个条件|可运行实验|
+|---|---|---|
+|01 · [GPU 架构](docs/sm.md)|把长任务优先改成分组调度，完工时间相同，为什么 L2 失效从 98 次降到 32 次？|[sm.py](labs/sm.py)|
+|02 · [分布式训练](docs/context.md)|把 16 个 token 分成两篇，原先均衡的两卡为什么变成 20 对和 68 对？|[context.py](labs/context.py) · [Gloo 前后向](labs/cp_gloo.py)|
+|04 · [KV Cache](docs/kv.md)|把 MLA 解压矩阵移到查询侧，softmax 的缩放因子该跟着变吗？|[kv.py](labs/kv.py)|
+|04 · [推理加速](docs/decode.md)|同样只选两次索引，调整重选位置能把最大误差从 1.6 降到多少？|[decode.py](labs/decode.py)|
+|05 · [低精度计算](docs/microscale.md)|把 MXFP4 的尺度放大一倍避免溢出，为什么 31 个小值消失了？|[microscale.py](labs/microscale.py)|
+|06 · [RL Infra](docs/rollout.md)|动作概率比全是 1，淘汰慢题怎么让梯度从负变正？|[rollout.py](labs/rollout.py)|
+
+先试分片反例。离线手册的「训练 · 上下文并行」可切换文档边界，逐格查每轮要读哪些键。最后一条命令用干净的 Python 子进程检查这六篇讲义的实验命令。
+
+```bash
+python3 labs/context.py
+python3 labs/context.py --lengths 12 4
+python3 -B -m unittest discover -s tests -p test_extensions.py
 ```
 
 ## 系统专题和可选真机实验
@@ -146,4 +167,4 @@ python3 labs/mooncake.py
 
 封面、集群与三张生活场景插画均为概念示意。技术图见 `assets/`，依据参考结果和教学算例绘制。重建讲义和配图的方法见 `tools/book/README.md`。
 
-**版本说明**　第六版，资料截点 2026-12-13。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。
+**版本说明**　第七版，六项系统推演于 2026-12-25 核对，原有专题保留各自的资料截点。基础源码按可读的固定版本讲解，新版本变化见前沿研读。讲义和实验源码均可离线查看，外部论文和上游源码链接需要联网。
